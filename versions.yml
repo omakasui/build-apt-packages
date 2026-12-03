@@ -163,7 +163,7 @@ yaru-theme:
   auto_update: false
   depends_on: []
 zed:
-  version: "1.30.2"
+  version: "1.31.0"
   stable_release: true
   depends_on: []
 zellij:
