@@ -222,7 +222,7 @@ for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
       cp -a "${STAGED_TMP}/${p}" "${DEB_ROOT}/${p}"
     done < <(expand_install "${DEBIAN_DIR}/${DEB_NAME}.install")
   else
-    cp -r "${STAGED_TMP}/." "${DEB_ROOT}/"
+    cp -R "${STAGED_TMP}/." "${DEB_ROOT}/"
     while IFS= read -r p; do
       [[ -n "$p" ]] && rm -rf "${DEB_ROOT:?}/${p}"
     done < "$CLAIMED"
