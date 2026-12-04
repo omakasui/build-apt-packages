@@ -4,9 +4,14 @@
 set -euo pipefail
 
 # Check the exact install path to avoid matching Python yq.
-if [[ -x /usr/local/bin/yq ]] && /usr/local/bin/yq --version 2>&1 | grep -qE 'mikefarah|v[4-9]\.'; then
-  echo "yq already installed: $(/usr/local/bin/yq --version)"
-  exit 0
+if [[ -x /usr/local/bin/yq ]]; then
+  # Captured first: piping into grep -q under pipefail can fail on SIGPIPE.
+  yq_version=$(/usr/local/bin/yq --version 2>&1)
+
+  if grep -qE 'mikefarah|v[4-9]\.' <<< "$yq_version"; then
+    echo "yq already installed: ${yq_version}"
+    exit 0
+  fi
 fi
 
 echo "Installing yq..."

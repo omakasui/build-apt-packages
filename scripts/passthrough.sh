@@ -90,7 +90,7 @@ RFC2822_DATE=$(date -R)
 step "Assembling .deb(s)..."
 for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
   DEB_ROOT="${BUILD_TMP}/${DEB_NAME}"
-  cp -r "${UPSTREAM_EXTRACTED}/." "${DEB_ROOT}/"
+  cp -R "${UPSTREAM_EXTRACTED}/." "${DEB_ROOT}/"
 
   # Strip multi-stanza control — some upstream packages include extra stanzas.
   awk 'BEGIN{p=1} /^$/{p=0} p{print}' "${DEB_ROOT}/DEBIAN/control" \
