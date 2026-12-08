@@ -4,6 +4,8 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib/common.sh
 source "${SCRIPT_DIR}/lib/common.sh"
+# shellcheck source=lib/metadata.sh
+source "${SCRIPT_DIR}/lib/metadata.sh"
 
 # Ensure mikefarah yq v4 takes precedence over Python yq or other variants.
 export PATH="/usr/local/bin:$PATH"
@@ -73,6 +75,30 @@ sibling_repo_latest_release() {
     | grep -m1 "^${prefix}" || true
 }
 
+# Prints "<arch> <sha256>" for each upstream file of a passthrough package at
+# version $2. Fails when a download does.
+source_sha256s() {
+  local pkg="$1" version="$2"
+  local arch_key url tmp sha
+
+  tmp="$(mktemp)"
+
+  while IFS= read -r arch_key; do
+    url=$(pkg_source_url_for "$pkg" "$arch_key" "$version")
+
+    if ! curl -fsSL --retry 3 -o "$tmp" "$url"; then
+      log "$pkg: cannot download ${url}" >&2
+      rm -f "$tmp"
+      return 1
+    fi
+
+    sha=$(sha256sum "$tmp" | cut -d' ' -f1)
+    echo "${arch_key} ${sha}"
+  done < <(pkg_source_arches "$pkg")
+
+  rm -f "$tmp"
+}
+
 ensure_label() {
   gh label create "auto-update" --color "0075ca" --description "Automated version bump" \
     2>/dev/null || true
@@ -102,6 +128,16 @@ create_pr() {
     return 0
   fi
 
+  # Pin the new upstream files before touching any PR: when an asset is not
+  # published yet, the next run tries again and the stale PR stays open.
+  local new_sha256=""
+  if [[ "$(pkg_type "$pkg")" == "passthrough" ]]; then
+    if ! new_sha256=$(source_sha256s "$pkg" "$new_ver"); then
+      note "$pkg" "upstream files for ${new_ver} not downloadable yet — skipping"
+      return 0
+    fi
+  fi
+
   # Close any stale auto-update PRs targeting a different version.
   gh pr list --label "auto-update" --json number,headRefName 2>/dev/null \
     | jq -r --arg pkg "$pkg" --arg b "$branch" \
@@ -117,6 +153,13 @@ create_pr() {
 
   git checkout -B "$branch"
   yq e -i ".${pkg}.version = \"${new_ver}\"" "$VERSIONS_FILE"
+
+  local arch_key sha
+  while read -r arch_key sha; do
+    [[ -z "$arch_key" ]] && continue
+    yq e -i ".${pkg}.sha256.${arch_key} = \"${sha}\"" "$VERSIONS_FILE"
+  done <<< "$new_sha256"
+
   git add "$VERSIONS_FILE"
   git commit -m "chore(${pkg}): update to ${new_ver}"
   git push --force-with-lease --set-upstream origin "$branch"

@@ -33,6 +33,21 @@ CHECKED=0
 # A warning that doesn't bump the counter would let the lint pass silently.
 fail() { warn "$*"; ERRORS=$((ERRORS + 1)); }
 
+# Passthrough downloads are pinned: one sha256 per arch key in versions.yml.
+lint_source_sha256() {
+  local key="$1" arch_key sha
+
+  while IFS= read -r arch_key; do
+    sha=$(pkg_source_sha256 "$key" "$arch_key")
+
+    if [[ -z "$sha" ]]; then
+      fail "${key}: type=passthrough requires sha256.${arch_key} in versions.yml"
+    elif [[ ! "$sha" =~ ^[0-9a-f]{64}$ ]]; then
+      fail "${key}: sha256.${arch_key} in versions.yml is not a sha256"
+    fi
+  done < <(pkg_source_arches "$key")
+}
+
 lint_one() {
   local key="$1"
   local pkg_dir="packages/${key}"
@@ -64,6 +79,7 @@ lint_one() {
     if [[ -z "$(yq e '.source.url // .source.url_amd64 // ""' "$pkg_yaml")" ]]; then
       fail "${key}: type=passthrough requires source.url or source.url_<arch> in package.yml"
     fi
+    lint_source_sha256 "$key"
   else
     if [[ ! -f "${pkg_dir}/Dockerfile" ]]; then
       fail "${key}: missing Dockerfile"

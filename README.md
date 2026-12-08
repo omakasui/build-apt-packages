@@ -22,6 +22,7 @@ package-name:
 | `stable_release` | `false` | Set to `true` to publish to the stable channel on push. Otherwise dev only. |
 | `auto_update` | `true` | Set to `false` to exclude the package from the automated version-update workflow. |
 | `frozen_suites` | `[]` | Suites to skip during builds. |
+| `sha256` | — | `passthrough` only, required: sha256 of the upstream `.deb` per arch (`amd64`, `arm64`, or `all`). The build fails on a mismatch; the update check fills it in. |
 
 ## package.yml
 
@@ -44,7 +45,7 @@ distros: [debian13, ubuntu2404]
 
 * **`type: build`**: the Dockerfile stages files under `/output/staged/` and `scripts/build.sh` assembles the `.deb` from `debian/`.
 * **`type: repackage`**: the Dockerfile writes complete `.deb` files to `/output/` and the workflow tags the filenames.
-* **`type: passthrough`**: no Dockerfile. The upstream `.deb` is downloaded and `debian/control` is applied as an overlay.
+* **`type: passthrough`**: no Dockerfile. The upstream `.deb` is downloaded, checked against its pinned `sha256`, and `debian/control` is applied as an overlay.
 
 ### Dockerfile arguments
 

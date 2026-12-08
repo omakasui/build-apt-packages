@@ -70,6 +70,48 @@ pkg_source_url() {
   echo "$url"
 }
 
+# Arch keys of a passthrough package's upstream files, one per line: "all" or
+# the package's single arch when package.yml sets one, otherwise every arch its
+# distros build for. versions.yml pins one sha256 per key.
+pkg_source_arches() {
+  local key="$1" pkg_arch distro
+
+  pkg_arch=$(pkg_arch "$key")
+  if [[ -n "$pkg_arch" ]]; then
+    echo "$pkg_arch"
+    return
+  fi
+
+  while IFS= read -r distro; do
+    matrix_arches "$distro"
+  done < <(pkg_distros "$key") | sort -u
+}
+
+# Upstream URL of one arch key at one version. Arch "all" downloads as amd64,
+# as the build does.
+pkg_source_url_for() {
+  local key="$1" arch_key="$2" version="$3"
+  local download_arch="$arch_key"
+  local url
+
+  if [[ "$arch_key" == "all" ]]; then
+    download_arch="amd64"
+  fi
+
+  url=$(pkg_source_url "$key" "$download_arch")
+  url="${url//@VERSION@/${version}}"
+  url="${url//@ARCH@/${download_arch}}"
+  echo "$url"
+}
+
+# Pinned sha256 of the upstream file for one arch key; empty when missing.
+pkg_source_sha256() {
+  local val
+  val=$(yq e ".${1}.sha256.${2} // \"\"" "$(repo_root)/versions.yml")
+  [[ "$val" == "null" ]] && val=""
+  echo "$val"
+}
+
 matrix_base_image() {
   local val
   val=$(yq e ".distros.${1}.base_image // \"\"" "$(repo_root)/build-matrix.yml")

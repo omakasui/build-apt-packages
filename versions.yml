@@ -10,10 +10,15 @@ alacritty:
 asdcontrol:
   version: "0.6.0"
   depends_on: []
+  sha256:
+    amd64: 27576efd7531be378c0ca9b02f6fd3f7285f17df65a598eddc050083262bbd1a
+    arm64: 786371c4fca406f7d40ec702ad9123ebf167f5c200469a8a915b55c2fe9012fe
 bitwarden:
   version: "2026.11.0"
   stable_release: true
   depends_on: []
+  sha256:
+    amd64: e8c95d91a96661ea827fbc0626d76a1ef7825ee54c8f46f23f218d7c1c88c95a
 bitwarden-cli:
   version: "2026.11.1"
   stable_release: true
@@ -28,6 +33,9 @@ chezmoi:
   version: "2.75.0"
   stable_release: true
   depends_on: []
+  sha256:
+    amd64: 979e9bd52b9016a8458010777d74558331db9dfce203e42e130640f3290f9db0
+    arm64: 37796024c718429bba47f83cec7fb6026bea4ca5c07bddc002079898a6a3a281
 cliamp:
   version: "2.5.0"
   stable_release: true
@@ -36,6 +44,9 @@ dbeaver:
   version: "26.3.0"
   stable_release: true
   depends_on: []
+  sha256:
+    amd64: cfc1a3b7d62ecf98c1d5e270c7d0d7c68bded7576eeb3ad11a8aad23bf242189
+    arm64: a0e218b688d643574bbc399e5544e3810b1f79b3d8109baa85245a60f2615e0c
 dust:
   version: "1.2.8"
   depends_on: []
@@ -53,6 +64,9 @@ eza:
 fastfetch:
   version: "2.72.0"
   depends_on: []
+  sha256:
+    amd64: ed2680d98c2cf32e4f923c957ae5f825077b6e92f45c124d3447d4173086b6ce
+    arm64: b47def2577558128e13a0d3c9785d398fa40aca6939f054c8c95aa8d4f4e589d
 foot:
   version: "1.28.0"
   depends_on: []
@@ -70,6 +84,9 @@ gh:
   version: "2.106.1"
   stable_release: true
   depends_on: []
+  sha256:
+    amd64: a59bff59fb9652db1047e4574d0cdfb8be907fbc46921edea60555b3a43abcf8
+    arm64: 082b4873a77da76115128a6e5ee1682bfdf18514068ab9023fd45cd1452e839a
 ghostty:
   version: "1.4.0"
   frozen_suites: [noble]
@@ -79,6 +96,9 @@ glab:
   version: "1.138.0"
   stable_release: true
   depends_on: []
+  sha256:
+    amd64: d6ed875a6dcb6daf4e333e17b22dbb423c364cc6565c5e96aad852f8a78625c3
+    arm64: 33ac9023e0815c1a3051f25189a1c5fb9cba214327bd5dcf5c2ae73ed5db969e
 gtk4-layer-shell:
   version: "1.1.0"
   auto_update: false
@@ -86,6 +106,9 @@ gtk4-layer-shell:
 gum:
   version: "2.0.2"
   depends_on: []
+  sha256:
+    amd64: 9aad8600d9d280d91544439f35db4c9583cc0201bb718ac6afcc0f4989ea945b
+    arm64: 1e15dd7f82ee175cdd850c674f8c7025c16b263ffc13a3fb5142518e0445dfb7
 ia-writer-mono:
   version: "20260310"
   auto_update: false
@@ -106,9 +129,14 @@ localsend:
   version: "1.19.0"
   stable_release: true
   depends_on: []
+  sha256:
+    amd64: f2cc2d1f8a2542799576e4c1cc61ed1f35c6a7dba2f375870e8500eab6fbfe66
+    arm64: 8a54f1dc0f70ef4d9fa3037a29e8713d5580c461675fae9a5ba59b39010513c3
 nautilus-open-any-terminal:
   version: "0.8.3"
   depends_on: []
+  sha256:
+    all: 939d85f0a176627a1781e7faec8d9c85408145e90f98f16558bce86481960c26
 niri:
   version: "26.04"
   depends_on: []
@@ -144,6 +172,9 @@ tmux:
 television:
   version: "0.15.9"
   depends_on: []
+  sha256:
+    amd64: 9a78a6408efa339e94a70e153471b0bae18e7486786c04be8d0c30e696e64701
+    arm64: a92d04d09ad15bb93edb775ada752b2e782a3df274efefac7999c23a245edbda
 ufw-docker:
   version: "251123"
   auto_update: false

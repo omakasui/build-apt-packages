@@ -7,6 +7,9 @@
 #     url: "https://.../@VERSION@-linux-@ARCH@.deb"   # or
 #     url_amd64: "https://.../@VERSION@-x86_64.deb"
 #     url_arm64: "https://.../@VERSION@-aarch64.deb"
+#
+# and versions.yml to pin the sha256 of each upstream file, keyed by arch
+# ("all" for arch-independent packages). check-updates.sh fills it in.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib/common.sh
@@ -16,7 +19,7 @@ source "${SCRIPT_DIR}/lib/metadata.sh"
 # shellcheck source=lib/deb.sh
 source "${SCRIPT_DIR}/lib/deb.sh"
 
-require_cmd yq fakeroot dpkg-deb curl awk
+require_cmd yq fakeroot dpkg-deb curl awk sha256sum
 
 parse_pkg_args "$0" "$@"
 
@@ -42,9 +45,13 @@ if ! CTRL_ARCH=$(deb_control_arch "$PKG_ARCH" "$ARCH"); then
   info "arch: ${PKG_ARCH} — skipping ${ARCH} build."; exit 0
 fi
 
-SOURCE_URL=$(pkg_source_url "$PKG" "$ARCH")
-SOURCE_URL="${SOURCE_URL//@VERSION@/${VERSION}}"
-SOURCE_URL="${SOURCE_URL//@ARCH@/${ARCH}}"
+SOURCE_URL=$(pkg_source_url_for "$PKG" "$CTRL_ARCH" "$VERSION")
+
+# The upstream file must match the sha256 pinned in versions.yml, so a file
+# replaced after the release never gets signed into the archive.
+EXPECTED_SHA256=$(pkg_source_sha256 "$PKG" "$CTRL_ARCH")
+[[ -n "$EXPECTED_SHA256" ]] || \
+  die "No sha256.${CTRL_ARCH} for ${PKG} in versions.yml — passthrough downloads must be pinned"
 
 mapfile -t PRODUCE_NAMES < <(resolve_produces "$PKG" "$PKG_YAML" "${DEBIAN_DIR}/control")
 
@@ -72,6 +79,11 @@ UPSTREAM_DEB="${WORK_TMP}/upstream.deb"
 step "Downloading upstream .deb..."
 curl -fsSL --retry 3 -o "$UPSTREAM_DEB" "$SOURCE_URL" \
   || die "Failed to download: ${SOURCE_URL}"
+
+ACTUAL_SHA256=$(sha256sum "$UPSTREAM_DEB" | cut -d' ' -f1)
+if [[ "$ACTUAL_SHA256" != "$EXPECTED_SHA256" ]]; then
+  die "sha256 mismatch for ${SOURCE_URL}: expected ${EXPECTED_SHA256}, got ${ACTUAL_SHA256}"
+fi
 
 # Extract upstream .deb
 
