@@ -26,27 +26,41 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
 
     steps:
+      # Branches and PRs come from the org's GitHub App: GitHub does not run
+      # workflows for events created with GITHUB_TOKEN, so Validate would never
+      # check the update PRs.
+      - name: Get the bot token
+        id: bot
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.OMAKASUI_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.OMAKASUI_BOT_PRIVATE_KEY }}
+
       - name: Checkout
         uses: actions/checkout@v6
         with:
           # Full history so we can push branches and create PRs
           fetch-depth: 0
+          token: ${{ steps.bot.outputs.token }}
 
       - name: Install yq
         run: bash scripts/install-yq.sh
 
       - name: Configure git identity
+        env:
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
+          BOT_LOGIN: ${{ steps.bot.outputs.app-slug }}[bot]
         run: |
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          bot_id=$(gh api "/users/${BOT_LOGIN}" --jq .id)
+          git config user.name  "$BOT_LOGIN"
+          git config user.email "${bot_id}+${BOT_LOGIN}@users.noreply.github.com"
 
       - name: Run update check
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.bot.outputs.token }}
           CHECK_PACKAGE: ${{ inputs.package }}
         run: |
           [[ -n "$CHECK_PACKAGE" ]] && export CHECK_SINGLE_PACKAGE="$CHECK_PACKAGE"
