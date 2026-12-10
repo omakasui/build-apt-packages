@@ -81,12 +81,12 @@ fzf:
   version: "0.75.0"
   depends_on: []
 gh:
-  version: "2.106.1"
+  version: "2.107.0"
   stable_release: true
   depends_on: []
   sha256:
-    amd64: a59bff59fb9652db1047e4574d0cdfb8be907fbc46921edea60555b3a43abcf8
-    arm64: 082b4873a77da76115128a6e5ee1682bfdf18514068ab9023fd45cd1452e839a
+    amd64: eef63efde703127117947baa68b4b21d29b3959a839a5ff131bcbad5e1967ba2
+    arm64: 5bfb8243c06d2ae01f7370ebe8d04cac4ff76c46e9b0348e57489eb4415151c5
 ghostty:
   version: "1.4.0"
   frozen_suites: [noble]
