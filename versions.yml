@@ -170,7 +170,7 @@ zellij:
   version: "0.46.1"
   depends_on: []
 zen-browser:
-  version: "1.25.1b"
+  version: "1.26b"
   stable_release: true
   depends_on: []
 zoxide:
