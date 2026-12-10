@@ -14,11 +14,11 @@ asdcontrol:
     amd64: 27576efd7531be378c0ca9b02f6fd3f7285f17df65a598eddc050083262bbd1a
     arm64: 786371c4fca406f7d40ec702ad9123ebf167f5c200469a8a915b55c2fe9012fe
 bitwarden:
-  version: "2026.11.0"
+  version: "2026.11.1"
   stable_release: true
   depends_on: []
   sha256:
-    amd64: e8c95d91a96661ea827fbc0626d76a1ef7825ee54c8f46f23f218d7c1c88c95a
+    amd64: a77faef16477aa9b8cb50df774ee5ac88db9139d02ef4d75eb09a410903bdce5
 bitwarden-cli:
   version: "2026.11.1"
   stable_release: true
