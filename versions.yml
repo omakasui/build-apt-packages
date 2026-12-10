@@ -139,7 +139,7 @@ terminaltexteffects:
   version: "0.15.0"
   depends_on: []
 tmux:
-  version: "3.8"
+  version: "3.8a"
   depends_on: []
 television:
   version: "0.15.9"
