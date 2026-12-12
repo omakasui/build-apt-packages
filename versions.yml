@@ -8,11 +8,11 @@ alacritty:
   version: "0.17.0"
   depends_on: []
 asdcontrol:
-  version: "0.6.0"
+  version: "0.6.1"
   depends_on: []
   sha256:
-    amd64: 27576efd7531be378c0ca9b02f6fd3f7285f17df65a598eddc050083262bbd1a
-    arm64: 786371c4fca406f7d40ec702ad9123ebf167f5c200469a8a915b55c2fe9012fe
+    amd64: 7a6c15f944cf153889dd9277ca854eea5403cd724cf098477e314bd9bc267fe5
+    arm64: 719e3d1560fb337618833dddd2a9f8bafec5bcfdeb9f9e777fbde2f3e608fa43
 bitwarden:
   version: "2026.11.1"
   stable_release: true
