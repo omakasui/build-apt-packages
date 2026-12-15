@@ -78,7 +78,7 @@ forgejo-cli:
   stable_release: true
   depends_on: []
 fzf:
-  version: "0.75.0"
+  version: "0.76.0"
   depends_on: []
 gh:
   version: "2.107.0"
