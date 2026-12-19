@@ -62,11 +62,11 @@ eza:
   version: "0.23.5"
   depends_on: []
 fastfetch:
-  version: "2.73.0"
+  version: "2.73.1"
   depends_on: []
   sha256:
-    amd64: fdda4908a634fcbd45e038a609b92dddda4929a3117ed4ea5bc6f472a5adaf92
-    arm64: 8350e57727b0b3c8543bc4ddb90e9f76bf0ce6c96a83b0a6a636e36ee41bf1a2
+    amd64: 2654351546c3a3ecb81f8ace541d797a35c88aa350b69649108d83ab07c2cc39
+    arm64: 9067204d178549d4109dc264b629f496c46af84ceb913648048d5c7d5cdfce78
 foot:
   version: "1.29.0"
   depends_on: []
