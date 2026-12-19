@@ -71,7 +71,7 @@ foot:
   version: "1.29.0"
   depends_on: []
 foot-themes:
-  version: "1.28.0"
+  version: "1.29.0"
   depends_on: []
 forgejo-cli:
   version: "0.7.0"
