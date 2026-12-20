@@ -37,7 +37,7 @@ chezmoi:
     amd64: 979e9bd52b9016a8458010777d74558331db9dfce203e42e130640f3290f9db0
     arm64: 37796024c718429bba47f83cec7fb6026bea4ca5c07bddc002079898a6a3a281
 cliamp:
-  version: "3.0.2"
+  version: "3.1.0"
   stable_release: true
   depends_on: []
 dbeaver:
