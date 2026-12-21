@@ -41,12 +41,12 @@ cliamp:
   stable_release: true
   depends_on: []
 dbeaver:
-  version: "26.3.0"
+  version: "26.3.1"
   stable_release: true
   depends_on: []
   sha256:
-    amd64: cfc1a3b7d62ecf98c1d5e270c7d0d7c68bded7576eeb3ad11a8aad23bf242189
-    arm64: a0e218b688d643574bbc399e5544e3810b1f79b3d8109baa85245a60f2615e0c
+    amd64: 42f27e20e6adcb8652e5177a46a2cee10e7693e7d74894b5b6043da07ffb2a88
+    arm64: 4366439037b2fe1f98db4f8f61ba92ca29cb421fa8bfb06038c1d3a515129ae8
 dust:
   version: "1.2.8"
   depends_on: []
