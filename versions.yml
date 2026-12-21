@@ -4,6 +4,9 @@
 # stable_release:  set to true to publish directly to stable (skips dev) on every version bump.
 # frozen_suites:   list of suites to exclude from updates (e.g. if a package version is incompatible with an older distro release).
 
+adw-gtk3:
+  version: "6.5"
+  depends_on: []
 alacritty:
   version: "0.17.0"
   depends_on: []

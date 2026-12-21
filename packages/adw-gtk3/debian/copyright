@@ -1,0 +1,10 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: adw-gtk3
+Upstream-Contact: https://github.com/lassekongo83/adw-gtk3
+Source: https://github.com/lassekongo83/adw-gtk3
+
+Files: *
+Copyright: lassekongo83 and contributors
+License: LGPL-2.1
+ Refer to the upstream repository for the full license text:
+ https://github.com/lassekongo83/adw-gtk3

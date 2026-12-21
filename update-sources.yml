@@ -10,6 +10,9 @@
 #                   considered, and the highest version wins.
 # prerelease:       (optional) Include GitHub pre-release entries when looking for the latest.
 
+adw-gtk3:
+  upstream: "github:lassekongo83/adw-gtk3"
+  tag_prefix: "v"
 alacritty:
   upstream: "github:alacritty/alacritty"
   tag_prefix: "v"
