@@ -96,12 +96,12 @@ ghostty:
   depends_on:
     - gtk4-layer-shell
 glab:
-  version: "1.140.0"
+  version: "1.141.0"
   stable_release: true
   depends_on: []
   sha256:
-    amd64: ae615c2ab15169ab257f757732c52bf41ec884214d50281e03200bd70f2e0ede
-    arm64: 4c9e0359204ad51558b5c4fc8540b5b6c85681c2eec1da54585f23e815f16a0a
+    amd64: c9891fa7d9a5c8a68dfc5e2434f0dac48351ac2b7bfd4b00a4d7a5538bae5ed9
+    arm64: b840bc54c48c068986be17af7f6a84b05c5d3a16ffa6855587badff9af864b3e
 gtk4-layer-shell:
   version: "1.1.0"
   auto_update: false
