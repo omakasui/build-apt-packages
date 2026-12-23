@@ -2,6 +2,8 @@
 
 Builds and publishes APT packages distributed via [omakasui/apt-packages](https://github.com/omakasui/apt-packages).
 
+What belongs here, and when a package is updated or frozen: [PRINCIPLES.md](PRINCIPLES.md).
+
 ## versions.yml
 
 One entry per package, keyed by its short upstream name:
@@ -74,6 +76,8 @@ Required for `build` and `passthrough` packages. `scripts/build.sh` substitutes
 Use `packages/alacritty/debian/` as a reference.
 
 ## Adding a package
+
+Check the licence at its source first: only open source software gets in.
 
 1. Add an entry to `versions.yml` with the short upstream name. This is the package
    registry — a directory without an entry here is invisible to the build workflow.
