@@ -4,7 +4,7 @@ Upstream-Contact: https://github.com/wmww/gtk4-layer-shell
 Source: https://github.com/wmww/gtk4-layer-shell
 
 Files: *
-Copyright: William Wold
-License: LGPL-3.0
+Copyright: 2023 Sophie Winter
+License: MIT
  Refer to the upstream repository for the full license text:
  https://github.com/wmww/gtk4-layer-shell

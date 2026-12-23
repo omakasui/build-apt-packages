@@ -2,6 +2,8 @@
 
 Builds and publishes APT packages distributed via [omakasui/apt-packages](https://github.com/omakasui/apt-packages).
 
+What belongs here, and when a package is updated or frozen: [PRINCIPLES.md](PRINCIPLES.md).
+
 ## versions.yml
 
 One entry per package, keyed by its short upstream name:
@@ -12,7 +14,11 @@ package-name:
   depends_on: []
   stable_release: false
   auto_update: true
-  frozen_suites: []
+  frozen:
+    noble:
+      version: "1.2.0"
+      date: "2026-10-28"
+      reason: "1.2.1 needs GTK 4.18, noble has 4.14"
 ```
 
 | Field | Default | Description |
@@ -21,7 +27,7 @@ package-name:
 | `depends_on` | `[]` | Sibling keys required at build time. The workflow installs their `.deb`. |
 | `stable_release` | `false` | Set to `true` to publish to the stable channel on push. Otherwise dev only. |
 | `auto_update` | `true` | Set to `false` to exclude the package from the automated version-update workflow. |
-| `frozen_suites` | `[]` | Suites to skip during builds. |
+| `frozen` | unset | Suites that keep an older version because the new ones cannot work there, each with the `version` that stays, the `date` and the `reason`. Builds skip them. |
 | `sha256` | — | `passthrough` only, required: sha256 of the upstream `.deb` per arch (`amd64`, `arm64`, or `all`). The build fails on a mismatch; the update check fills it in. |
 
 ## package.yml
@@ -62,7 +68,7 @@ Required for `build` and `passthrough` packages. `scripts/build.sh` substitutes
 | --- | --- |
 | `control` | Required. Full control template — this is where `Depends`, `Section`, `Homepage`, `Description` and friends go. Must contain `@VERSION@`. |
 | `changelog` | Installed as `changelog.Debian.gz` (Debian Policy §12.7). |
-| `copyright` | Installed to `usr/share/doc/<pkg>/` (Debian Policy §12.7). |
+| `copyright` | Required. Authors, licence and source, taken from the project itself. Installed to `usr/share/doc/<pkg>/` (Debian Policy §12.7). |
 | `postinst`, `preinst`, `prerm`, `postrm` | Optional maintainer scripts. |
 | `control.<produce>` | Optional per-output control file for packages with multiple `produces`. |
 | `lintian-overrides` | Optional. |
@@ -70,6 +76,8 @@ Required for `build` and `passthrough` packages. `scripts/build.sh` substitutes
 Use `packages/alacritty/debian/` as a reference.
 
 ## Adding a package
+
+Check the licence at its source first: only open source software gets in.
 
 1. Add an entry to `versions.yml` with the short upstream name. This is the package
    registry — a directory without an entry here is invisible to the build workflow.

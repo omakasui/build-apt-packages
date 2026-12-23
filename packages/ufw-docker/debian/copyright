@@ -5,6 +5,6 @@ Source: https://github.com/chaifeng/ufw-docker
 
 Files: *
 Copyright: Chai Feng
-License: MIT
+License: GPL-3.0
  Refer to the upstream repository for the full license text:
  https://github.com/chaifeng/ufw-docker

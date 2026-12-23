@@ -12,6 +12,11 @@ pkg_depends_on() {
   yq e ".${1}.depends_on | join(\",\")" "$(repo_root)/versions.yml"
 }
 
+# Suites where the package keeps an older version, one per line.
+pkg_frozen_suites() {
+  yq e ".${1}.frozen // {} | keys | .[]" "$(repo_root)/versions.yml"
+}
+
 pkg_all_keys() {
   yq e 'keys | .[]' "$(repo_root)/versions.yml"
 }

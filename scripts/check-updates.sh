@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # check-updates.sh — Check upstream releases for all packages and open one PR per update.
+# Each PR merges itself once its checks pass.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib/common.sh
@@ -106,6 +107,16 @@ ensure_label() {
     2>/dev/null || true
 }
 
+# The checks to wait for are the ones the ruleset of main requires: without
+# them GitHub would merge right away.
+enable_auto_merge() {
+  local pkg="$1" pr_url="$2"
+
+  if ! gh pr merge "$pr_url" --auto --squash; then
+    log "$pkg: WARNING — auto-merge not enabled, merge ${pr_url} by hand"
+  fi
+}
+
 create_pr() {
   local pkg="$1" current="$2" new_ver="$3" upstream="$4"
   local branch="auto-update/${pkg}/${new_ver}"
@@ -201,7 +212,7 @@ This only updates the tracking field in \`versions.yml\` — \`${pkg}\` is \`ext
 
 ---
 *Created automatically by the [daily update check](../../actions/workflows/check-updates.yml).*
-*Only \`versions.yml\` is changed — merging triggers the build workflow.*"
+*Only \`versions.yml\` is changed. It merges itself when every build and check passes.*"
   fi
 
   # Retry PR creation; apply the label separately to avoid label-fetch timeouts.
@@ -214,6 +225,7 @@ This only updates the tracking field in \`versions.yml\` — \`${pkg}\` is \`ext
           --base main 2>&1); then
       pr_created=true
       gh pr edit "$pr_url" --add-label "auto-update" 2>/dev/null || true
+      enable_auto_merge "$pkg" "$pr_url"
       break
     fi
     log "$pkg: PR creation attempt ${attempt}/3 failed — ${pr_url}"
@@ -310,6 +322,12 @@ for pkg in $PACKAGES; do
 
   if [[ -z "$new_ver" ]]; then
     note "$pkg" "tag '${raw_tag}' with prefix '${tag_prefix}' yielded empty version — skipping"
+    continue
+  fi
+
+  # Tag names come from upstream and end up in shell commands and workflows.
+  if [[ ! "$new_ver" =~ ^[0-9A-Za-z][0-9A-Za-z.+~_-]*$ ]]; then
+    note "$pkg" "tag '${raw_tag}' is not a valid version — skipping"
     continue
   fi
 

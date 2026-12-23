@@ -2,7 +2,8 @@
 # depends_on:      list of sibling packages required at build time (empty [] if none).
 # auto_update:     set to false to exclude a package from the daily version check.
 # stable_release:  set to true to publish directly to stable (skips dev) on every version bump.
-# frozen_suites:   list of suites to exclude from updates (e.g. if a package version is incompatible with an older distro release).
+# frozen:          suites that keep an older version because the new ones cannot work there:
+#                  <suite>: {version, date, reason}. They are skipped by builds.
 
 adw-gtk3:
   version: "6.5"
@@ -21,7 +22,7 @@ bitwarden:
   stable_release: true
   depends_on: []
   sha256:
-    amd64: 8b74ca4a30f2e2c0def160140484bd674179e9fcaca59c4c1bd6e36d9bce814d
+    amd64: 5fa48713d33cf6e7f70c278db67a0db05b07b8c46d80220a546841dffb39f519
 bitwarden-cli:
   version: "2026.11.2"
   stable_release: true
@@ -92,7 +93,11 @@ gh:
     arm64: dc79baf37de1cd59e48ea51176ab2e2f86822da14fc1f7aec7a9c5f6792843ac
 ghostty:
   version: "1.4.0"
-  frozen_suites: [noble]
+  frozen:
+    noble:
+      version: "1.3.1"
+      date: "2026-10-28"
+      reason: "1.4.0 needs GTK 4.18 and libadwaita 1.7, noble has 4.14 and 1.5"
   depends_on:
     - gtk4-layer-shell
 glab:
@@ -146,10 +151,6 @@ niri:
 nvim:
   version: "0.13.0"
   depends_on: []
-obsidian:
-  version: "1.15.1"
-  stable_release: true
-  depends_on: []
 omakasui-archive-keyring:
   version: "1.2.1"
   stable_release: true
@@ -159,9 +160,12 @@ opencode:
   stable_release: true
   depends_on: []
 pinta:
-  version: "3.0.5"
-  frozen_suites: [noble]
-  auto_update: false
+  version: "3.1.2"
+  frozen:
+    noble:
+      version: "3.0.5"
+      date: "2026-05-11"
+      reason: "3.1 needs GTK 4.18 and libadwaita 1.7, noble has 4.14 and 1.5"
   depends_on: []
 starship:
   version: "1.28.1"
@@ -201,7 +205,7 @@ zed:
   stable_release: true
   depends_on: []
 zellij:
-  version: "0.46.1"
+  version: "0.46.2"
   depends_on: []
 zen-browser:
   version: "1.27.1b"

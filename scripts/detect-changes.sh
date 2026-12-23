@@ -107,15 +107,15 @@ for PKG in $PACKAGES; do
 
   DEPENDS=$(pkg_depends_on "$PKG")
 
-  FROZEN_SUITES=$(yq e ".${PKG}.frozen_suites // [] | join(\" \")" versions.yml)
+  FROZEN_SUITES=$(pkg_frozen_suites "$PKG")
   MATRIX_INCLUDES='[]'
   while IFS= read -r distro; do
     # In distro mode, skip packages that don't target the requested distro.
     [[ -n "$FILTER_DISTRO" && "$distro" != "$FILTER_DISTRO" ]] && continue
     BASE=$(matrix_base_image "$distro")
     SUITE=$(yq e ".distros.${distro}.suite" "$(repo_root)/build-matrix.yml")
-    if [[ -n "$FROZEN_SUITES" ]] && echo " $FROZEN_SUITES " | grep -q " $SUITE "; then
-      info "Skip: ${PKG}/${SUITE} is frozen (frozen_suites in versions.yml)"
+    if grep -qxF "$SUITE" <<< "$FROZEN_SUITES"; then
+      info "Skip: ${PKG}/${SUITE} is frozen (frozen in versions.yml)"
       continue
     fi
     while IFS= read -r arch; do
