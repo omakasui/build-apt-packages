@@ -4,7 +4,8 @@ Upstream-Contact: https://github.com/omakasui/asdcontrol
 Source: https://github.com/omakasui/asdcontrol
 
 Files: *
-Copyright: omakasui
-License: GPL-2.0
+Copyright: 2023-2024 Nicholas K. Dionysopoulos
+           Pavel Gurevich (acdcontrol, on which it is based)
+License: GPL-2.0+
  Refer to the upstream repository for the full license text:
  https://github.com/omakasui/asdcontrol

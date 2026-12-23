@@ -5,6 +5,6 @@ Source: https://launchpad.net/ubuntu/+source/yaru-theme
 
 Files: *
 Copyright: Canonical Ltd. and contributors
-License: GPL-3.0
+License: GPL-3.0 and LGPL-2.1 and LGPL-3.0 and CC-BY-SA-4.0
  Refer to the upstream repository for the full license text:
  https://github.com/ubuntu/yaru

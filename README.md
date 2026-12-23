@@ -62,7 +62,7 @@ Required for `build` and `passthrough` packages. `scripts/build.sh` substitutes
 | --- | --- |
 | `control` | Required. Full control template — this is where `Depends`, `Section`, `Homepage`, `Description` and friends go. Must contain `@VERSION@`. |
 | `changelog` | Installed as `changelog.Debian.gz` (Debian Policy §12.7). |
-| `copyright` | Installed to `usr/share/doc/<pkg>/` (Debian Policy §12.7). |
+| `copyright` | Required. Authors, licence and source, taken from the project itself. Installed to `usr/share/doc/<pkg>/` (Debian Policy §12.7). |
 | `postinst`, `preinst`, `prerm`, `postrm` | Optional maintainer scripts. |
 | `control.<produce>` | Optional per-output control file for packages with multiple `produces`. |
 | `lintian-overrides` | Optional. |

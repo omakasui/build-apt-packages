@@ -48,6 +48,28 @@ lint_source_sha256() {
   done < <(pkg_source_arches "$key")
 }
 
+# Every package names its authors, licence and source, and is open source.
+lint_copyright() {
+  local key="$1" copyright_file="$2"
+  local field license
+
+  if [[ ! -f "$copyright_file" ]]; then
+    fail "${key}: missing ${copyright_file}"
+    return
+  fi
+
+  for field in Source Copyright License; do
+    if ! grep -qE "^${field}: *[^ ]" "$copyright_file"; then
+      fail "${key}: ${copyright_file} has no '${field}'"
+    fi
+  done
+
+  license=$(sed -n 's/^License: *//p' "$copyright_file")
+  if grep -qiE 'proprietary|commercial|custom|see upstream' <<< "$license"; then
+    fail "${key}: licence '${license}' is not an open source licence"
+  fi
+}
+
 lint_one() {
   local key="$1"
   local pkg_dir="packages/${key}"
@@ -113,13 +135,21 @@ lint_one() {
     fi
     [[ ! -f "${debian_dir}/changelog" ]] && \
       warn "${key}: debian/changelog missing (required for Debian Policy §12.7)"
-    [[ ! -f "${debian_dir}/copyright" ]] && \
-      warn "${key}: debian/copyright missing (required for Debian Policy §12.7)"
   else
     # No debian/ dir: only valid for type:repackage (Docker-assembled) packages.
     if [[ "$pkg_type" == "build" ]]; then
       fail "${key}: type=build requires a debian/ directory"
     fi
+  fi
+
+  local copyright_file="${debian_dir}/copyright"
+  if [[ "$pkg_type" == "repackage" ]]; then
+    copyright_file="${pkg_dir}/packaging/copyright"
+  fi
+
+  # The keyring is built from its own repo, which ships its copyright file.
+  if [[ "$key" != "omakasui-archive-keyring" ]]; then
+    lint_copyright "$key" "$copyright_file"
   fi
 
   local distro_count valid_distros
