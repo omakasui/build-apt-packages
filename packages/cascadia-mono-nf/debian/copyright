@@ -4,7 +4,8 @@ Upstream-Contact: https://github.com/ryanoasis/nerd-fonts
 Source: https://github.com/ryanoasis/nerd-fonts
 
 Files: *
-Copyright: Ryan L McIntyre and contributors
-License: MIT
+Copyright: 2019 Microsoft Corporation (Cascadia Code)
+           2014 Ryan L McIntyre (Nerd Fonts)
+License: OFL-1.1 and MIT
  Refer to the upstream repository for the full license text:
  https://github.com/ryanoasis/nerd-fonts

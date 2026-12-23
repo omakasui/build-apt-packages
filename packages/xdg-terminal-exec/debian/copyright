@@ -4,7 +4,7 @@ Upstream-Contact: https://github.com/Vladimir-csp/xdg-terminal-exec
 Source: https://github.com/Vladimir-csp/xdg-terminal-exec
 
 Files: *
-Copyright: Vladimir Kudrya
-License: GPL-2.0
+Copyright: Vladimir Kudrya and contributors
+License: GPL-3.0+
  Refer to the upstream repository for the full license text:
  https://github.com/Vladimir-csp/xdg-terminal-exec

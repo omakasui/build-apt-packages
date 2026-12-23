@@ -112,9 +112,6 @@ niri:
 nvim:
   upstream: "github:neovim/neovim"
   tag_prefix: "v"
-obsidian:
-  upstream: "github:obsidianmd/obsidian-releases"
-  tag_prefix: "v"
 omakasui-archive-keyring:
   upstream: "github:omakasui/omakasui-archive-keyring"
   tag_prefix: "v"

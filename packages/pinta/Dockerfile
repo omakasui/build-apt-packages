@@ -1,4 +1,4 @@
-# Requires: GTK >= 4.12, libadwaita >= 1.4 (satisfied by trixie and noble).
+# Requires: GTK >= 4.18, libadwaita >= 1.7 (satisfied by trixie and resolute).
 # Upstream: https://github.com/PintaProject/Pinta
 
 ARG BASE_IMAGE
@@ -22,7 +22,10 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     webp-pixbuf-loader \
   && rm -rf /var/lib/apt/lists/*
 
-# Install .NET 8 SDK via official tarball (distro-agnostic).
+# Install the .NET SDK via official tarball (distro-agnostic).
+# Pinta targets .NET 8, out of support since November 2026: TargetFramework is
+# its own way to pick another version.
+ENV TargetFramework=net10.0
 ENV DOTNET_ROOT=/opt/dotnet-sdk
 ENV PATH="${DOTNET_ROOT}:${PATH}"
 
@@ -30,7 +33,7 @@ RUN set -e; \
     curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh; \
     chmod +x /tmp/dotnet-install.sh; \
     /tmp/dotnet-install.sh \
-      --channel 8.0 \
+      --channel 10.0 \
       --install-dir "${DOTNET_ROOT}" \
       --no-path; \
     rm /tmp/dotnet-install.sh; \
@@ -52,31 +55,29 @@ RUN make -j"$(nproc)"
 # Install Pinta files to staged tree.
 RUN make install DESTDIR=/output/staged
 
-# Bundle the .NET 8 runtime (not the full SDK) alongside Pinta.
+# Bundle the .NET runtime (not the full SDK) alongside Pinta.
 # Installed to /opt/dotnet-pinta/ — isolated, does not conflict with
 # any system dotnet installation.
 RUN set -e; \
     RUNTIME_DIR="/output/staged/opt/dotnet-pinta"; \
     mkdir -p "${RUNTIME_DIR}"; \
-    /tmp/../opt/dotnet-sdk/dotnet-install.sh 2>/dev/null || true; \
     curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh; \
     chmod +x /tmp/dotnet-install.sh; \
     /tmp/dotnet-install.sh \
-      --channel 8.0 \
+      --channel 10.0 \
       --runtime dotnet \
       --install-dir "${RUNTIME_DIR}" \
       --no-path; \
     rm /tmp/dotnet-install.sh; \
     echo "Bundled runtime: $(ls ${RUNTIME_DIR}/shared/Microsoft.NETCore.App/)"
 
-# Wrap the Pinta launcher to point at the bundled runtime.
+# Upstream's launcher runs the dotnet found in PATH: use the bundled one instead.
 RUN set -e; \
-    PINTA_BIN="/output/staged/usr/bin/pinta"; \
-    PINTA_ORIG="/output/staged/usr/bin/pinta.real"; \
-    if [[ -f "${PINTA_BIN}" ]]; then \
-      mv "${PINTA_BIN}" "${PINTA_ORIG}"; \
-      printf '#!/bin/bash\nexport DOTNET_ROOT=/opt/dotnet-pinta\nexec "%s" "$@"\n' \
-        "${PINTA_ORIG#/output/staged}" > "${PINTA_BIN}"; \
-      chmod 755 "${PINTA_BIN}"; \
-    fi; \
+    test -f /output/staged/usr/lib/pinta/Pinta.dll; \
+    test -x /output/staged/opt/dotnet-pinta/dotnet; \
+    printf '%s\n' \
+      '#!/bin/sh' \
+      'exec /opt/dotnet-pinta/dotnet /usr/lib/pinta/Pinta.dll "$@"' \
+      > /output/staged/usr/bin/pinta; \
+    chmod 755 /output/staged/usr/bin/pinta; \
     echo "Staged: $(find /output/staged -type f | wc -l) files"

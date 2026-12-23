@@ -1,5 +1,6 @@
 # Runs every 6 hours (or on demand) and opens one PR per package
 # that has a new upstream release.  Only versions.yml is changed per PR.
+# A PR merges itself when the checks required on main pass.
 name: Check for upstream updates
 
 on:

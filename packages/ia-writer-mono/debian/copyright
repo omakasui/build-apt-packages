@@ -4,7 +4,8 @@ Upstream-Contact: https://github.com/iaolo/iA-Fonts
 Source: https://github.com/iaolo/iA-Fonts
 
 Files: *
-Copyright: iA Inc.
-License: Custom — see upstream for license
+Copyright: 2018 Information Architects Inc.
+           2017 IBM Corp. (IBM Plex, on which it is based)
+License: OFL-1.1
  Refer to the upstream repository for the full license text:
  https://github.com/iaolo/iA-Fonts

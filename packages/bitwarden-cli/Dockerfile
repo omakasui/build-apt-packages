@@ -1,4 +1,5 @@
 # Upstream: https://github.com/bitwarden/clients
+# The oss builds leave out the code under the Bitwarden License, which is not open source.
 
 ARG BASE_IMAGE
 FROM ${BASE_IMAGE:-debian:trixie-slim}
@@ -18,8 +19,8 @@ WORKDIR /work
 
 RUN set -e; \
     case "${TARGETARCH}" in \
-      amd64) BW_ZIP="bw-bit-linux-${VERSION}.zip"        ;; \
-      arm64) BW_ZIP="bw-bit-linux-arm64-${VERSION}.zip"  ;; \
+      amd64) BW_ZIP="bw-oss-linux-${VERSION}.zip"        ;; \
+      arm64) BW_ZIP="bw-oss-linux-arm64-${VERSION}.zip"  ;; \
       *)     echo "Unsupported arch: ${TARGETARCH}"; exit 1 ;; \
     esac; \
     \
