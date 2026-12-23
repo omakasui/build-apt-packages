@@ -27,6 +27,7 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
     libbz2-dev \
     libgtk-4-dev \
     libadwaita-1-dev \
+    libgtk4-layer-shell-dev \
     minisign \
     libxml2-utils \
     gobject-introspection \
@@ -52,17 +53,6 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
 
 # Verify blueprint-compiler is on PATH.
 RUN which blueprint-compiler && blueprint-compiler --version
-
-# Install libgtk4-layer-shell0 from the pre-built dep .deb.
-# The workflow places it in deps/ inside the build context.
-COPY deps/ /tmp/deps/
-RUN set -e; \
-    DEB=$(ls /tmp/deps/libgtk4-layer-shell0_*_${TARGETARCH}.deb 2>/dev/null | head -1); \
-    if [[ -z "$DEB" ]]; then \
-      echo "ERROR: libgtk4-layer-shell0 dep not found in deps/"; exit 1; \
-    fi; \
-    apt-get install -y --no-install-recommends "$DEB"; \
-    ldconfig
 
 # Install zig 0.17.0 from ziglang.org
 RUN set -e; \
