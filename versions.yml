@@ -160,13 +160,12 @@ opencode:
   stable_release: true
   depends_on: []
 pinta:
-  version: "3.0.5"
+  version: "3.1.2"
   frozen:
     noble:
       version: "3.0.5"
       date: "2026-05-11"
       reason: "3.1 needs GTK 4.18 and libadwaita 1.7, noble has 4.14 and 1.5"
-  auto_update: false
   depends_on: []
 starship:
   version: "1.28.1"
