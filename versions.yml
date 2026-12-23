@@ -21,7 +21,7 @@ bitwarden:
   stable_release: true
   depends_on: []
   sha256:
-    amd64: 8b74ca4a30f2e2c0def160140484bd674179e9fcaca59c4c1bd6e36d9bce814d
+    amd64: 5fa48713d33cf6e7f70c278db67a0db05b07b8c46d80220a546841dffb39f519
 bitwarden-cli:
   version: "2026.11.2"
   stable_release: true
