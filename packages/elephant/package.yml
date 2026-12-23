@@ -2,6 +2,7 @@ type: repackage
 produces:
   - elephant
   - elephant-1password
+  - elephant-all
   - elephant-bitwarden
   - elephant-bluetooth
   - elephant-bookmarks
