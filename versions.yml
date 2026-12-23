@@ -107,8 +107,7 @@ glab:
     amd64: c9891fa7d9a5c8a68dfc5e2434f0dac48351ac2b7bfd4b00a4d7a5538bae5ed9
     arm64: b840bc54c48c068986be17af7f6a84b05c5d3a16ffa6855587badff9af864b3e
 gtk4-layer-shell:
-  version: "1.1.0"
-  auto_update: false
+  version: "1.3.0"
   depends_on: []
 gum:
   version: "2.0.2"

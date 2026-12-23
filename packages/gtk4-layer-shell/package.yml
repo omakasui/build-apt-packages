@@ -2,7 +2,6 @@ type: build
 layer_cache: true
 produces:
   - libgtk4-layer-shell0
+# Debian 13 and Ubuntu 26.04 have their own.
 distros:
-  - debian13
   - ubuntu2404
-  - ubuntu2604
