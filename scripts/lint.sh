@@ -70,6 +70,36 @@ lint_copyright() {
   fi
 }
 
+# A freeze says which version stays, since when and why.
+lint_frozen() {
+  local key="$1"
+  local suite field value distro
+  local target_suites=""
+
+  while IFS= read -r distro; do
+    [[ -z "$distro" ]] && continue
+    target_suites+="$(yq e ".distros.${distro}.suite" build-matrix.yml)"$'\n'
+  done < <(pkg_distros "$key")
+
+  while IFS= read -r suite; do
+    [[ -z "$suite" ]] && continue
+
+    if ! grep -qxF "$suite" <<< "$target_suites"; then
+      fail "${key}: frozen on '${suite}', which is not one of its suites"
+    fi
+
+    for field in version date reason; do
+      value=$(yq e ".${key}.frozen.${suite}.${field} // \"\"" versions.yml)
+
+      if [[ -z "$value" ]]; then
+        fail "${key}: frozen.${suite} has no '${field}'"
+      elif [[ "$field" == "date" && ! "$value" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+        fail "${key}: frozen.${suite}.date '${value}' is not YYYY-MM-DD"
+      fi
+    done
+  done < <(pkg_frozen_suites "$key")
+}
+
 lint_one() {
   local key="$1"
   local pkg_dir="packages/${key}"
@@ -151,6 +181,8 @@ lint_one() {
   if [[ "$key" != "omakasui-archive-keyring" ]]; then
     lint_copyright "$key" "$copyright_file"
   fi
+
+  lint_frozen "$key"
 
   local distro_count valid_distros
   distro_count=$(yq e '.distros | length' "$pkg_yaml" 2>/dev/null || echo 0)

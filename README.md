@@ -12,7 +12,11 @@ package-name:
   depends_on: []
   stable_release: false
   auto_update: true
-  frozen_suites: []
+  frozen:
+    noble:
+      version: "1.2.0"
+      date: "2026-10-28"
+      reason: "1.2.1 needs GTK 4.18, noble has 4.14"
 ```
 
 | Field | Default | Description |
@@ -21,7 +25,7 @@ package-name:
 | `depends_on` | `[]` | Sibling keys required at build time. The workflow installs their `.deb`. |
 | `stable_release` | `false` | Set to `true` to publish to the stable channel on push. Otherwise dev only. |
 | `auto_update` | `true` | Set to `false` to exclude the package from the automated version-update workflow. |
-| `frozen_suites` | `[]` | Suites to skip during builds. |
+| `frozen` | unset | Suites that keep an older version because the new ones cannot work there, each with the `version` that stays, the `date` and the `reason`. Builds skip them. |
 | `sha256` | — | `passthrough` only, required: sha256 of the upstream `.deb` per arch (`amd64`, `arm64`, or `all`). The build fails on a mismatch; the update check fills it in. |
 
 ## package.yml
