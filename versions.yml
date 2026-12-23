@@ -206,7 +206,7 @@ zed:
   stable_release: true
   depends_on: []
 zellij:
-  version: "0.46.1"
+  version: "0.46.2"
   depends_on: []
 zen-browser:
   version: "1.27.1b"
