@@ -146,10 +146,6 @@ niri:
 nvim:
   version: "0.13.0"
   depends_on: []
-obsidian:
-  version: "1.15.1"
-  stable_release: true
-  depends_on: []
 omakasui-archive-keyring:
   version: "1.2.1"
   stable_release: true
