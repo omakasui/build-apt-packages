@@ -91,7 +91,7 @@ Manual trigger: GitHub > Actions > **Build package** > Run workflow.
 
 ## Inter-package dependencies
 
-List sibling package keys in `depends_on`. The workflow downloads their `.deb` from the latest release and installs it in the build container before the build starts.
+List sibling package keys in `depends_on`. The workflow downloads their `.deb` from the latest release and installs it in the build container before the build starts. A dependency that is not built for a distribution comes from the distribution itself: the Dockerfile installs it with `apt`.
 
 ## Local build
 

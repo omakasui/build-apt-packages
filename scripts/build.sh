@@ -51,7 +51,7 @@ echo "  Output  : ${OUTPUT_DIR}"
 echo "═══════════════════════════════════════════════════════════"
 
 # Download depends_on .deb files
-# Deps are sibling packages required at Docker build time (e.g. ghostty → gtk4-layer-shell).
+# Deps are sibling packages required at Docker build time (e.g. walker → gtk4-layer-shell).
 
 if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
   DEPS_DIR="${PKG_DIR}/deps"
@@ -59,6 +59,9 @@ if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
   IFS=',' read -ra DEPS <<< "$DEPENDS_ON"
   for dep in "${DEPS[@]}"; do
     [[ -z "$dep" ]] && continue
+    if ! pkg_distros "$dep" | grep -qxF "$DISTRO"; then
+      info "Dep ${dep}: not built for ${DISTRO}, the distribution has its own"; continue
+    fi
     DEP_VERSION=$(yq e ".${dep}.version // \"\"" versions.yml)
     [[ -n "$DEP_VERSION" && "$DEP_VERSION" != "null" ]] || die "dep '${dep}' not in versions.yml"
     DEP_NAME=$(yq e '.produces[0] // ""' "packages/${dep}/package.yml" 2>/dev/null || true)

@@ -23,16 +23,16 @@ ENV PATH="/root/.cargo/bin:${PATH}"
 
 ARG VERSION
 ARG TARGETARCH
+ARG SUITE
 
-# Install libgtk4-layer-shell0 from the pre-built dep .deb.
-# The workflow places it in deps/ inside the build context.
+# gtk4-layer-shell comes from the distribution, or from our own package where
+# there is none: build.sh places it in deps/ inside the build context.
 COPY deps/ /tmp/deps/
 RUN set -e; \
-    DEB=$(ls /tmp/deps/libgtk4-layer-shell0_*_${TARGETARCH}.deb 2>/dev/null | head -1); \
-    if [[ -z "$DEB" ]]; then \
-      echo "ERROR: libgtk4-layer-shell0 dep not found in deps/"; exit 1; \
-    fi; \
-    apt-get install -y --no-install-recommends "$DEB"; \
+    DEB=$(ls /tmp/deps/libgtk4-layer-shell0_*+${SUITE}_${TARGETARCH}.deb 2>/dev/null | head -1); \
+    apt-get update -qq; \
+    apt-get install -y --no-install-recommends "${DEB:-libgtk4-layer-shell-dev}"; \
+    rm -rf /var/lib/apt/lists/*; \
     ldconfig
 
 WORKDIR /build
