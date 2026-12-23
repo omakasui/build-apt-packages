@@ -3,13 +3,8 @@
 name: Validate
 
 on:
+  # No paths filter: this check is required on main.
   pull_request:
-    paths:
-      - 'scripts/**'
-      - 'packages/**'
-      - 'versions.yml'
-      - 'build-matrix.yml'
-      - '.github/workflows/validate.yml'
   push:
     branches:
       - main

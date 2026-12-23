@@ -1,7 +1,12 @@
 # Triggered on versions.yml changes (detects which packages changed) or manually.
+# On a pull request it only builds: nothing is released or published.
 name: Build package
 
 on:
+  # No paths filter: "Build check" is required on main, and a check that never
+  # starts would block the pull request.
+  pull_request:
+
   push:
     branches:
       - main
@@ -36,6 +41,9 @@ on:
         options:
           - dev
           - stable
+
+permissions:
+  contents: read
 
 jobs:
   detect:
@@ -163,7 +171,7 @@ jobs:
               --arch   "${{ matrix.arch }}" \
               --output-dir output
           else
-            GH_TOKEN="${{ secrets.APT_PKG_DISPATCH_TOKEN }}" bash scripts/build.sh "${PKG}" \
+            GH_TOKEN="${{ github.token }}" bash scripts/build.sh "${PKG}" \
               --distro "${{ matrix.distro }}" \
               --arch   "${{ matrix.arch }}" \
               --output-dir output
@@ -180,7 +188,7 @@ jobs:
   release-core:
     name: "[core] Release ${{ matrix.package_entry.package }}"
     needs: [detect, build-core]
-    if: inputs.package == '' && needs.detect.outputs.core_builds != '[]'
+    if: github.event_name != 'pull_request' && inputs.package == '' && needs.detect.outputs.core_builds != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -288,7 +296,7 @@ jobs:
               --output-dir output
           else
             # GH_TOKEN only needed here: build.sh downloads depends_on .deb releases via `gh`.
-            GH_TOKEN="${{ secrets.APT_PKG_DISPATCH_TOKEN }}" bash scripts/build.sh "${PKG}" \
+            GH_TOKEN="${{ github.token }}" bash scripts/build.sh "${PKG}" \
               --distro "${{ matrix.distro }}" \
               --arch   "${{ matrix.arch }}" \
               --output-dir output
@@ -303,10 +311,26 @@ jobs:
           if-no-files-found: ignore
           retention-days: 1
 
+  # One result for all the builds of a pull request, required on main.
+  build-check:
+    name: Build check
+    needs: [detect, build-core, build]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the build results
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: |
+          if [[ "$FAILED" == "true" ]]; then
+            echo "::error::a build failed or was cancelled"
+            exit 1
+          fi
+
   release:
     name: Create GitHub Release — ${{ matrix.package_entry.package }}
     needs: [detect, build]
-    if: "!failure() && !cancelled() && needs.detect.outputs.dependent_builds != '[]'"
+    if: "!failure() && !cancelled() && github.event_name != 'pull_request' && needs.detect.outputs.dependent_builds != '[]'"
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -366,7 +390,7 @@ jobs:
   trigger-apt-update:
     name: Trigger apt-packages (batch)
     needs: [detect, release]
-    if: "!failure() && !cancelled() && needs.detect.outputs.builds != '[]'"
+    if: "!failure() && !cancelled() && github.event_name != 'pull_request' && needs.detect.outputs.builds != '[]'"
     runs-on: ubuntu-latest
 
     steps:
