@@ -156,7 +156,7 @@ omakasui-archive-keyring:
   stable_release: true
   depends_on: []
 opencode:
-  version: "2.6.6"
+  version: "2.6.7"
   stable_release: true
   depends_on: []
 pinta:
