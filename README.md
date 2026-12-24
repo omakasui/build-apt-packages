@@ -1,4 +1,4 @@
-# omakasui/build-apt-packages
+# omakasui/omakasui-packages
 
 Builds and publishes APT packages distributed via [omakasui/apt-packages](https://github.com/omakasui/apt-packages).
 

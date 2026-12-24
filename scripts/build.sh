@@ -73,7 +73,7 @@ if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
     command -v gh >/dev/null 2>&1 || { warn "gh CLI not found — place ${DEP_FILE} manually"; continue; }
     step "Downloading dep: ${DEP_NAME} v${DEP_VERSION} (${SUITE}/${ARCH})..."
     gh release download "${dep}-${DEP_VERSION}" \
-      --repo omakasui/build-apt-packages \
+      --repo omakasui/omakasui-packages \
       --pattern "${DEP_NAME}_${DEP_VERSION}-1+${SUITE}_${ARCH}.deb" \
       --output "$DEP_FILE" \
       || die "Failed to download dep '${DEP_NAME} ${DEP_VERSION}'. Build '${dep}' for ${DISTRO} first."
