@@ -305,6 +305,13 @@ for pkg in $PACKAGES; do
     continue
   fi
 
+  # An older one means that the upstream withdrew a release: apt would not
+  # install it, and the archive refuses it.
+  if dpkg --compare-versions "$new_ver" lt "$current"; then
+    note "$pkg" "the latest is ${new_ver}, older than ${current} — skipping"
+    continue
+  fi
+
   create_pr "$pkg" "$current" "$new_ver" "$upstream"
 done
 
