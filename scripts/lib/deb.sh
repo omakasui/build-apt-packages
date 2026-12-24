@@ -47,6 +47,33 @@ stage_docs() {
   return 0
 }
 
+# <licence> <source> <authors> of a copyright file, separated by tabs: those of
+# the software itself, which come first. Authors go on one line, without years.
+copyright_credit() {
+  awk -v OFS='\t' '
+    /^[^ ]/ { in_authors = 0 }
+
+    /^Source:/ { source = $2 }
+
+    /^License:/ && license == "" {
+      license = $0
+      sub(/^License: */, "", license)
+    }
+
+    /^Copyright:/ && authors == "" {
+      in_authors = 1
+      sub(/^Copyright:/, "")
+    }
+
+    in_authors {
+      sub(/^ *([0-9-]+ +)?/, "")
+      authors = authors (authors == "" ? "" : ", ") $0
+    }
+
+    END { print license, source, authors }
+  ' "$1"
+}
+
 stage_maintainer_scripts() {
   local deb_root="$1" debian_dir="$2" script src
   for script in postinst preinst prerm postrm; do

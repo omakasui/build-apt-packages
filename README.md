@@ -44,7 +44,7 @@ If you are an upstream maintainer and have concerns about the distribution of yo
 3. The archive's index is updated and signed: the package is on the dev channel, or on stable too with `stable_release`.
 4. **Archive** promotes it from dev to stable, by hand.
 
-The archive is the [`archive`](https://github.com/omakasui/omakasui-packages/tree/archive) branch, served by GitHub Pages: the index and the signed metadata, written by `scripts/archive.sh` and only from CI. The `.deb` files stay in the releases, where `worker/` redirects the downloads. A release is deleted once no index names it, at least two days after its package was replaced.
+The archive is the [`archive`](https://github.com/omakasui/omakasui-packages/tree/archive) branch, served by GitHub Pages: the index and the signed metadata, written by `scripts/archive.sh` and only from CI. `scripts/credits.sh` adds the authors, licence and source of every package, and the frozen ones, which the site shows. The `.deb` files stay in the releases, where `worker/` redirects the downloads. A release is deleted once no index names it, at least two days after its package was replaced.
 
 | Workflow | Runs | What it does |
 | --- | --- | --- |

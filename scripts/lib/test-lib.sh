@@ -51,6 +51,28 @@ check "the changelog has the version, its revision and the suite" \
   "pkg (1.2.3-2+noble) noble; urgency=low" \
   "$(zcat "${SANDBOX}/docs/usr/share/doc/pkg/changelog.Debian.gz")"
 
+# copyright_credit
+
+cat > "${SANDBOX}/copyright" <<'COPYRIGHT'
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://example.org/font
+
+Files: *
+Copyright: 2019-2021 First Author (the font)
+           2014 Second Author
+           3rd Party Inc.
+License: OFL-1.1 and MIT
+ Refer to the upstream repository.
+
+Files: debian/*
+Copyright: 2026 Packager
+License: ISC
+COPYRIGHT
+
+check "a credit has the licence, the source and the authors of the software" \
+  "OFL-1.1 and MIT|https://example.org/font|First Author (the font), Second Author, 3rd Party Inc." \
+  "$(copyright_credit "${SANDBOX}/copyright" | tr '\t' '|')"
+
 # resolve_produces
 
 mkdir -p "${SANDBOX}/rp"

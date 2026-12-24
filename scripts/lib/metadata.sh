@@ -67,6 +67,17 @@ pkg_produces() {
   fi
 }
 
+# A repackage recipe assembles its .deb itself, and has no debian/.
+pkg_copyright_file() {
+  local folder="debian"
+
+  if [[ "$(pkg_type "$1")" == "repackage" ]]; then
+    folder="packaging"
+  fi
+
+  echo "$(repo_root)/packages/${1}/${folder}/copyright"
+}
+
 pkg_distros() {
   local yaml
   yaml=$(_pkg_yaml "$1")

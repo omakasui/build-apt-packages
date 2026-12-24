@@ -44,7 +44,11 @@ jobs:
       PACKAGES: ${{ inputs.packages }}
       CHANNEL: ${{ inputs.channel }}
     steps:
+      # The latest main: a run that waited in the queue would bring back older
+      # credits.
       - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - uses: actions/checkout@v6
         with:
@@ -81,6 +85,9 @@ jobs:
               bash scripts/archive.sh remove archive "$TARGET" "$PACKAGES" ${CHANNEL:+"$CHANNEL"}
               ;;
           esac
+
+      - name: Update the credits
+        run: bash scripts/credits.sh archive
 
       - name: Sign and publish
         run: |

@@ -167,8 +167,12 @@ jobs:
       contents: write
 
     steps:
+      # The latest main: a run that waited in the queue would bring back older
+      # credits.
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Checkout the archive
         uses: actions/checkout@v6
@@ -201,6 +205,9 @@ jobs:
           done
 
           bash scripts/archive.sh build archive --sign
+
+      - name: Update the credits
+        run: bash scripts/credits.sh archive
 
       - name: Release the files
         timeout-minutes: 60

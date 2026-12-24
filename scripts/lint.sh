@@ -54,13 +54,13 @@ lint_copyright() {
   local field license
 
   if [[ ! -f "$copyright_file" ]]; then
-    fail "${key}: missing ${copyright_file}"
+    fail "${key}: missing ${copyright_file#"${REPO_ROOT}/"}"
     return
   fi
 
   for field in Source Copyright License; do
     if ! grep -qE "^${field}: *[^ ]" "$copyright_file"; then
-      fail "${key}: ${copyright_file} has no '${field}'"
+      fail "${key}: ${copyright_file#"${REPO_ROOT}/"} has no '${field}'"
     fi
   done
 
@@ -183,12 +183,7 @@ lint_one() {
     fi
   fi
 
-  local copyright_file="${debian_dir}/copyright"
-  if [[ "$pkg_type" == "repackage" ]]; then
-    copyright_file="${pkg_dir}/packaging/copyright"
-  fi
-
-  lint_copyright "$key" "$copyright_file"
+  lint_copyright "$key" "$(pkg_copyright_file "$key")"
   lint_revision "$key"
   lint_frozen "$key"
 
