@@ -572,7 +572,7 @@ SHA1: 50898d38defec8d0209abee9b1f15325b9c6e51d
 SHA256: d3fc652452054be7a9978f6f600be13aa1da49f98ff755f56ba98b0486300ed5
 
 Package: fastfetch
-Version: 2.72.0-1+resolute
+Version: 2.73.1-1+resolute
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -580,30 +580,30 @@ Description: Fast neofetch-like system information tool
 Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
-Section: devel
-Installed-Size: 4464
-Filename: pool/fastfetch-2.72.0/fastfetch_2.72.0-1+resolute_arm64.deb
-Size: 1025994
-MD5sum: 32b39a3e68a88dcb4191b74d5106f607
-SHA1: b5bf3f12b8354471f13e5850e71c957397093a80
-SHA256: 659df60033aaead808d0d90f143e80e47cb6c02d653bca88d442fbec4ebb5bee
+Section: utils
+Installed-Size: 4524
+Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+resolute_arm64.deb
+Size: 1042794
+MD5sum: 0c47214c9516d29e494b2f18eea32157
+SHA1: ef14ee9f14620efb2174f6e7144718d5b4eed508
+SHA256: c43d923b5fc7b285c3963a8da04f79abbcb4671360bbfbc71024180535e456b2
 
 Package: fonts-cascadia-mono-nf
-Version: 3.5.0-1+resolute
+Version: 3.5.1-1+resolute
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 98960
+Installed-Size: 100544
 Conflicts: font-cascadia-mono-nf
 Replaces: font-cascadia-mono-nf
 Section: fonts
 Priority: optional
 Homepage: https://github.com/ryanoasis/nerd-fonts
 Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
-Filename: pool/cascadia-mono-nf-3.5.0/fonts-cascadia-mono-nf_3.5.0-1+resolute_all.deb
-Size: 7446510
-MD5sum: 5ae0c26ae878a6343477f69a2285bd1d
-SHA1: 0ba8416e3e1fe6b6be568104dba2edaa41237309
-SHA256: d4c3062240f42f91acd0fbbe16bae71968dc546ca30bea9813b7c35d5911d58b
+Filename: pool/cascadia-mono-nf-3.5.1/fonts-cascadia-mono-nf_3.5.1-1+resolute_all.deb
+Size: 7469954
+MD5sum: 260a9ee1a0721175c20e1e7c3ef6592c
+SHA1: 1790f7d11caccc31d8f2f5bc203d79b6eb7f5eaf
+SHA256: a1954988eef4eedd67c3e202ddf4acbf22dd2eba2929c9a70aeb74ec2dead6ab
 
 Package: fonts-ia-writer-mono
 Version: 20260310-1+resolute
@@ -636,7 +636,7 @@ SHA1: e329f2291308bf40a7bf6a9fb48659e42d639b36
 SHA256: a8d83e6555cef66a1b3fad2a113ee480c2500393cc7d9a097d328c3beaf43d89
 
 Package: foot
-Version: 1.28.0-1+resolute
+Version: 1.29.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 944
@@ -650,14 +650,14 @@ Homepage: https://codeberg.org/dnkl/foot
 Description: Fast, lightweight and minimalistic Wayland terminal emulator.
  Supports server/client mode, sixel graphics, scrollback search,
  URL detection and grapheme shaping.
-Filename: pool/foot-1.28.0/foot_1.28.0-1+resolute_arm64.deb
-Size: 323096
-MD5sum: 2b183ea1494823419d49d7735bebb563
-SHA1: 16cc9f9ffee672f5ca4e49088b11dab1a4a66f4d
-SHA256: 8d2be5aa7bfe0ad9f069f7fa1070290c668874d210bd3f783380979052d9067b
+Filename: pool/foot-1.29.0/foot_1.29.0-1+resolute_arm64.deb
+Size: 324680
+MD5sum: 2bfd4b8aefc899096a88f3ca9fa7192f
+SHA1: 6508eadf0e5b8776bfc6cbb28f434710730b1b66
+SHA256: acd9bd1eabc29746e69db4b2b6b1fd94dd218c6cad53a418d5904801c225bd1f
 
 Package: foot-themes
-Version: 1.28.0-1+resolute
+Version: 1.29.0-1+resolute
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 364
@@ -670,11 +670,11 @@ Description: Color themes for the foot terminal emulator.
  .
   [main]
   include=/usr/share/foot/themes/<theme>
-Filename: pool/foot-themes-1.28.0/foot-themes_1.28.0-1+resolute_all.deb
-Size: 16052
-MD5sum: bf53e98a0e1c4e15334fd86f2d618666
-SHA1: 0a402f436513feec928fdd357418dfd3e2d7b9e5
-SHA256: a173369c3e1b86ff4b2da3d1df8d9aa6fd6dd403eba1a75713ffb0c09dca43fb
+Filename: pool/foot-themes-1.29.0/foot-themes_1.29.0-1+resolute_all.deb
+Size: 16060
+MD5sum: adda3ec23da56f37273f49dc88d389a3
+SHA1: 2178db4856bc9f06555958c997c96bfc55503a10
+SHA256: e15bca57a21af2e164548befd894aff2934bdbbb070e3bfee7c96b7f9c82f4e5
 
 Package: forgejo-cli
 Version: 0.7.0-1+resolute
@@ -698,10 +698,10 @@ SHA1: d3978d46baa3d074534083bbc48a397ee42d9b6a
 SHA256: e38722d1739a4b9f32ae1baa4b52d2e4119cdcbaf480d7530da9c5309984c9df
 
 Package: fzf
-Version: 0.75.0-1+resolute
+Version: 0.76.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5136
+Installed-Size: 5264
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -711,11 +711,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.75.0/fzf_0.75.0-1+resolute_arm64.deb
-Size: 1725476
-MD5sum: 618df32196a4177d92ebb913ff834fc6
-SHA1: 6b400cfb6dc8fc57cb3d3dc3d19f27de449043ff
-SHA256: eb80ce9b3bc9ed8313a8adcd34877c9fb74e2c85fc9923134acf60d88507f5f1
+Filename: pool/fzf-0.76.0/fzf_0.76.0-1+resolute_arm64.deb
+Size: 1777750
+MD5sum: d72397b815829ad24927b24af083be64
+SHA1: e91d236397ea73a1d06d26f6f00437085b6a3d3d
+SHA256: 14e2219a484e17aef8db908a94903f170f06e08809d1878bd7b0da226e8e14d7
 
 Package: gh
 Version: 2.108.0-1+resolute
@@ -824,21 +824,21 @@ SHA1: 840090adb800ccef67fcc4601e06e431d68a2975
 SHA256: e9638d8f0093fa8ce47135865a630eee7e83d91a4e8e28c0cef34376ad71119f
 
 Package: lazygit
-Version: 0.66.3-1+resolute
+Version: 0.68.0-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 18896
+Installed-Size: 19984
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.66.3/lazygit_0.66.3-1+resolute_arm64.deb
-Size: 5239206
-MD5sum: 31bbae1eba9fef34148fe3b856fa249d
-SHA1: 199f6723b9539c62c3341d03de2fd123b835b5c3
-SHA256: d454218840dea990fd6b05882973eab3b77caa72c10a4bd505862837f8a08942
+Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+resolute_arm64.deb
+Size: 5653216
+MD5sum: 870fdb2541d080f6276b159b2a979530
+SHA1: 5ba49179c8b45157fde8bbd41e0b64883338feb1
+SHA256: 23c28be937e7708eafc7c0bdf57c520e686c24888d4ac64bdf6730b3cfbef339
 
 Package: libghostty-vt-dev
 Version: 1.4.0-1+resolute
@@ -1074,19 +1074,19 @@ SHA1: ae7e4ca8be3b6a7693281bb20263e3c83bfa796a
 SHA256: e9188d4e858777097078f45c84ce7716934c77b36aa57d09591807aa60c3c7fe
 
 Package: starship
-Version: 1.28.0-1+resolute
+Version: 1.28.1-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 9904
+Installed-Size: 10804
 Section: shells
 Priority: optional
 Homepage: https://starship.rs
 Description: The minimal, blazing-fast, and infinitely customizable prompt for any shell.
-Filename: pool/starship-1.28.0/starship_1.28.0-1+resolute_arm64.deb
-Size: 3453328
-MD5sum: b94e426c569637d2a421b2ecbf7e951d
-SHA1: 9846ffdc0d4dbd4f71d43d8d64d4e527709a1b57
-SHA256: 9479da10ea7e59116fdb93d0b98d089f5f9048d813a2c99e87ae9bf12cae2d0f
+Filename: pool/starship-1.28.1/starship_1.28.1-1+resolute_arm64.deb
+Size: 3793376
+MD5sum: 6836709b8b66e36122ae43eb7dd46f6b
+SHA1: 764ef40cc4d36592e0f78a2cfe2d242b7b417d09
+SHA256: 590a6ac861f745b327029785c0c22e1d7f32369116a2988c12d77f1d36a65527
 
 Package: television
 Version: 0.15.9-1+resolute
@@ -1234,20 +1234,20 @@ SHA1: b2cb5524993648375ae309327d4fbfb0b1bd4565
 SHA256: 5461dd39ca8141001a4ca36e09d3e5b7e934c6b49ea31e57bb8956e194d81f90
 
 Package: zellij
-Version: 0.46.1-1+resolute
+Version: 0.46.2-1+resolute
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 73440
+Installed-Size: 73508
 Section: utils
 Priority: optional
 Homepage: https://zellij.dev
 Description: A terminal workspace with batteries included.
  Provides layouts, sessions, plugins and a scripting API.
-Filename: pool/zellij-0.46.1/zellij_0.46.1-1+resolute_arm64.deb
-Size: 26636804
-MD5sum: f7c37c463fc4e6c2083b4329a2c04bc7
-SHA1: 19a34834378d1ccb14cf40f7ae0311fe7c383359
-SHA256: 2970934bdfe97b282cc1c318809b4a240ae953f2c3f58360df90d22a82f2b452
+Filename: pool/zellij-0.46.2/zellij_0.46.2-1+resolute_arm64.deb
+Size: 26722040
+MD5sum: cc1c087b59525508738ce65eb546536c
+SHA1: a32828c629f7fc5f0f0a140265614b37ace4d6ac
+SHA256: 7ab8e37f92843fd4ecd98d3fdaa75b6c117819318abc4de9fad5d88480468e7c
 
 Package: zen-browser
 Version: 1.28b-1+resolute

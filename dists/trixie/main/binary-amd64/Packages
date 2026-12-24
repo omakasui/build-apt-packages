@@ -592,7 +592,7 @@ SHA1: 86a277a03e0683814c2cc451e16ec1212d6704e9
 SHA256: 83e1a3ba42d5eb195ab60e0fb3c03edb5155b7e4c056d8a40fb3dfaaa710cf0b
 
 Package: fastfetch
-Version: 2.72.0-1+trixie
+Version: 2.73.1-1+trixie
 Architecture: amd64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -600,30 +600,30 @@ Description: Fast neofetch-like system information tool
 Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
-Section: devel
-Installed-Size: 4656
-Filename: pool/fastfetch-2.72.0/fastfetch_2.72.0-1+trixie_amd64.deb
-Size: 977404
-MD5sum: f2ad1dc4a1a58adec26f69bf6bd18f00
-SHA1: eca2256e3cffda8882c8a22d2e5a85ee75aa3c1e
-SHA256: 9e13242310bbb549806a9fb9b8e1e7ec04304d6d5e8d1755516e7c8d1f430f16
+Section: utils
+Installed-Size: 4720
+Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+trixie_amd64.deb
+Size: 1002282
+MD5sum: 15b632ebb25ad1342c42445d2906256b
+SHA1: a5f9b73ef0fa9a856552ce815bed830a5850439d
+SHA256: 94080a957aa0f36fe3a827d4a3df7d5c441408e92b6f9952841b7fe36a15f752
 
 Package: fonts-cascadia-mono-nf
-Version: 3.5.0-1+trixie
+Version: 3.5.1-1+trixie
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 98960
+Installed-Size: 100544
 Conflicts: font-cascadia-mono-nf
 Replaces: font-cascadia-mono-nf
 Section: fonts
 Priority: optional
 Homepage: https://github.com/ryanoasis/nerd-fonts
 Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
-Filename: pool/cascadia-mono-nf-3.5.0/fonts-cascadia-mono-nf_3.5.0-1+trixie_all.deb
-Size: 7446316
-MD5sum: d3782856b194204105f3a97f572dd066
-SHA1: bdbf68bd920eb1c45398b1ac2626fa7b9c6389bf
-SHA256: f24d8627bc5ee297ffb1e0899f76b604e245c85d4a5ac6dca6fa732316dca18d
+Filename: pool/cascadia-mono-nf-3.5.1/fonts-cascadia-mono-nf_3.5.1-1+trixie_all.deb
+Size: 7470202
+MD5sum: c73861a8045c30f8cca2f5139ec18385
+SHA1: 1b65f2c5e5b41459faa9239e6d9bcc1051559d2e
+SHA256: ab83ee1315fde84d8c90aad686b24ab414f70ae1bbfc3f22c337537e0952e09f
 
 Package: fonts-ia-writer-mono
 Version: 20260310-1+trixie
@@ -656,7 +656,7 @@ SHA1: 618d0836408029b956ee3c6ff3393d5e6200c605
 SHA256: e1f43c1faf79957069bb865f941a6da01df12e44e3523155db4959149cdcc07d
 
 Package: foot
-Version: 1.28.0-1+trixie
+Version: 1.29.0-1+trixie
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 796
@@ -670,14 +670,14 @@ Homepage: https://codeberg.org/dnkl/foot
 Description: Fast, lightweight and minimalistic Wayland terminal emulator.
  Supports server/client mode, sixel graphics, scrollback search,
  URL detection and grapheme shaping.
-Filename: pool/foot-1.28.0/foot_1.28.0-1+trixie_amd64.deb
-Size: 310462
-MD5sum: 28f8b120a733a2de453263c67c26bd17
-SHA1: 3b245d38c9b54a2b468ffd0f25b4cd61c59a1246
-SHA256: 3d7afefade07757d321c1c5bb23a1f81db6869f8d9c96225e1fe6eb6f4d0bbbd
+Filename: pool/foot-1.29.0/foot_1.29.0-1+trixie_amd64.deb
+Size: 311116
+MD5sum: 922ea0eaa474343da1102599fe1ce35a
+SHA1: 8a74e25f40685dbd25fcfac416cf51349ea1da0e
+SHA256: 8ee3f90e62a4ff2aff33f69acfdfaca87f07de8b9a090534c7ba14b90d3f614e
 
 Package: foot-themes
-Version: 1.28.0-1+trixie
+Version: 1.29.0-1+trixie
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: 364
@@ -690,11 +690,11 @@ Description: Color themes for the foot terminal emulator.
  .
   [main]
   include=/usr/share/foot/themes/<theme>
-Filename: pool/foot-themes-1.28.0/foot-themes_1.28.0-1+trixie_all.deb
-Size: 16042
-MD5sum: 25fd1a4dbe3f94399095664483cdd57b
-SHA1: ce2746d2696dc2b2a2ea8abe48cc4466e2e8e63a
-SHA256: 45b792d44e85ca1c63f29eb368cb6847e0c560c2ba9332244972ca479b0236c7
+Filename: pool/foot-themes-1.29.0/foot-themes_1.29.0-1+trixie_all.deb
+Size: 16052
+MD5sum: eefbcf60dda5ebb7abaf6c1d015fe18a
+SHA1: 7d310bb3ba21e2e190473f7bfbb38440191c221a
+SHA256: 0bc76100c3b429077f0f7877813b4f2e9f57ebe58ac4f61f8a39bccc25133563
 
 Package: forgejo-cli
 Version: 0.7.0-1+trixie
@@ -718,10 +718,10 @@ SHA1: 5b8706b8ea0a046cfc75869046f909221fc8ead3
 SHA256: 3b3956d04a8f189d8e50eb934043d9bf41abb5f6d3155b6f0397fb6ba4d25ad3
 
 Package: fzf
-Version: 0.75.0-1+trixie
+Version: 0.76.0-1+trixie
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5424
+Installed-Size: 5572
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -731,11 +731,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.75.0/fzf_0.75.0-1+trixie_amd64.deb
-Size: 1930066
-MD5sum: 53238140beb2fc603a882e93b476425d
-SHA1: 10949c72c881f68e9963ffcbbed12765b3b0a8bb
-SHA256: 7ad9d38c2bb4dbb1bd0c67a7b3d192b3fe58a25b32648232169c7cb7dce8eefb
+Filename: pool/fzf-0.76.0/fzf_0.76.0-1+trixie_amd64.deb
+Size: 1985726
+MD5sum: 9b319eee8e12174da35b46c8257886ed
+SHA1: d80b191361161126958ac991dbac8ee98541c476
+SHA256: 3fdc645f344e8c667b844bf615751d4e53d15623bb7329501acbb281b2e3337c
 
 Package: gh
 Version: 2.108.0-1+trixie
@@ -844,21 +844,21 @@ SHA1: 7284fb83aa7fe671ec223ef6f539d845c4851793
 SHA256: ec26b215e469d6c9cca743018a8aa4d3e72414d379e222389d4c64d20a0d9beb
 
 Package: lazygit
-Version: 0.66.3-1+trixie
+Version: 0.68.0-1+trixie
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 20160
+Installed-Size: 21384
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.66.3/lazygit_0.66.3-1+trixie_amd64.deb
-Size: 5872604
-MD5sum: cec6e17c1da1eebc6129d1657a2cfe8f
-SHA1: ab7f080305b4d86eff59cbcefc288176043b0d09
-SHA256: 85e97ca008a174a299de6a2d0bf0546da360820821a5820f584776c8819cb7e5
+Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+trixie_amd64.deb
+Size: 6358776
+MD5sum: 879669e90f079a4d45301ef196d43d50
+SHA1: ca15d485866f1b60937d3ea759f3d30b4444033e
+SHA256: 2b85a98d62b1e4ee68e8bb7b11da50f5bc7fc428e30f3f6ba19ae36bdfbdab3f
 
 Package: libghostty-vt-dev
 Version: 1.4.0-1+trixie
@@ -1094,19 +1094,19 @@ SHA1: 7b144a4d8a9d10300b53e2f551e72cf915b68a47
 SHA256: d0f5fcfc00091c969a111284b0dd40ff1c4ca6151ce33a5da251bb18556b58b8
 
 Package: starship
-Version: 1.28.0-1+trixie
+Version: 1.28.1-1+trixie
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 11908
+Installed-Size: 13100
 Section: shells
 Priority: optional
 Homepage: https://starship.rs
 Description: The minimal, blazing-fast, and infinitely customizable prompt for any shell.
-Filename: pool/starship-1.28.0/starship_1.28.0-1+trixie_amd64.deb
-Size: 3752654
-MD5sum: 7da6f38912aaf44ea6a1a3011644fe20
-SHA1: 8a634fd8b384301eb14ccad7cd38c795f1354390
-SHA256: 875d39cd41032f3a81a87c9bf5e2fb5300ea05d1787e7c60b4d1ba28fa1208a9
+Filename: pool/starship-1.28.1/starship_1.28.1-1+trixie_amd64.deb
+Size: 4123816
+MD5sum: 8b452dc1e5ba74d8ca3b7abd51a69179
+SHA1: 9c586a756d60d476bcb8ab532a6bf0b5ccc8d5a2
+SHA256: 3d4453b6397f4241f0f28858bdf3d8147823013806df7844a0343a5e0ab1c865
 
 Package: television
 Version: 0.15.9-1+trixie
@@ -1350,20 +1350,20 @@ SHA1: 7bc7600734df23b2ab01cc7b16d2bb955297f9e8
 SHA256: 828a264b21db4cdb8853b88244aac8df2de2a958032d597a4f3061a2a6b05233
 
 Package: zellij
-Version: 0.46.1-1+trixie
+Version: 0.46.2-1+trixie
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 82068
+Installed-Size: 82152
 Section: utils
 Priority: optional
 Homepage: https://zellij.dev
 Description: A terminal workspace with batteries included.
  Provides layouts, sessions, plugins and a scripting API.
-Filename: pool/zellij-0.46.1/zellij_0.46.1-1+trixie_amd64.deb
-Size: 27043888
-MD5sum: 8e3561c8846506728fdd3960bbe035d6
-SHA1: 8b77cc530de3d1bcaa362d17a471332ec3f57ac5
-SHA256: e43330d84b607de47487a0d630be4f87cb65b65ce793357659fc1ef9aba23410
+Filename: pool/zellij-0.46.2/zellij_0.46.2-1+trixie_amd64.deb
+Size: 27113852
+MD5sum: 1c68b60a4fb0a5cb601f0e52899aed45
+SHA1: 9dfa0dd3ef16a569296087edd38f883f80f7c17a
+SHA256: e15337dea8a9dc31437e07c2a55eacd4f445d8d61b6d190bb69fe17726d5c220
 
 Package: zen-browser
 Version: 1.28b-1+trixie

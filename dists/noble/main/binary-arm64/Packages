@@ -572,7 +572,7 @@ SHA1: 107dcff2d36135cfce21191688cebaec8b2df4c3
 SHA256: fb9a5d24f54760742db4d3594d84de8f17e54f008d6dcaa6e59a05bf7448e7e3
 
 Package: fastfetch
-Version: 2.72.0-1+noble
+Version: 2.73.1-1+noble
 Architecture: arm64
 Depends: libc6 (>= 2.35)
 Description: Fast neofetch-like system information tool
@@ -580,30 +580,30 @@ Description: Fast neofetch-like system information tool
 Homepage: https://github.com/fastfetch-cli/fastfetch
 Maintainer: omakasui <packages@omakasui.org>
 Priority: optional
-Section: devel
-Installed-Size: 4464
-Filename: pool/fastfetch-2.72.0/fastfetch_2.72.0-1+noble_arm64.deb
-Size: 1025986
-MD5sum: a856647a4b019d94e4cda29ad0cb6c2a
-SHA1: e896ee92c5bdb94da6b12f429115ddb0a11bf82b
-SHA256: 9df05b54c367cc9ce236313f9a5235f362812acb6a7536c601866c1c4970ed5c
+Section: utils
+Installed-Size: 4524
+Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+noble_arm64.deb
+Size: 1042796
+MD5sum: aa76f7dd64454cf8736489f03332f94d
+SHA1: 2df6297cd3d944021efb1a98e0f1f65c6f148e9e
+SHA256: d922e0c28fa9dc09af76c33646fca08ea5e4dd8fce76a6b6d14ba2f30c9effec
 
 Package: fonts-cascadia-mono-nf
-Version: 3.5.0-1+noble
+Version: 3.5.1-1+noble
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 98960
+Installed-Size: 100544
 Conflicts: font-cascadia-mono-nf
 Replaces: font-cascadia-mono-nf
 Section: fonts
 Priority: optional
 Homepage: https://github.com/ryanoasis/nerd-fonts
 Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
-Filename: pool/cascadia-mono-nf-3.5.0/fonts-cascadia-mono-nf_3.5.0-1+noble_all.deb
-Size: 7446346
-MD5sum: 720e7ba28676f7f77294ff4229667a86
-SHA1: 084a8d32030504822c25ae75b2bb055fd9274d29
-SHA256: 0809c71f8132c2a7b16680b6c6279c0fe15576a8d73ab316cad16f2dac8e91f7
+Filename: pool/cascadia-mono-nf-3.5.1/fonts-cascadia-mono-nf_3.5.1-1+noble_all.deb
+Size: 7469878
+MD5sum: 63c772ac0e567d31e3d1a421e41c8c67
+SHA1: f4321dce427b5208a4afba79984f4801d86a34e7
+SHA256: 5c0463b08caabe979f6efed5490a39295978b061be846d42cfeee7243eb9f815
 
 Package: fonts-ia-writer-mono
 Version: 20260310-1+noble
@@ -657,10 +657,10 @@ SHA1: 0e856f1b6d370b08308e29b0da2225dfb8be7b78
 SHA256: 0a5308b5e4d0d847f7535d3c1c1d557f97d66b153419861542a524d1837af5aa
 
 Package: fzf
-Version: 0.75.0-1+noble
+Version: 0.76.0-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 5136
+Installed-Size: 5264
 Conflicts: fzf
 Replaces: fzf
 Provides: fzf
@@ -670,11 +670,11 @@ Homepage: https://junegunn.github.io/fzf/
 Description: A general-purpose command-line fuzzy finder.
  Interactive filter for files, command history, processes, git commits
  and more.
-Filename: pool/fzf-0.75.0/fzf_0.75.0-1+noble_arm64.deb
-Size: 1725646
-MD5sum: 9fd2a29a763b83d49a330d4d8cdda18a
-SHA1: d6254bd7fa9adeb0987a1f64c578284574d0924e
-SHA256: f628e411b38f21d37c08eeb90cbb0a772ca411edd6e8144e57d4a1e74fc68c83
+Filename: pool/fzf-0.76.0/fzf_0.76.0-1+noble_arm64.deb
+Size: 1777496
+MD5sum: 5cd96de85aada17a9d5497789b5da140
+SHA1: 116e3d030ef782bbb0a9dfce226151ada1244ee3
+SHA256: 54b2321f86a82f4a4f74491cf25f7991010fc8f52c37bef0762fef6d8beb64f2
 
 Package: gh
 Version: 2.108.0-1+noble
@@ -783,21 +783,21 @@ SHA1: f150e96c9fec8baedf24bd6d842eb5eedbc7c4a5
 SHA256: 63d5860bb35e20ea79afac171e9b129b48fccd68899c9aa210f8f5a67ae5c005
 
 Package: lazygit
-Version: 0.66.3-1+noble
+Version: 0.68.0-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 18896
+Installed-Size: 19984
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.66.3/lazygit_0.66.3-1+noble_arm64.deb
-Size: 5239196
-MD5sum: ec9912802698b4c05738d44b186723cb
-SHA1: bc84df7cc8ea61682c9d2225c077a51382396d90
-SHA256: 9a96993c3ff79b3b55da35ff54e94998afb1fa69553dbc9ba2e9ab50c90d1dc9
+Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+noble_arm64.deb
+Size: 5653182
+MD5sum: 72e848f07ae8e1081fa93cc5d7889153
+SHA1: 3195fc7ed3404559fedc1421a1443160750077a4
+SHA256: 8535b4816981dad32e106c4a7cac33195e1fb318fb826d1dcb8b6dedfeafe4ff
 
 Package: libghostty-vt-dev
 Version: 1.3.1-1+noble
@@ -1033,19 +1033,19 @@ SHA1: d7877a710a20a158800a2f55ad1bd108d05b8dc7
 SHA256: 5417b8042465e03844f97ca1d262564c9a2c473a0731213a22ecb2c54cbe774f
 
 Package: starship
-Version: 1.28.0-1+noble
+Version: 1.28.1-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 9904
+Installed-Size: 10804
 Section: shells
 Priority: optional
 Homepage: https://starship.rs
 Description: The minimal, blazing-fast, and infinitely customizable prompt for any shell.
-Filename: pool/starship-1.28.0/starship_1.28.0-1+noble_arm64.deb
-Size: 3453332
-MD5sum: d10146cf53b2fe2199cefe4cba27548a
-SHA1: 6028d77ff8ccfcecb68234fe1ef5f5173a0159aa
-SHA256: 6d923c091b64c4034eaf8a2959ddf83f8e88d8e500274266c0f823e9bc622d87
+Filename: pool/starship-1.28.1/starship_1.28.1-1+noble_arm64.deb
+Size: 3793358
+MD5sum: 8bbb3396d21b8c6e67ac67000e7f058d
+SHA1: c2466e812fcb27b87f789933de9f2a7132028de4
+SHA256: b65d789c7d355b92114af16dba510d5bbd6a538a7072b1b71552992f0814f84e
 
 Package: television
 Version: 0.15.9-1+noble
@@ -1193,20 +1193,20 @@ SHA1: 4dbefb587bd6ba7a3a3ae6af35c50c59141e806e
 SHA256: 8a3f026854409073535093666e918aaa2b9a2d005ebf16b2808d7797b1a0306b
 
 Package: zellij
-Version: 0.46.1-1+noble
+Version: 0.46.2-1+noble
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 73440
+Installed-Size: 73508
 Section: utils
 Priority: optional
 Homepage: https://zellij.dev
 Description: A terminal workspace with batteries included.
  Provides layouts, sessions, plugins and a scripting API.
-Filename: pool/zellij-0.46.1/zellij_0.46.1-1+noble_arm64.deb
-Size: 26636780
-MD5sum: 5f363466c21d8b3cd674301d4198bc96
-SHA1: 105bd9bddf5c054f9db30d524c54ea1792fc566b
-SHA256: a8a08a3108c1723cec4a5fcd6eb610ce38f88c16d395a72a89c352df612d116c
+Filename: pool/zellij-0.46.2/zellij_0.46.2-1+noble_arm64.deb
+Size: 26722042
+MD5sum: 397e7427785a9128acb3e03d81a1d661
+SHA1: 13ccdb3cfdb80bd9d9167a568dcead30c4b0f63b
+SHA256: 118280d053f36c13277145380eb7b44bfbe16464078c7fe7b240f976b7efbf1e
 
 Package: zen-browser
 Version: 1.28b-1+noble
