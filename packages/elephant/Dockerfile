@@ -87,6 +87,8 @@ RUN for provider in $ELEPHANT_PROVIDERS; do \
 
 # Assemble .deb
 
+ARG REVISION=1
+
 RUN set -e; \
     ARCH="${TARGETARCH:-amd64}"; \
     PKG="elephant"; \
@@ -98,6 +100,7 @@ RUN set -e; \
     cp /tmp/pkgmeta/control "${ROOT}/DEBIAN/control"; \
     sed -i \
       -e "s|@VERSION@|${VERSION}|g" \
+      -e "s|@REVISION@|${REVISION}|g" \
       -e "s|@SUITE@|${SUITE}|g" \
       -e "s|@ARCH@|${ARCH}|g" \
       -e "s|@INSTALLED_SIZE@|${SIZE}|g" \
@@ -105,13 +108,14 @@ RUN set -e; \
     sed \
       -e "s|@PACKAGE@|${PKG}|g" \
       -e "s|@VERSION@|${VERSION}|g" \
+      -e "s|@REVISION@|${REVISION}|g" \
       -e "s|@SUITE@|${SUITE}|g" \
       -e "s|@DATE@|${DATE}|g" \
       /tmp/pkgmeta/changelog | gzip -9 -n > "${ROOT}/usr/share/doc/${PKG}/changelog.Debian.gz"; \
     cp /tmp/pkgmeta/copyright "${ROOT}/usr/share/doc/${PKG}/copyright"; \
     fakeroot dpkg-deb --build "${ROOT}" \
-      "/output/elephant_${VERSION}-1+${SUITE}_${ARCH}.deb"; \
-    echo "Built: $(ls -lh /output/elephant_${VERSION}-1+${SUITE}_${ARCH}.deb)"
+      "/output/elephant_${VERSION}-${REVISION}+${SUITE}_${ARCH}.deb"; \
+    echo "Built: $(ls -lh /output/elephant_${VERSION}-${REVISION}+${SUITE}_${ARCH}.deb)"
 
 # Assemble one .deb per provider plugin
 
@@ -132,6 +136,7 @@ RUN set -e; \
       sed -i \
         -e "s|@PACKAGE@|${PKG}|g" \
         -e "s|@VERSION@|${VERSION}|g" \
+        -e "s|@REVISION@|${REVISION}|g" \
         -e "s|@SUITE@|${SUITE}|g" \
         -e "s|@ARCH@|${ARCH}|g" \
         -e "s|@INSTALLED_SIZE@|${SIZE}|g" \
@@ -139,13 +144,14 @@ RUN set -e; \
       sed \
         -e "s|@PACKAGE@|${PKG}|g" \
         -e "s|@VERSION@|${VERSION}|g" \
+        -e "s|@REVISION@|${REVISION}|g" \
         -e "s|@SUITE@|${SUITE}|g" \
         -e "s|@DATE@|${DATE}|g" \
         /tmp/pkgmeta/changelog | gzip -9 -n > "${ROOT}/usr/share/doc/${PKG}/changelog.Debian.gz"; \
       cp /tmp/pkgmeta/copyright "${ROOT}/usr/share/doc/${PKG}/copyright"; \
       fakeroot dpkg-deb --build "${ROOT}" \
-        "/output/${PKG}_${VERSION}-1+${SUITE}_${ARCH}.deb"; \
-      echo "Built: $(ls -lh /output/${PKG}_${VERSION}-1+${SUITE}_${ARCH}.deb)"; \
+        "/output/${PKG}_${VERSION}-${REVISION}+${SUITE}_${ARCH}.deb"; \
+      echo "Built: $(ls -lh /output/${PKG}_${VERSION}-${REVISION}+${SUITE}_${ARCH}.deb)"; \
     done
 
 # Assemble the metapackage that installs every provider
@@ -163,6 +169,7 @@ RUN set -e; \
     sed \
       -e "s|@PACKAGE@|${PKG}|g" \
       -e "s|@VERSION@|${VERSION}|g" \
+      -e "s|@REVISION@|${REVISION}|g" \
       -e "s|@SUITE@|${SUITE}|g" \
       -e "s|@DATE@|${DATE}|g" \
       /tmp/pkgmeta/changelog | gzip -9 -n > "${ROOT}/usr/share/doc/${PKG}/changelog.Debian.gz"; \
@@ -171,10 +178,11 @@ RUN set -e; \
     sed \
       -e "s|@PROVIDERS@|${PROVIDERS}|g" \
       -e "s|@VERSION@|${VERSION}|g" \
+      -e "s|@REVISION@|${REVISION}|g" \
       -e "s|@SUITE@|${SUITE}|g" \
       -e "s|@ARCH@|${ARCH}|g" \
       -e "s|@INSTALLED_SIZE@|${SIZE}|g" \
       /tmp/pkgmeta/control.elephant-all > "${ROOT}/DEBIAN/control"; \
     fakeroot dpkg-deb --build "${ROOT}" \
-      "/output/${PKG}_${VERSION}-1+${SUITE}_${ARCH}.deb"; \
-    echo "Built: $(ls -lh /output/${PKG}_${VERSION}-1+${SUITE}_${ARCH}.deb)"
+      "/output/${PKG}_${VERSION}-${REVISION}+${SUITE}_${ARCH}.deb"; \
+    echo "Built: $(ls -lh /output/${PKG}_${VERSION}-${REVISION}+${SUITE}_${ARCH}.deb)"

@@ -36,6 +36,7 @@ DEBIAN_DIR="${PKG_DIR}/debian"
 [[ -f "${DEBIAN_DIR}/control" ]] || die "${DEBIAN_DIR}/control not found"
 
 VERSION=$(pkg_version "$PKG")
+REVISION=$(pkg_revision "$PKG")
 
 [[ -z "$DISTRO" ]] && DISTRO=$(matrix_default_distro)
 SUITE=$(matrix_suite "$DISTRO")
@@ -57,7 +58,7 @@ mapfile -t PRODUCE_NAMES < <(resolve_produces "$PKG" "$PKG_YAML" "${DEBIAN_DIR}/
 
 echo "═══════════════════════════════════════════════════════════"
 echo "  Package : ${PKG}"
-echo "  Version : ${VERSION}"
+echo "  Version : ${VERSION}-${REVISION}"
 echo "  Distro  : ${DISTRO}  (suite=${SUITE})"
 echo "  Arch    : ${ARCH}  (control: ${CTRL_ARCH})"
 echo "  URL     : ${SOURCE_URL}"
@@ -120,6 +121,7 @@ for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
   if [[ -f "${DEBIAN_DIR}/control" ]]; then
     OVERLAY_PROCESSED=$(sed \
       -e "s|@VERSION@|${VERSION}|g" \
+      -e "s|@REVISION@|${REVISION}|g" \
       -e "s|@SUITE@|${SUITE}|g" \
       -e "s|@ARCH@|${CTRL_ARCH}|g" \
       -e "s|@PACKAGE@|${DEB_NAME}|g" \
@@ -152,7 +154,7 @@ for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
     fi
   fi
 
-  stage_docs "$DEB_ROOT" "$DEB_NAME" "$DEBIAN_DIR" "$VERSION" "$SUITE" "$RFC2822_DATE"
+  stage_docs "$DEB_ROOT" "$DEB_NAME" "$DEBIAN_DIR" "$VERSION" "$REVISION" "$SUITE" "$RFC2822_DATE"
   stage_maintainer_scripts "$DEB_ROOT" "$DEBIAN_DIR"
 
   # The upstream md5sums no longer match: we added docs and may have renamed the
@@ -163,7 +165,7 @@ for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
   cat "${DEB_ROOT}/DEBIAN/control"
   echo "---------------"
 
-  finish_deb "$DEB_ROOT" "${OUTPUT_DIR}/${DEB_NAME}_${VERSION}-1+${SUITE}_${CTRL_ARCH}.deb"
+  finish_deb "$DEB_ROOT" "${OUTPUT_DIR}/${DEB_NAME}_${VERSION}-${REVISION}+${SUITE}_${CTRL_ARCH}.deb"
 done
 
 run_lintian "$OUTPUT_DIR" "$DEBIAN_DIR"

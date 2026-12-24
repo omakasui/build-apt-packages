@@ -41,6 +41,16 @@ check "arch:amd64 on amd64 builds" "amd64" \
 check "no arch follows the requested one" "arm64" \
   "$(deb_control_arch "" arm64)"
 
+# stage_docs
+
+mkdir -p "${SANDBOX}/debian" "${SANDBOX}/docs"
+printf '@PACKAGE@ (@VERSION@-@REVISION@+@SUITE@) @SUITE@; urgency=low\n' > "${SANDBOX}/debian/changelog"
+stage_docs "${SANDBOX}/docs" pkg "${SANDBOX}/debian" 1.2.3 2 noble "now"
+
+check "the changelog has the version, its revision and the suite" \
+  "pkg (1.2.3-2+noble) noble; urgency=low" \
+  "$(zcat "${SANDBOX}/docs/usr/share/doc/pkg/changelog.Debian.gz")"
+
 # resolve_produces
 
 mkdir -p "${SANDBOX}/rp"

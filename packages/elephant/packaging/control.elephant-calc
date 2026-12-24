@@ -1,9 +1,9 @@
 Package: elephant-calc
-Version: @VERSION@-1+@SUITE@
+Version: @VERSION@-@REVISION@+@SUITE@
 Architecture: @ARCH@
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: @INSTALLED_SIZE@
-Depends: elephant (= @VERSION@-1+@SUITE@), qalc
+Depends: elephant (= @VERSION@-@REVISION@+@SUITE@), qalc
 Section: utils
 Priority: optional
 Homepage: https://github.com/abenz1267/elephant

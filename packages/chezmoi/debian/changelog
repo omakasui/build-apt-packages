@@ -1,4 +1,4 @@
-@PACKAGE@ (@VERSION@-1+@SUITE@) @SUITE@; urgency=low
+@PACKAGE@ (@VERSION@-@REVISION@+@SUITE@) @SUITE@; urgency=low
 
   * Package version @VERSION@
 

@@ -24,6 +24,7 @@ PKG_YAML="${PKG_DIR}/package.yml"
 [[ -f "$PKG_YAML" ]] || die "${PKG_YAML} not found"
 
 VERSION=$(pkg_version "$PKG")
+REVISION=$(pkg_revision "$PKG")
 
 [[ -z "$DISTRO" ]] && DISTRO=$(matrix_default_distro)
 BASE_IMAGE=$(matrix_base_image "$DISTRO")
@@ -43,7 +44,7 @@ mkdir -p "$OUTPUT_DIR"
 
 echo "═══════════════════════════════════════════════════════════"
 echo "  Package : ${PKG}"
-echo "  Version : ${VERSION}"
+echo "  Version : ${VERSION}-${REVISION}"
 echo "  Distro  : ${DISTRO}  (${BASE_IMAGE}, suite=${SUITE})"
 echo "  Arch    : ${ARCH}  (control: ${CTRL_ARCH})"
 [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]] && echo "  Deps    : ${DEPENDS_ON}"
@@ -66,7 +67,8 @@ if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
     [[ -n "$DEP_VERSION" && "$DEP_VERSION" != "null" ]] || die "dep '${dep}' not in versions.yml"
     DEP_NAME=$(yq e '.produces[0] // ""' "packages/${dep}/package.yml" 2>/dev/null || true)
     [[ -z "$DEP_NAME" || "$DEP_NAME" == "null" ]] && DEP_NAME="$dep"
-    DEP_FILE="${DEPS_DIR}/${DEP_NAME}_${DEP_VERSION}-1+${SUITE}_${ARCH}.deb"
+    DEP_DEB="${DEP_NAME}_${DEP_VERSION}-$(pkg_revision "$dep")+${SUITE}_${ARCH}.deb"
+    DEP_FILE="${DEPS_DIR}/${DEP_DEB}"
     if [[ -f "$DEP_FILE" ]]; then
       step "Dep cached: ${DEP_FILE}"; continue
     fi
@@ -74,7 +76,7 @@ if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
     step "Downloading dep: ${DEP_NAME} v${DEP_VERSION} (${SUITE}/${ARCH})..."
     gh release download "${dep}-${DEP_VERSION}" \
       --repo omakasui/omakasui-packages \
-      --pattern "${DEP_NAME}_${DEP_VERSION}-1+${SUITE}_${ARCH}.deb" \
+      --pattern "$DEP_DEB" \
       --output "$DEP_FILE" \
       || die "Failed to download dep '${DEP_NAME} ${DEP_VERSION}'. Build '${dep}' for ${DISTRO} first."
   done
@@ -101,6 +103,7 @@ docker buildx build \
   --load \
   --build-arg "BASE_IMAGE=${BASE_IMAGE}" \
   --build-arg "VERSION=${VERSION}" \
+  --build-arg "REVISION=${REVISION}" \
   --build-arg "SUITE=${SUITE}" \
   "${CACHE_ARGS[@]}" \
   --tag "$IMAGE_TAG" \
@@ -247,6 +250,7 @@ for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
 
   sed \
     -e "s|@VERSION@|${VERSION}|g" \
+    -e "s|@REVISION@|${REVISION}|g" \
     -e "s|@SUITE@|${SUITE}|g" \
     -e "s|@ARCH@|${CTRL_ARCH}|g" \
     -e "s|@INSTALLED_SIZE@|${INSTALLED_SIZE}|g" \
@@ -256,14 +260,14 @@ for DEB_NAME in "${PRODUCE_NAMES[@]}"; do
     "${CTRL_TEMPLATE}" > "${DEB_ROOT}/DEBIAN/control"
 
   stage_maintainer_scripts "$DEB_ROOT" "$DEBIAN_DIR"
-  stage_docs "$DEB_ROOT" "$DEB_NAME" "$DEBIAN_DIR" "$VERSION" "$SUITE" "$RFC2822_DATE"
+  stage_docs "$DEB_ROOT" "$DEB_NAME" "$DEBIAN_DIR" "$VERSION" "$REVISION" "$SUITE" "$RFC2822_DATE"
   write_deb_metadata "$DEB_ROOT" "$DEB_NAME" "$VERSION"
 
   echo "--- control ---"
   cat "${DEB_ROOT}/DEBIAN/control"
   echo "---------------"
 
-  finish_deb "$DEB_ROOT" "${OUTPUT_DIR}/${DEB_NAME}_${VERSION}-1+${SUITE}_${CTRL_ARCH}.deb"
+  finish_deb "$DEB_ROOT" "${OUTPUT_DIR}/${DEB_NAME}_${VERSION}-${REVISION}+${SUITE}_${CTRL_ARCH}.deb"
 done
 
 run_lintian "$OUTPUT_DIR" "$DEBIAN_DIR"

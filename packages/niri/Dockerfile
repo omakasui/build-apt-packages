@@ -65,7 +65,8 @@ RUN curl -fsSL \
 WORKDIR /build/niri
 
 # No .git in the tarball, so build.rs can't resolve the commit hash. Set it here or the build fails.
-RUN export NIRI_BUILD_VERSION_STRING="${VERSION}-1+${SUITE}" && \
+ARG REVISION=1
+RUN export NIRI_BUILD_VERSION_STRING="${VERSION}-${REVISION}+${SUITE}" && \
     cargo build --release --locked \
       --no-default-features \
       --features dbus,systemd,xdp-gnome-screencast

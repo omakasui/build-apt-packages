@@ -1,9 +1,9 @@
 Package: @PACKAGE@
-Version: @VERSION@-1+@SUITE@
+Version: @VERSION@-@REVISION@+@SUITE@
 Architecture: @ARCH@
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: @INSTALLED_SIZE@
-Depends: elephant (= @VERSION@-1+@SUITE@)
+Depends: elephant (= @VERSION@-@REVISION@+@SUITE@)
 Section: utils
 Priority: optional
 Homepage: https://github.com/abenz1267/elephant

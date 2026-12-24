@@ -1,4 +1,6 @@
 # Source of truth for package versions. Pushing a change here triggers a build.
+# revision:        raise it to publish a changed recipe of the same version (default 1).
+#                  The update check removes it with the next version.
 # depends_on:      list of sibling packages required at build time (empty [] if none).
 # auto_update:     set to false to exclude a package from the daily version check.
 # stable_release:  set to true to publish directly to stable (skips dev) on every version bump.

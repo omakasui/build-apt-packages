@@ -8,6 +8,11 @@ pkg_version() {
   echo "$ver"
 }
 
+# Raised by hand when the recipe changes and the version stays.
+pkg_revision() {
+  yq e ".${1}.revision // 1" "$(repo_root)/versions.yml"
+}
+
 pkg_depends_on() {
   yq e ".${1}.depends_on | join(\",\")" "$(repo_root)/versions.yml"
 }

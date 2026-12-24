@@ -100,6 +100,17 @@ lint_frozen() {
   done < <(pkg_frozen_suites "$key")
 }
 
+lint_revision() {
+  local key="$1"
+  local revision
+
+  revision=$(pkg_revision "$key")
+
+  if [[ ! "$revision" =~ ^[1-9][0-9]*$ ]]; then
+    fail "${key}: revision '${revision}' in versions.yml is not a whole number from 1 up"
+  fi
+}
+
 lint_one() {
   local key="$1"
   local pkg_dir="packages/${key}"
@@ -182,6 +193,7 @@ lint_one() {
     lint_copyright "$key" "$copyright_file"
   fi
 
+  lint_revision "$key"
   lint_frozen "$key"
 
   local distro_count valid_distros

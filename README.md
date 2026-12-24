@@ -11,6 +11,7 @@ One entry per package, keyed by its short upstream name:
 ```yaml
 package-name:
   version: "1.2.3"
+  revision: 2
   depends_on: []
   stable_release: false
   auto_update: true
@@ -24,6 +25,7 @@ package-name:
 | Field | Default | Description |
 | --- | --- | --- |
 | `version` | required | Upstream version to build. |
+| `revision` | `1` | Raise it when the recipe changes and the version stays: `1.2.3-1` becomes `1.2.3-2`. The update check removes it with the next version. |
 | `depends_on` | `[]` | Sibling keys required at build time. The workflow installs their `.deb`. |
 | `stable_release` | `false` | Set to `true` to publish to the stable channel on push. Otherwise dev only. |
 | `auto_update` | `true` | Set to `false` to exclude the package from the automated version-update workflow. |
@@ -50,19 +52,19 @@ distros: [debian13, ubuntu2404]
 ### Build types
 
 * **`type: build`**: the Dockerfile stages files under `/output/staged/` and `scripts/build.sh` assembles the `.deb` from `debian/`.
-* **`type: repackage`**: the Dockerfile writes complete `.deb` files to `/output/` and the workflow tags the filenames.
+* **`type: repackage`**: the Dockerfile writes complete `.deb` files to `/output/`, named `<name>_<version>-<revision>+<suite>_<arch>.deb`.
 * **`type: passthrough`**: no Dockerfile. The upstream `.deb` is downloaded, checked against its pinned `sha256`, and `debian/control` is applied as an overlay.
 
 ### Dockerfile arguments
 
 * `ARG VERSION` must be declared in every Dockerfile.
-* `BASE_IMAGE` and `TARGETARCH` are also available.
+* `REVISION`, `SUITE`, `BASE_IMAGE` and `TARGETARCH` are also available.
 
 ## debian/
 
 Required for `build` and `passthrough` packages. `scripts/build.sh` substitutes
-`@VERSION@`, `@SUITE@`, `@ARCH@`, `@INSTALLED_SIZE@`, `@PACKAGE@` and `@DATE@` into
-`control` and `changelog`.
+`@VERSION@`, `@REVISION@`, `@SUITE@`, `@ARCH@`, `@INSTALLED_SIZE@`, `@PACKAGE@` and
+`@DATE@` into `control` and `changelog`.
 
 | File | Description |
 | --- | --- |

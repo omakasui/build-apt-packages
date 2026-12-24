@@ -11,6 +11,7 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
 ARG VERSION
+ARG REVISION=1
 ARG SUITE
 ENV UPSTREAM_PACKAGES="yaru-theme-gtk yaru-theme-icon yaru-theme-sound yaru-theme-gnome-shell"
 
@@ -36,7 +37,7 @@ RUN set -e; \
       # Set our Maintainer and new version format. \
       sed -i \
         -e "s|^Maintainer:.*|Maintainer: omakasui <packages@omakasui.org>|" \
-        -e "s|^Version:.*|Version: ${VERSION}-1+${SUITE}|" \
+        -e "s|^Version:.*|Version: ${VERSION}-${REVISION}+${SUITE}|" \
         "$CTRL"; \
       \
       # Install changelog.Debian.gz + copyright. \
@@ -44,10 +45,11 @@ RUN set -e; \
       sed \
         -e "s|@PACKAGE@|${pkg}|g" \
         -e "s|@VERSION@|${VERSION}|g" \
+        -e "s|@REVISION@|${REVISION}|g" \
         -e "s|@SUITE@|${SUITE}|g" \
         -e "s|@DATE@|${DATE}|g" \
         /tmp/pkgmeta/changelog | gzip -9 -n > "extracted/${pkg}/usr/share/doc/${pkg}/changelog.Debian.gz"; \
       cp /tmp/pkgmeta/copyright "extracted/${pkg}/usr/share/doc/${pkg}/copyright"; \
       \
-      dpkg-deb -b "extracted/${pkg}/" "/output/${pkg}_${VERSION}-1+${SUITE}_all.deb"; \
+      dpkg-deb -b "extracted/${pkg}/" "/output/${pkg}_${VERSION}-${REVISION}+${SUITE}_all.deb"; \
     done

@@ -1,5 +1,5 @@
 Package: adw-gtk3
-Version: @VERSION@-1+@SUITE@
+Version: @VERSION@-@REVISION@+@SUITE@
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
 Installed-Size: @INSTALLED_SIZE@

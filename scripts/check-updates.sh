@@ -163,7 +163,7 @@ create_pr() {
   trap 'git checkout main 2>/dev/null || true' RETURN
 
   git checkout -B "$branch"
-  yq e -i ".${pkg}.version = \"${new_ver}\"" "$VERSIONS_FILE"
+  yq e -i ".${pkg}.version = \"${new_ver}\" | del(.${pkg}.revision)" "$VERSIONS_FILE"
 
   local arch_key sha
   while read -r arch_key sha; do

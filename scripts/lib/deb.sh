@@ -31,12 +31,13 @@ deb_control_arch() {
 
 # changelog.Debian.gz + copyright are required by Debian Policy §12.7.
 stage_docs() {
-  local deb_root="$1" deb_name="$2" debian_dir="$3" version="$4" suite="$5" date="$6"
+  local deb_root="$1" deb_name="$2" debian_dir="$3" version="$4" revision="$5" suite="$6" date="$7"
   local doc_dir="${deb_root}/usr/share/doc/${deb_name}"
   mkdir -p "$doc_dir"
   if [[ -f "${debian_dir}/changelog" ]]; then
     sed \
       -e "s|@VERSION@|${version}|g" \
+      -e "s|@REVISION@|${revision}|g" \
       -e "s|@SUITE@|${suite}|g" \
       -e "s|@PACKAGE@|${deb_name}|g" \
       -e "s|@DATE@|${date}|g" \
