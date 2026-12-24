@@ -1,0 +1,75 @@
+adw-gtk3	LGPL-2.1	https://github.com/lassekongo83/adw-gtk3	lassekongo83 and contributors
+alacritty	Apache-2.0	https://github.com/alacritty/alacritty	Christian Duerr and contributors
+asdcontrol	GPL-2.0+	https://github.com/omakasui/asdcontrol	Nicholas K. Dionysopoulos, Pavel Gurevich (acdcontrol, on which it is based)
+bitwarden	GPL-3.0	https://github.com/bitwarden/clients	Bitwarden Inc.
+bitwarden-cli	GPL-3.0	https://github.com/bitwarden/clients	Bitwarden Inc.
+btop	Apache-2.0	https://github.com/aristocratos/btop	Jakob P. Liljenberg
+chezmoi	MIT	https://github.com/twpayne/chezmoi	Tom Payne
+cliamp	MIT	https://github.com/bjarneo/cliamp	Bjarne Øverli
+dbeaver-ce	Apache-2.0	https://github.com/dbeaver/dbeaver	DBeaver Corp
+dust	Apache-2.0	https://github.com/bootandy/dust	bootandy
+elephant	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-1password	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-all	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-bitwarden	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-bluetooth	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-bookmarks	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-calc	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-clipboard	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-desktopapplications	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-files	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-menus	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-niriactions	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-nirisessions	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-playerctl	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-providerlist	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-runner	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-snippets	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-symbols	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-todo	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-unicode	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-websearch	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-windows	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+elephant-wireplumber	GPL-3.0	https://github.com/abenz1267/elephant	Andrej Benz and contributors
+eza	EUPL-1.2 and MIT	https://github.com/eza-community/eza	Christina Sørensen and eza contributors, Benjamin Sago
+fastfetch	MIT	https://github.com/fastfetch-cli/fastfetch	Linus Dierheimer and contributors
+fonts-cascadia-mono-nf	OFL-1.1 and MIT	https://github.com/ryanoasis/nerd-fonts	Microsoft Corporation (Cascadia Code), Ryan L McIntyre (Nerd Fonts)
+fonts-ia-writer-mono	OFL-1.1	https://github.com/iaolo/iA-Fonts	Information Architects Inc., IBM Corp. (IBM Plex, on which it is based)
+fonts-jetbrains-mono	SIL Open Font License 1.1	https://github.com/JetBrains/JetBrainsMono	JetBrains s.r.o.
+foot	MIT	https://codeberg.org/dnkl/foot	Daniel Eklöf and contributors
+foot-themes	MIT	https://codeberg.org/dnkl/foot	Daniel Eklöf and contributors
+forgejo-cli	Apache-2.0 or MIT	https://codeberg.org/forgejo-contrib/forgejo-cli	forgejo-cli contributors
+fzf	MIT	https://github.com/junegunn/fzf	Jungeun (Junho) Choi
+gh	MIT	https://github.com/cli/cli	GitHub Inc.
+ghostty	MIT	https://github.com/ghostty-org/ghostty	Mitchell Hashimoto and contributors
+glab	MIT	https://gitlab.com/gitlab-org/cli	GitLab B.V.
+gum	MIT	https://github.com/charmbracelet/gum	Charmbracelet Inc.
+kitty	GPL-3.0	https://github.com/kovidgoyal/kitty	Kovid Goyal
+lazydocker	MIT	https://github.com/jesseduffield/lazydocker	Jesse Duffield
+lazygit	MIT	https://github.com/jesseduffield/lazygit	Jesse Duffield
+libghostty-vt-dev	MIT	https://github.com/ghostty-org/ghostty	Mitchell Hashimoto and contributors
+libghostty-vt0	MIT	https://github.com/ghostty-org/ghostty	Mitchell Hashimoto and contributors
+libgtk4-layer-shell0	MIT	https://github.com/wmww/gtk4-layer-shell	Sophie Winter
+localsend	Apache-2.0	https://github.com/localsend/localsend	Tien Do Nam and contributors
+nautilus-open-any-terminal	GPL-3.0	https://github.com/Stunkymonkey/nautilus-open-any-terminal	Felix Bühler and contributors
+niri	GPL-3.0	https://github.com/niri-wm/niri	Ivan Molodetskikh and contributors
+nvim	Apache-2.0 and Vim	https://github.com/neovim/neovim	Neovim contributors
+omakasui-archive-keyring	MIT	https://github.com/omakasui/omakasui-packages	omakasui
+opencode	MIT	https://github.com/anomalyco/opencode	Anomaly Inc.
+pinta	MIT	https://github.com/PintaProject/Pinta	Jonathan Pobst and contributors
+python3-terminaltexteffects	MIT	https://github.com/ChrisBuilds/terminaltexteffects	Chris Builds
+starship	ISC	https://github.com/starship/starship	Matan Kushner and contributors
+television	MIT	https://github.com/alexpasmantier/television	Alexandre Pasmantier
+tmux	ISC	https://github.com/tmux/tmux	Nicholas Marriott and contributors
+ufw-docker	GPL-3.0	https://github.com/chaifeng/ufw-docker	Chai Feng
+walker	GPL-3.0	https://github.com/abenz1267/walker	Andrej Benz and contributors
+xdg-terminal-exec	GPL-3.0+	https://github.com/Vladimir-csp/xdg-terminal-exec	Vladimir Kudrya and contributors
+xwayland-satellite	MPL-2.0	https://github.com/Supreeeme/xwayland-satellite	Supreeeme and contributors
+yaru-theme-gnome-shell	GPL-3.0 and LGPL-2.1 and LGPL-3.0 and CC-BY-SA-4.0	https://launchpad.net/ubuntu/+source/yaru-theme	Canonical Ltd. and contributors
+yaru-theme-gtk	GPL-3.0 and LGPL-2.1 and LGPL-3.0 and CC-BY-SA-4.0	https://launchpad.net/ubuntu/+source/yaru-theme	Canonical Ltd. and contributors
+yaru-theme-icon	GPL-3.0 and LGPL-2.1 and LGPL-3.0 and CC-BY-SA-4.0	https://launchpad.net/ubuntu/+source/yaru-theme	Canonical Ltd. and contributors
+yaru-theme-sound	GPL-3.0 and LGPL-2.1 and LGPL-3.0 and CC-BY-SA-4.0	https://launchpad.net/ubuntu/+source/yaru-theme	Canonical Ltd. and contributors
+zed	GPL-3.0	https://github.com/zed-industries/zed	Zed Industries Inc.
+zellij	MIT	https://github.com/zellij-org/zellij	zellij-org contributors
+zen-browser	MPL-2.0	https://github.com/zen-browser/desktop	Zen Browser contributors
+zoxide	MIT	https://github.com/ajeetdsouza/zoxide	Ajeet D'Souza

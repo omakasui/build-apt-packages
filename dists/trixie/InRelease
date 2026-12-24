@@ -5,7 +5,7 @@ Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie
 Components: main
-Date: Thu, 24 Dec 2026 14:20:15 +0000
+Date: Thu, 24 Dec 2026 15:05:06 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: trixie
@@ -18,8 +18,8 @@ SHA256:
  794424f9c1658280b5a35d0b278c3c50a37bf152d4beb48d5135b61763dc8e5a            14020 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCay0qHwAKCRCKA1G0maDn
-pBWSAP9XUASyL1lGPn0YsPVOp1MVdJp2jeYEoOwvdQPeMW2bPwD+M8YRBcICjdPq
-gkd+JQkKaxCNySbXm9i2qxbx9AnE+wg=
-=GfRr
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCay00ogAKCRCKA1G0maDn
+pJoVAQCejUUrHPRfVz0nTMY1HHMx5TMkMWbg8qmLBSCT67O8sAD/eaet7umyn3DT
+fsXTDoDo2BEaM7gBQrg30L1U6ShY9wM=
+=EBYl
 -----END PGP SIGNATURE-----
