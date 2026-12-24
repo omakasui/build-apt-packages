@@ -1,0 +1,23 @@
+# The APT archive this repo publishes: the archive branch, served by GitHub
+# Pages at https://packages.omakasui.org. The .deb files are assets of this
+# repo's releases, which worker/ redirects to.
+#
+# Each distro of build-matrix.yml maps to one target: a suite of the archive.
+# Each target also publishes <suite>-dev: the stable packages with the dev ones
+# over them.
+#
+# Origin and Label are what installed systems remember: changing either makes
+# apt refuse to update until the user accepts the change.
+
+origin: omakasui
+key: 8FD94FD8253906F6366878368A0351B499A0E7A4
+targets:
+  debian13:
+    path: trixie
+    label: omakasui-apt-packages
+  ubuntu2404:
+    path: noble
+    label: omakasui-apt-packages
+  ubuntu2604:
+    path: resolute
+    label: omakasui-apt-packages

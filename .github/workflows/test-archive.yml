@@ -1,0 +1,37 @@
+# Publishes, promotes and updates test packages in a local copy of the archive.
+name: Test archive
+
+on:
+  pull_request:
+    paths: &archive_files
+      - 'archive.yml'
+      - 'scripts/archive.sh'
+      - 'scripts/test/**'
+      - 'worker/**'
+      - '.github/workflows/test-archive.yml'
+  push:
+    branches:
+      - main
+    paths: *archive_files
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test archive
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install yq and apt-ftparchive
+        run: |
+          bash scripts/install-yq.sh
+          sudo apt-get install -y -qq apt-utils
+
+      - name: Worker redirects
+        run: node worker/test.js
+
+      - name: Publish, promote and update in a local copy
+        run: scripts/test/archive.sh

@@ -75,6 +75,11 @@ shell: ## Shell into the build container  (PKG= required, DISTRO= ARCH= optional
 check-updates: ## Check for new upstream releases and open PRs  (PKG= optional)
 	@$(if $(PKG),CHECK_SINGLE_PACKAGE=$(PKG)) $(SCRIPTS)/check-updates.sh
 
+.PHONY: test-archive
+test-archive: ## Publish and update test packages in a local copy of the archive
+	@node worker/test.js
+	@$(SCRIPTS)/test/archive.sh
+
 .PHONY: clean
 clean: ## Remove build output (output/)
 	@rm -rf output/ && echo "Cleaned output/"
