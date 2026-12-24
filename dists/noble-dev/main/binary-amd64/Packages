@@ -626,21 +626,21 @@ SHA1: 92f48e4a5651f68d57e35d68d9f866ace2644723
 SHA256: 570e13920e9d90cefede89c30ba51630aa0b55cbbdfd0f869cc9dad183388a7d
 
 Package: fonts-cascadia-mono-nf
-Version: 3.5.0-1+noble
+Version: 3.5.1-1+noble
 Architecture: all
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 98960
+Installed-Size: 100544
 Conflicts: font-cascadia-mono-nf
 Replaces: font-cascadia-mono-nf
 Section: fonts
 Priority: optional
 Homepage: https://github.com/ryanoasis/nerd-fonts
 Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
-Filename: pool/cascadia-mono-nf-3.5.0/fonts-cascadia-mono-nf_3.5.0-1+noble_all.deb
-Size: 7446346
-MD5sum: 720e7ba28676f7f77294ff4229667a86
-SHA1: 084a8d32030504822c25ae75b2bb055fd9274d29
-SHA256: 0809c71f8132c2a7b16680b6c6279c0fe15576a8d73ab316cad16f2dac8e91f7
+Filename: pool/cascadia-mono-nf-3.5.1/fonts-cascadia-mono-nf_3.5.1-1+noble_all.deb
+Size: 7469878
+MD5sum: 63c772ac0e567d31e3d1a421e41c8c67
+SHA1: f4321dce427b5208a4afba79984f4801d86a34e7
+SHA256: 5c0463b08caabe979f6efed5490a39295978b061be846d42cfeee7243eb9f815
 
 Package: fonts-ia-writer-mono
 Version: 20260310-1+noble
