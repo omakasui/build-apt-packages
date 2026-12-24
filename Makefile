@@ -6,6 +6,9 @@ DISTRO  ?=
 ARCH    ?= amd64
 SCRIPTS := scripts
 
+# Aligns "<name> <version>" lines: not every system has column.
+TWO_COLUMNS = awk '{ printf "%-28s %s\n", $$1, $$2 }'
+
 _require_pkg = $(if $(PKG),,$(error PKG is required. Example: make $@ PKG=fzf))
 
 .PHONY: help
@@ -34,12 +37,12 @@ lintian: ## Run lintian on built output  (PKG= optional, requires prior 'make bu
 
 .PHONY: list
 list: ## List all packages and versions
-	@yq e 'to_entries | .[] | .key + "  " + .value.version' versions.yml | column -t -s '  '
+	@yq e 'to_entries | .[] | .key + " " + .value.version' versions.yml | $(TWO_COLUMNS)
 
 .PHONY: list-dev
 list-dev: ## List the packages on the dev channel, not promoted to stable yet
 	@git fetch --quiet origin archive
-	@git show FETCH_HEAD:index/packages.tsv | awk '$$11 == "dev" { print $$3, $$4 }' | sort -u | column -t
+	@git show FETCH_HEAD:index/packages.tsv | awk '$$11 == "dev" { print $$3, $$4 }' | sort -u | $(TWO_COLUMNS)
 
 .PHONY: info
 info: ## Show package metadata  (PKG= required)
