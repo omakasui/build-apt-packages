@@ -106,20 +106,20 @@ SHA1: 29ba29101f660c7ccf66d9377572d5bf77cb26b9
 SHA256: d44c2a4e2dc5e1ca3506a663b3846dcab4e44973a8c8aa2f54c549f6be038a5b
 
 Package: cliamp
-Version: 2.5.0-1+trixie
+Version: 3.1.0-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 69412
+Installed-Size: 34484
 Depends: libasound2t64 (>= 1.0.18), libc6 (>= 2.34)
 Section: utils
 Priority: optional
 Homepage: https://github.com/bjarneo/cliamp
 Description: Command-line audio player for Linux.
-Filename: pool/cliamp-2.5.0/cliamp_2.5.0-1+trixie_arm64.deb
-Size: 15940694
-MD5sum: ff1dde53730443dbfd81e9b876cff26a
-SHA1: 2e29b7c4bdee449168fe545676a9d7dfa869fd9e
-SHA256: 7139949b5847aaa5caf3fbacec14e8383a33ff6e69a7c89b9ce8c7d6a7057dc2
+Filename: pool/cliamp-3.1.0/cliamp_3.1.0-1+trixie_arm64.deb
+Size: 9963936
+MD5sum: 4884236f3779b01b6c08f96bfeabca08
+SHA1: 0352346a7bb69ae07375f81b46a68c11b20bf542
+SHA256: 3f7b874af28b87b628a8d04326a50e54d4d54d5d6949f2f4fab9c8358d3d38d2
 
 Package: dbeaver-ce
 Version: 26.3.1-1+trixie

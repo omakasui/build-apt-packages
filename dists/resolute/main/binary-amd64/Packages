@@ -109,20 +109,20 @@ SHA1: cfe4af29489640efc2fb90e670ac66a2d9caee98
 SHA256: 1f216e5d2b5690a5b2aa6b67060cc22a33f94d078012900fa50e38aeb00253aa
 
 Package: cliamp
-Version: 2.5.0-1+resolute
+Version: 3.1.0-1+resolute
 Architecture: amd64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 73308
+Installed-Size: 36868
 Depends: libasound2t64 (>= 1.0.18), libc6 (>= 2.34)
 Section: utils
 Priority: optional
 Homepage: https://github.com/bjarneo/cliamp
 Description: Command-line audio player for Linux.
-Filename: pool/cliamp-2.5.0/cliamp_2.5.0-1+resolute_amd64.deb
-Size: 17657400
-MD5sum: 60aa09a056067562ac5962f288e9752d
-SHA1: 7c4debd71f7faf5dcd9188f48c27b06f699c0614
-SHA256: 6f37d0ea9aadba8746b761da824b2254341a0ecc725f0ceb236bbce2b8675556
+Filename: pool/cliamp-3.1.0/cliamp_3.1.0-1+resolute_amd64.deb
+Size: 11062844
+MD5sum: 9ded906f9db75341c04dfa1feb386f58
+SHA1: 60842720b3adda129eb28415c851ab2d46e385fc
+SHA256: 7f2dedc3ce4d296770ab19fb7b857021ab13ae0a8cf22d628543d8a331b62401
 
 Package: dbeaver-ce
 Version: 26.3.1-1+resolute

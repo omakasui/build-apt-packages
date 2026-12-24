@@ -1,0 +1,1397 @@
+Package: adw-gtk3
+Version: 6.5-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2584
+Section: gnome
+Priority: optional
+Homepage: https://github.com/lassekongo83/adw-gtk3
+Description: Unofficial GTK 3 port of the libadwaita theme.
+ Makes GTK 3 applications match the look of libadwaita ones. Ships the light
+ (adw-gtk3) and dark (adw-gtk3-dark) variants.
+Filename: pool/adw-gtk3-6.5/adw-gtk3_6.5-1+trixie_all.deb
+Size: 124542
+MD5sum: 3812a276efa747f3db96f4c8948e6cc1
+SHA1: 40c71503592703c260a4273f0a2930ec4668c132
+SHA256: 0034b62d13d987ef5da1e53f293fea3b2057b8125f2cb641f194486acac557e6
+
+Package: alacritty
+Version: 0.17.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 58612
+Depends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.8), libgcc-s1 (>= 4.2), libwayland-client0, libwayland-egl1, libxkbcommon-x11-0, ncurses-term
+Conflicts: alacritty
+Replaces: alacritty
+Provides: alacritty
+Section: x11
+Priority: optional
+Homepage: https://github.com/alacritty/alacritty
+Description: A fast, cross-platform, OpenGL terminal emulator.
+Filename: pool/alacritty-0.17.0/alacritty_0.17.0-1+trixie_arm64.deb
+Size: 9808018
+MD5sum: 5b0b67c52418a8165f9095127f1437b0
+SHA1: 6b63fb92b583ffc3d25f379f8e535a08b16561a6
+SHA256: ace825a00c6f5eae9539664a95bec1868dd459cae51395e3dcbcd6b5284ac4ed
+
+Package: asdcontrol
+Version: 0.6.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/asdcontrol
+Depends: udev
+Description: Apple Display Brightness Control
+ Brightness control for Apple Pro Display XDR and Studio Display on Linux.
+ Includes udev rules for sudo-less HID device access.
+Installed-Size: 100
+Filename: pool/asdcontrol-0.6.1/asdcontrol_0.6.1-1+trixie_arm64.deb
+Size: 11840
+MD5sum: baa395aefd229196d59cc768cf4fd5d6
+SHA1: 524a4ce1a77460d71e9715b4272455794e73fa56
+SHA256: df7094f0c2dbbf24bf6cb7f36b93777176aa3690c4bdab21e6536b04ad819330
+
+Package: bitwarden-cli
+Version: 2026.11.2-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 147912
+Section: utils
+Priority: optional
+Homepage: https://github.com/bitwarden/clients
+Description: Bitwarden CLI — command-line interface for the Bitwarden password manager.
+Filename: pool/bitwarden-cli-2026.11.2/bitwarden-cli_2026.11.2-1+trixie_arm64.deb
+Size: 34516296
+MD5sum: 04e6fce022ddfb5f3affdd98fdade2e2
+SHA1: b4b3a3a1ff5f32b3f8f1e1e2c6cc4953410e85d2
+SHA256: 07be5e9a58cc459c4bfb1e49396b60b894b1b6253612ddd7232c9f0b4c413033
+
+Package: btop
+Version: 1.4.8-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2072
+Conflicts: btop
+Replaces: btop
+Provides: btop
+Section: utils
+Priority: optional
+Homepage: https://github.com/aristocratos/btop
+Description: Resource monitor showing usage and stats for processor, memory, disks, network and processes.
+ Statically linked musl binary with GPU support.
+Filename: pool/btop-1.4.8/btop_1.4.8-1+trixie_arm64.deb
+Size: 768888
+MD5sum: 86373bbec0dc9799179ce3c85411779b
+SHA1: cea8fe77c605f6d98c69eee248ca7e2dbd0fcf82
+SHA256: 414c47b32203b72c17009719e930a7722b18ded6863bee78c6ef2aca110e005b
+
+Package: chezmoi
+Version: 2.75.0-1+trixie
+Architecture: arm64
+Section: vcs
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 39440
+Homepage: https://chezmoi.io/
+Description: Manage your dotfiles across multiple diverse machines, securely.
+Depends: libc6 (>= 2.34)
+Conflicts: chezmoi
+Replaces: chezmoi
+Provides: chezmoi
+Filename: pool/chezmoi-2.75.0/chezmoi_2.75.0-1+trixie_arm64.deb
+Size: 11960464
+MD5sum: 2999185fe858bb77b7f6d10495dac56f
+SHA1: 29ba29101f660c7ccf66d9377572d5bf77cb26b9
+SHA256: d44c2a4e2dc5e1ca3506a663b3846dcab4e44973a8c8aa2f54c549f6be038a5b
+
+Package: cliamp
+Version: 3.1.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 34484
+Depends: libasound2t64 (>= 1.0.18), libc6 (>= 2.34)
+Section: utils
+Priority: optional
+Homepage: https://github.com/bjarneo/cliamp
+Description: Command-line audio player for Linux.
+Filename: pool/cliamp-3.1.0/cliamp_3.1.0-1+trixie_arm64.deb
+Size: 9963936
+MD5sum: 4884236f3779b01b6c08f96bfeabca08
+SHA1: 0352346a7bb69ae07375f81b46a68c11b20bf542
+SHA256: 3f7b874af28b87b628a8d04326a50e54d4d54d5d6949f2f4fab9c8358d3d38d2
+
+Package: dbeaver-ce
+Version: 26.3.1-1+trixie
+Architecture: arm64
+Section: devel
+Priority: extra
+Replaces: dbeaver-ce, dbeaver
+Installed-Size: 226476
+Maintainer: omakasui <packages@omakasui.org>
+Homepage: https://dbeaver.io/
+Description: DBeaver Community
+ Universal Database Manager and SQL Client
+Conflicts: dbeaver-ce, dbeaver
+Provides: dbeaver-ce
+Filename: pool/dbeaver-26.3.1/dbeaver-ce_26.3.1-1+trixie_arm64.deb
+Size: 120896586
+MD5sum: abda320fbc4f95615de9f7e21704eca8
+SHA1: e43598036ee5fe129cd32169af35036e4e61a8b4
+SHA256: 0c0459d0863ee1840b56f9d5105bcdc687810af17c15b365e2057bbcc3358376
+
+Package: dust
+Version: 1.2.8-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2516
+Conflicts: du-dust
+Replaces: du-dust
+Provides: du-dust
+Section: utils
+Priority: optional
+Homepage: https://github.com/bootandy/dust
+Description: A more intuitive version of du.
+ Gives an instant overview of which directories are using disk space,
+ without requiring sort or head.
+Filename: pool/dust-1.2.8/dust_1.2.8-1+trixie_arm64.deb
+Size: 930618
+MD5sum: 7e84bd6aa8fbbb479eb9222706817feb
+SHA1: 5d4ed2d19193edbbaee8cf073c6ed84a13a7f6e7
+SHA256: 287b4141f481575ee18d2126d9fa960a831d7a38edefb3d0ea25f7b1d79d9f40
+
+Package: elephant
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 21300
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Data provider daemon for application launchers.
+ Communicates via Unix sockets and Protocol Buffers.
+ Install provider packages to add functionality.
+Filename: pool/elephant-2.22.1/elephant_2.22.1-1+trixie_arm64.deb
+Size: 6101920
+MD5sum: 4c25eac3cc3df82e3d16c6e7ba2d1312
+SHA1: 6e7ea9775153a9b98df433c8101bd52e4b73a7e0
+SHA256: d0790b7ed88f9a87066f9200b8b30044703f6971ae3123c329dd4b25b69ca69e
+
+Package: elephant-1password
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22736
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-1password_2.22.1-1+trixie_arm64.deb
+Size: 5905136
+MD5sum: 2cf58ae9cf5962491792114c6ac3dff2
+SHA1: a9bf732e7e8f11b6abf2250e52325decbd1c8770
+SHA256: 6753607360657f4004c8db8354f042b95115ea8928cb68a53f59374ccbc868f7
+
+Package: elephant-all
+Version: 2.21.0-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: elephant, elephant-1password, elephant-bitwarden, elephant-bluetooth, elephant-bookmarks, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-niriactions, elephant-nirisessions, elephant-playerctl, elephant-providerlist, elephant-runner, elephant-snippets, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, elephant-windows, elephant-wireplumber
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Meta-package for all Elephant providers.
+ Installs the main elephant package and all providers.
+Filename: pool/elephant-all-2.21.0/elephant-all_2.21.0-1+trixie_all.deb
+Size: 1236
+MD5sum: ebabb541e989a592da22579145bf9e10
+SHA1: deb41344ff8ca14c22706af414cbf20e27ac9d47
+SHA256: 9ac703108a8f6feb65c324bdec8c7d1bfcd73920c7073f1813d81d570598c101
+
+Package: elephant-all
+Version: 2.21.0
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: elephant, elephant-1password, elephant-bitwarden, elephant-bluetooth, elephant-bookmarks, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-niriactions, elephant-nirisessions, elephant-playerctl, elephant-providerlist, elephant-runner, elephant-snippets, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, elephant-windows, elephant-wireplumber, elephant (>= 2.21.0)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Meta-package for all Elephant providers. Installs the main elephant package and all providers.
+ .
+Filename: pool/elephant-all-2.21.0/elephant-all_2.21.0_debian13_arm64.deb
+Size: 748
+MD5sum: dce3dcdd40415950ed3042f0ccf2fd82
+SHA1: 2bb158f9279ed432d90bd642b201935aef3f0fdd
+SHA256: f5219d7772cd05b78f93131223ca62357f1b3f05bf6455d930db0a1f920788a4
+
+Package: elephant-bitwarden
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22748
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bitwarden_2.22.1-1+trixie_arm64.deb
+Size: 5912708
+MD5sum: 2107aa8ad0b33ff31ef0eb94f80ebe3b
+SHA1: 634939ebbbb62b9b2c684d8f450375dfe91d1fd3
+SHA256: 2cb235c3f5314963eabf2fae8d7272976fed9fa4c111ad4544faeecaf979d0ab
+
+Package: elephant-bluetooth
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22760
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bluetooth_2.22.1-1+trixie_arm64.deb
+Size: 5913452
+MD5sum: cbde9996a65aee430df2b338ac787f05
+SHA1: 8cf5f6e0aa9e1d18d9afc608a6eddee2b5671a6c
+SHA256: 52e2195fcfaec914de3ac3f253e7704d00caa5ae58962dfbef4fc76a6c24f8f0
+
+Package: elephant-bookmarks
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22828
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bookmarks_2.22.1-1+trixie_arm64.deb
+Size: 5942040
+MD5sum: b138930008c440fe4284f5a3c4da9515
+SHA1: e62eacae52cef00589d9db55e19fcc518040a96b
+SHA256: 300aae92241d85daa49bab1c03cf28fa3fe420e2f3aca314dfff9265f6c51908
+
+Package: elephant-calc
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22716
+Depends: elephant (= 2.22.1-1+trixie), qalc
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant calc provider plugin for the walker application launcher.
+ Installs calc.so into /usr/lib/elephant/. Requires qalc.
+Filename: pool/elephant-2.22.1/elephant-calc_2.22.1-1+trixie_arm64.deb
+Size: 5899664
+MD5sum: eedc93a5403c847fe47c0a743b5ffecc
+SHA1: e00726df2604161a7c1c352a791bbea05fc05ded
+SHA256: bb060431550a7eb5b7d4406b31da06b2c642c2aad9a624050b30a443cc23b336
+
+Package: elephant-clipboard
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24916
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-clipboard_2.22.1-1+trixie_arm64.deb
+Size: 6113492
+MD5sum: 9372977fa40bfe13bc7fb6e8d9750e10
+SHA1: a5e9f1873ede1031fe7193e02bdf90f6ddba5dd4
+SHA256: c5179ffba30fd3309e01e25a3334e9118252830558879f0667d4da2f6ec8e269
+
+Package: elephant-desktopapplications
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23308
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-desktopapplications_2.22.1-1+trixie_arm64.deb
+Size: 6029040
+MD5sum: c0d1a65b42b3f6e3aaac9b40d5536150
+SHA1: 3cc7d0821684795e8b8639e7722efb622a86728e
+SHA256: 1ddf5b1e0f48b300569d3ea3872167d45420e439ded0663046f1b4f1993a96e2
+
+Package: elephant-files
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24596
+Depends: elephant (= 2.22.1-1+trixie), fd-find
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant files provider plugin for the walker application launcher.
+ Installs files.so into /usr/lib/elephant/. Requires fd-find.
+Filename: pool/elephant-2.22.1/elephant-files_2.22.1-1+trixie_arm64.deb
+Size: 6582020
+MD5sum: d6a1fafc5278442728d0643b7c039790
+SHA1: cfdfacd920e76cc103523122a85ff64ecbbea67f
+SHA256: 685bbaea5bc1b9b4cc52ea8af8745ce4e1ca1b48a42e8e5f7274d3947e3573fc
+
+Package: elephant-menus
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22584
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-menus_2.22.1-1+trixie_arm64.deb
+Size: 5864444
+MD5sum: c1a0bff89c0a29a8512e46a31b6afdfe
+SHA1: 2db075a7630450eac5bb0d32f56b314a75971305
+SHA256: d14056c3d93a07405a7f500ad05f7aca51414f342311130cc0b7f8c3544ff110
+
+Package: elephant-niriactions
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22756
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-niriactions_2.22.1-1+trixie_arm64.deb
+Size: 5913792
+MD5sum: 4254cfc183c9f326edda45bba92f8851
+SHA1: 04c63f9e171a7505f1ea0a7f1fc17e5f6f297edb
+SHA256: 09af327e8aedc592b70f4c60df31dcb050b9186acf2fc6cc62947ba06f0e36e2
+
+Package: elephant-nirisessions
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22744
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-nirisessions_2.22.1-1+trixie_arm64.deb
+Size: 5913796
+MD5sum: ccbe19dce0c483486c765e811ab56dc6
+SHA1: 36331e5eca35241115cdc7c6c59001a12b39d910
+SHA256: 65b2d21ebce74522dbee00123935d3b400a88f13fbd73a492f01e9ad1b75e466
+
+Package: elephant-playerctl
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22752
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-playerctl_2.22.1-1+trixie_arm64.deb
+Size: 5910048
+MD5sum: 239ac9c8c775304e4d9080e5a4b29b11
+SHA1: f027d1fc2386cc66f1a6d897056dc3fb55f3387d
+SHA256: 26d565c8a94050f8b3c5a5a14a10001c75cc6cf5e24995973d645c1820c64455
+
+Package: elephant-providerlist
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22776
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-providerlist_2.22.1-1+trixie_arm64.deb
+Size: 5918600
+MD5sum: c2314e15bcac8e7adc5ee7749a034f81
+SHA1: 8111cf3f398a2a2754c0bf4bef00c1a38e5acd7e
+SHA256: 9a24eb9240939d3092b8821b693f4616b3d8e97e15e7f13e1127d888970aa373
+
+Package: elephant-runner
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22760
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-runner_2.22.1-1+trixie_arm64.deb
+Size: 5917516
+MD5sum: fefd51bfcde187028deb5610cbe425a5
+SHA1: 1acd40d60654fe6c0376b18e1a16df6c4f79c4d8
+SHA256: 972bcfb4123f739e3c11fb263ca3ac7d45f1a4e4e9f0a57bb6e1294a894a8479
+
+Package: elephant-snippets
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22732
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-snippets_2.22.1-1+trixie_arm64.deb
+Size: 5903476
+MD5sum: 7dd96093eadde7aea3da9ab4b9f17fee
+SHA1: 159dd9b2c37508a4abaf042f65c732f50d131bf9
+SHA256: e716aea87534ddd65ff85bf03337cc5bce880fb0d210bf6a4c6982078fb8442d
+
+Package: elephant-symbols
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 143364
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-symbols_2.22.1-1+trixie_arm64.deb
+Size: 14876108
+MD5sum: cb7524da9f00aafe6d6d4fa74efa915b
+SHA1: 7f1d4b4589219ee6f80c56b21a41d467f6a91951
+SHA256: c33e25ef9839426abd552544f822ea04853311f06d972eb26e7f3255b0681263
+
+Package: elephant-todo
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 31892
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-todo_2.22.1-1+trixie_arm64.deb
+Size: 7805888
+MD5sum: 00b49118b6df1743a1e9292de1f8386f
+SHA1: b0bb4097d3c669523152f4595ea2ce24dc064eef
+SHA256: 4350afce333008f26cfbec1205f902b0cc767cc1b00c5d8413d746b758a0f3f5
+
+Package: elephant-unicode
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24876
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-unicode_2.22.1-1+trixie_arm64.deb
+Size: 6102460
+MD5sum: 325942cd6734def3d5bddd6258a348a9
+SHA1: 2de015dacaceec7da95b038928648bc5ddcdba1e
+SHA256: 0aec0f5e1c438e44c0f2e6aa7d4f22b120b422bbfc893fb458a6d7a677f283a9
+
+Package: elephant-websearch
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22804
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-websearch_2.22.1-1+trixie_arm64.deb
+Size: 5934316
+MD5sum: e7725c14e926ad4913c6538011b592b2
+SHA1: f2ac0252f60171fe71650e39adbc9815000d1eb7
+SHA256: c76194a06243d59b9f0e4245bed807a7505d4557c0a4a8d57fba1e2f4c0eab9d
+
+Package: elephant-windows
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23204
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-windows_2.22.1-1+trixie_arm64.deb
+Size: 5998636
+MD5sum: 6d26df0274e26e3fa5f17944bb3a1a04
+SHA1: 0d9c586732066d0f3f3b05e379368c797fdb1bbe
+SHA256: 20cd1f2b0f5ee1b68c70a8086918c502e76b856ca68e2892f83e65383b0c3006
+
+Package: elephant-wireplumber
+Version: 2.22.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22768
+Depends: elephant (= 2.22.1-1+trixie)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-wireplumber_2.22.1-1+trixie_arm64.deb
+Size: 5921668
+MD5sum: 2ad65fa62dee99f91cfee83807a44d32
+SHA1: 3e5a8ca681eab0ef130b2c9d266ca477c5b73c05
+SHA256: f4a63ea49fa0d0bc1213fdb930a7f626b5d60b1493749a8225bae244389aa664
+
+Package: eza
+Version: 0.23.5-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2300
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Conflicts: eza
+Replaces: eza
+Provides: eza
+Section: utils
+Priority: optional
+Homepage: https://github.com/eza-community/eza
+Description: A modern replacement for ls.
+ Colours, Git integration, tree view, and more.
+Filename: pool/eza-0.23.5/eza_0.23.5-1+trixie_arm64.deb
+Size: 978912
+MD5sum: 49bbac7bc42d10488a19eda6ee58eb57
+SHA1: 602dfbe316be7eaa3710dfe4413fa2eda224f829
+SHA256: 278e77e91c71e1f60ef20d48e652ab5d1c140b7e3f7400d45a9b3440dba705ae
+
+Package: fastfetch
+Version: 2.73.1-1+trixie
+Architecture: arm64
+Depends: libc6 (>= 2.35)
+Description: Fast neofetch-like system information tool
+ fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way. It is written mostly in C to achieve much better performance.
+Homepage: https://github.com/fastfetch-cli/fastfetch
+Maintainer: omakasui <packages@omakasui.org>
+Priority: optional
+Section: utils
+Installed-Size: 4524
+Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+trixie_arm64.deb
+Size: 1042790
+MD5sum: 5669ef0e7fb03e9d730e0ba9fe3f8373
+SHA1: 3bd46ef319e719291ef6cced496b2505215b9b7e
+SHA256: d7812d701d882378c3e265f77782a69be296603d40c0edd5cd4113c4880fb419
+
+Package: fonts-cascadia-mono-nf
+Version: 3.5.1-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 100544
+Conflicts: font-cascadia-mono-nf
+Replaces: font-cascadia-mono-nf
+Section: fonts
+Priority: optional
+Homepage: https://github.com/ryanoasis/nerd-fonts
+Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
+Filename: pool/cascadia-mono-nf-3.5.1/fonts-cascadia-mono-nf_3.5.1-1+trixie_all.deb
+Size: 7470202
+MD5sum: c73861a8045c30f8cca2f5139ec18385
+SHA1: 1b65f2c5e5b41459faa9239e6d9bcc1051559d2e
+SHA256: ab83ee1315fde84d8c90aad686b24ab414f70ae1bbfc3f22c337537e0952e09f
+
+Package: fonts-ia-writer-mono
+Version: 20260310-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 424
+Section: fonts
+Priority: optional
+Homepage: https://github.com/iaolo/iA-Fonts
+Description: iA Writer Mono font family.
+Filename: pool/ia-writer-mono-20260310/fonts-ia-writer-mono_20260310-1+trixie_all.deb
+Size: 133608
+MD5sum: eca9922f952ad32abf028e4fbbf8ac0e
+SHA1: 9949f6d987e5041ea2e1f90734604b09cd0fc679
+SHA256: d27b4f5092ce3c315d22edb5072acfacce64ff92417c7a4cd0072a2e0d0fcd2d
+
+Package: fonts-jetbrains-mono
+Version: 2.304-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 7696
+Section: fonts
+Priority: optional
+Homepage: https://www.jetbrains.com/lp/mono/
+Description: JetBrains Mono — a typeface for developers.
+Filename: pool/jetbrains-mono-2.304/fonts-jetbrains-mono_2.304-1+trixie_all.deb
+Size: 830914
+MD5sum: 0eb5cbe2f0fcfc27577edfc10e39bf5a
+SHA1: 618d0836408029b956ee3c6ff3393d5e6200c605
+SHA256: e1f43c1faf79957069bb865f941a6da01df12e44e3523155db4959149cdcc07d
+
+Package: foot
+Version: 1.29.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 876
+Depends: libc6 (>= 2.38), libfcft4t64 (>= 3.3.1), libfontconfig1 (>= 2.12.6), libpixman-1-0 (>= 0.30.0), libutf8proc3 (>= 2.9.0), libwayland-client0 (>= 1.20.0), libwayland-cursor0 (>= 1.0.2), libxkbcommon0 (>= 1.0.0), ncurses-term
+Recommends: libutempter0, xdg-utils
+Suggests: foot-themes, foot-extra-terminfo, libnotify-bin
+Provides: x-terminal-emulator
+Section: x11
+Priority: optional
+Homepage: https://codeberg.org/dnkl/foot
+Description: Fast, lightweight and minimalistic Wayland terminal emulator.
+ Supports server/client mode, sixel graphics, scrollback search,
+ URL detection and grapheme shaping.
+Filename: pool/foot-1.29.0/foot_1.29.0-1+trixie_arm64.deb
+Size: 321372
+MD5sum: 5eea60b9210706f56eaa67b9a995a71b
+SHA1: 6fd089d4080311966f49625345073c2d4d62da23
+SHA256: dcfbf9395d23e7ca9fd30eb76109c3a4f89bdf60b363299bda071998857a2017
+
+Package: foot-themes
+Version: 1.29.0-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 364
+Enhances: foot
+Section: x11
+Priority: optional
+Homepage: https://codeberg.org/dnkl/foot
+Description: Color themes for the foot terminal emulator.
+ Predefined color schemes for foot. To use one, include it from foot.ini:
+ .
+  [main]
+  include=/usr/share/foot/themes/<theme>
+Filename: pool/foot-themes-1.29.0/foot-themes_1.29.0-1+trixie_all.deb
+Size: 16052
+MD5sum: eefbcf60dda5ebb7abaf6c1d015fe18a
+SHA1: 7d310bb3ba21e2e190473f7bfbb38440191c221a
+SHA256: 0bc76100c3b429077f0f7877813b4f2e9f57ebe58ac4f61f8a39bccc25133563
+
+Package: forgejo-cli
+Version: 0.7.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23964
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
+Conflicts: forgejo-cli
+Replaces: forgejo-cli
+Provides: forgejo-cli
+Section: devel
+Priority: optional
+Homepage: https://codeberg.org/forgejo-contrib/forgejo-cli
+Description: CLI client for Forgejo.
+ Manage issues, pull requests, repositories, organizations and releases
+ on Forgejo instances (e.g. Codeberg) from the command line with fj.
+Filename: pool/forgejo-cli-0.7.0/forgejo-cli_0.7.0-1+trixie_arm64.deb
+Size: 8066522
+MD5sum: 2b1ff8ede6d551182a86139d52ad20b5
+SHA1: 2c9c6435c1a9e193477aa163456b676428d88427
+SHA256: 508cbcae05fd2215d7d4362ed8a28e2fde24ab1e70a76faa2de599015ef3791b
+
+Package: fzf
+Version: 0.76.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 5264
+Conflicts: fzf
+Replaces: fzf
+Provides: fzf
+Section: utils
+Priority: optional
+Homepage: https://junegunn.github.io/fzf/
+Description: A general-purpose command-line fuzzy finder.
+ Interactive filter for files, command history, processes, git commits
+ and more.
+Filename: pool/fzf-0.76.0/fzf_0.76.0-1+trixie_arm64.deb
+Size: 1777738
+MD5sum: 80963a0ff9fc4c6d3d4085c1283f992d
+SHA1: a9448746b9692f9a52aa348c6ddbaa81a7829e9f
+SHA256: c08dcee19d1087c877f84d8bc631ca2ed7fdb2f6df36cbfd12f538df9c9a84b0
+
+Package: gh
+Version: 2.108.0-1+trixie
+Architecture: arm64
+Section: 
+Priority: optional
+License: MIT
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 38960
+Depends: git
+Homepage: https://github.com/cli/cli
+Description: GitHub’s official command line tool.
+Conflicts: gh
+Replaces: gh
+Provides: gh
+Filename: pool/gh-2.108.0/gh_2.108.0-1+trixie_arm64.deb
+Size: 10706022
+MD5sum: ac6d5a7b0b2102bbab201e9ecd1e66f8
+SHA1: 639e2348b09620fa2f96087a2a46c044102842b7
+SHA256: dfa54333e584435da21fdbe843a45215efadd58f4e51a5feb5b7c63f5d9c20cb
+
+Package: ghostty
+Version: 1.4.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 59988
+Depends: libadwaita-1-0 (>= 1.5~beta), libc6 (>= 2.38), libegl1, libglib2.0-0t64 (>= 2.76.0), libgtk-4-1 (>= 4.15.4), libgtk4-layer-shell0 (>= 1.1.0), libwayland-client0 (>= 1.20.0), libx11-6, libegl1, libgl1
+Section: x11
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Fast, feature-rich, cross-platform terminal emulator.
+ Uses platform-native UI and GPU acceleration.
+Filename: pool/ghostty-1.4.0/ghostty_1.4.0-1+trixie_arm64.deb
+Size: 22598872
+MD5sum: 9aac747629861c4c42bd5f407c216b92
+SHA1: 494e5f3972fb2a38a170fd471a8670ea606ca3ca
+SHA256: 6078c2cc482b6bf647a98d2f983a7a35692928b1752c6df0374233180715cd7d
+
+Package: glab
+Version: 1.141.0-1+trixie
+Architecture: arm64
+Section: 
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 55856
+Depends: git
+Homepage: https://gitlab.com/gitlab-org/cli
+Description: An open source GitLab CLI tool
+Conflicts: glab
+Replaces: glab
+Provides: glab
+Filename: pool/glab-1.141.0/glab_1.141.0-1+trixie_arm64.deb
+Size: 15745596
+MD5sum: 8e4dc6d4e2799fb732864ba0e3590174
+SHA1: f013869623ac75f8b489b41bd4b7397961bfecd0
+SHA256: a57fc4731c888d7296d1f35100669b09eab1a30a51ca85bd76345925979519ea
+
+Package: gum
+Version: 2.0.2-1+trixie
+Architecture: arm64
+Section: 
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 13332
+Homepage: https://charm.land/
+Description: no description given
+Filename: pool/gum-2.0.2/gum_2.0.2-1+trixie_arm64.deb
+Size: 3658864
+MD5sum: a8da173d40bc7b0b59e3f75fe5f85c9a
+SHA1: 9b71d2db795b2d84d386eeb083314bf86ade6595
+SHA256: a794effc56ca4afc76fbb26c36bd435e8dfe50eefe96b5650b37bbf2b92e9154
+
+Package: kitty
+Version: 0.51.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 161688
+Conflicts: kitty
+Replaces: kitty
+Provides: kitty
+Section: x11
+Priority: optional
+Homepage: https://sw.kovidgoyal.net/kitty/
+Description: GPU-accelerated terminal emulator with advanced features.
+ Self-contained bundle installed to /opt/kitty. Includes kitten extensions,
+ graphics protocol, and window splits.
+Filename: pool/kitty-0.51.1/kitty_0.51.1-1+trixie_arm64.deb
+Size: 50289068
+MD5sum: 90d555a2347800a1fcc3fbbfdc0be331
+SHA1: df8e928033f1b926e0241b04bc90efcc34532acb
+SHA256: f5191981d570554a639691e4f3ba43845cc22e2b43949d0ebf2131e4ede05468
+
+Package: lazydocker
+Version: 0.25.2-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 11920
+Section: utils
+Priority: optional
+Homepage: https://github.com/jesseduffield/lazydocker
+Description: A simple terminal UI for Docker and Docker Compose.
+Filename: pool/lazydocker-0.25.2/lazydocker_0.25.2-1+trixie_arm64.deb
+Size: 3619096
+MD5sum: 7e94084a9b2f16540211734dc12473b1
+SHA1: bb63c026bc7c0b521807abc7c1947bb20b4a9829
+SHA256: c4a731f8883ec8da99d0ff1551d42e78d75a785cb7baa8437227dda02ba07283
+
+Package: lazygit
+Version: 0.68.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 19984
+Depends: git
+Section: vcs
+Priority: optional
+Homepage: https://github.com/jesseduffield/lazygit
+Description: Simple terminal UI for git commands.
+ Provides a keyboard-driven git interface inside any terminal.
+Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+trixie_arm64.deb
+Size: 5650388
+MD5sum: 2fe3900eaf3439437913f634b414b307
+SHA1: 1b06a195809b155679e308364adfdcc62c853952
+SHA256: 3e43075e78da3d30fc98d6e6b800e10e3b3dc6589662c8e2e4183e43f3558201
+
+Package: libghostty-vt-dev
+Version: 1.4.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 656
+Depends: libghostty-vt0 (= 1.4.0-1+trixie)
+Section: libdevel
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Ghostty terminal VT library — development files.
+ Headers, pkg-config metadata and the development symlink for
+ libghostty-vt.
+Filename: pool/ghostty-1.4.0/libghostty-vt-dev_1.4.0-1+trixie_arm64.deb
+Size: 111898
+MD5sum: 355b0f64d45e5640f3e6f9fdf1b95f4b
+SHA1: df701df4e1be097233ef2995a43251781651a9f1
+SHA256: dc44ed2d478e8c0944d9266e0889c00061914f55fb091e3759fcb77d1628d847
+
+Package: libghostty-vt0
+Version: 1.4.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 11076
+Depends: libc6 (>= 2.36)
+Section: libs
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Ghostty terminal VT library.
+ Terminal emulation and escape sequence parsing extracted from Ghostty,
+ usable on its own.
+Filename: pool/ghostty-1.4.0/libghostty-vt0_1.4.0-1+trixie_arm64.deb
+Size: 2541742
+MD5sum: 1f0f9b1e54798818ee2ca7ed4ce412fa
+SHA1: 0e44bccd677aa44191245af3b8cb336b05aff3d4
+SHA256: 171c090b03c44749700687a582dabdbc3a9e2c58b20f3369533dd72da1ab5e19
+
+Package: libgtk4-layer-shell0
+Version: 1.1.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 280
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libgtk-4-1 (>= 4.0.0), libwayland-client0 (>= 1.11.0)
+Conflicts: gtk4-layer-shell, libgtk4-layer-shell-0, libgtk4-layer-shell-dev
+Replaces: gtk4-layer-shell, libgtk4-layer-shell-0, libgtk4-layer-shell-dev, gir1.2-gtk4layershell-1.0
+Provides: gtk4-layer-shell, libgtk4-layer-shell-0, gir1.2-gtk4layershell-1.0
+Section: libs
+Priority: optional
+Homepage: https://github.com/wmww/gtk4-layer-shell
+Description: Library for the Wayland Layer Shell protocol with GTK4.
+ Provides libgtk4-layer-shell.so and GObject Introspection typelib.
+Filename: pool/gtk4-layer-shell-1.1.0/libgtk4-layer-shell0_1.1.0-1+trixie_arm64.deb
+Size: 39958
+MD5sum: 44478f67587c4b029d0862e16420e44d
+SHA1: a7aceb41da21d8f5da1dc4684760f776114e4568
+SHA256: de7dee0697ecbab37198ebbf6e407c31603e03cc93fa5b002038120a469e352a
+
+Package: localsend
+Version: 1.19.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Section: x11
+Priority: optional
+Essential: no
+Installed-Size: 89572
+Description: An open source cross-platform alternative to AirDrop
+Homepage: https://localsend.org/
+Depends: libayatana-appindicator3-1, libayatana-ido3-0.4-0, libegl1, libgles2, xdg-user-dirs
+Pre-Depends: libc6 (>= 2.34)
+Uploaders: TheGB0077 <gb.lima.dev@gmail.com>
+Filename: pool/localsend-1.19.1/localsend_1.19.1-1+trixie_arm64.deb
+Size: 24323848
+MD5sum: a550e9c660aa8ada2344ee42f9b0f7b3
+SHA1: e30878a482540afa3398c1f046824d54887d85fb
+SHA256: 3207ccd82b806ea3d35546a1c31b958148c5f020d8c9c4aedb67e50e15b88a94
+
+Package: nautilus-open-any-terminal
+Version: 0.8.3-1+trixie
+Architecture: all
+Source: nautilus-open-any-terminal
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 484
+Depends: dconf-gsettings-backend | gsettings-backend, python3-nautilus, nautilus
+Section: gnome
+Priority: optional
+Homepage: https://github.com/Stunkymonkey/nautilus-open-any-terminal
+Description: Nautilus extension to open any terminal emulator
+ This is an extension for Nautilus which adds a context menu entry
+ for opening various terminal emulators instead of being limited
+ to gnome-terminal.
+Conflicts: nautilus-extension-any-terminal
+Replaces: nautilus-extension-any-terminal
+Provides: nautilus-extension-any-terminal
+Filename: pool/nautilus-open-any-terminal-0.8.3/nautilus-open-any-terminal_0.8.3-1+trixie_all.deb
+Size: 18504
+MD5sum: 70b261d42aab75cd8e017e0cdb3054e1
+SHA1: f36968e3313a512e5a93476eea10119f0487247a
+SHA256: 7b28e19182d8f231c4612ff5d3977e5a51284448279870a9018a12c50e7b3bfd
+
+Package: niri
+Version: 26.04-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 35464
+Depends: libc6 (>= 2.39), libcairo2 (>= 1.4.10), libdisplay-info2 (>= 0.2.0), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.21.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
+ gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Suggests: fuzzel, mako-notifier, alacritty
+Section: x11
+Priority: optional
+Homepage: https://github.com/niri-wm/niri
+Description: Scrollable-tiling Wayland compositor.
+ Windows are arranged in columns on an infinite horizontal strip; opening a new
+ window never causes the existing ones to resize.
+ .
+ Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
+ GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
+Filename: pool/niri-26.04/niri_26.04-1+trixie_arm64.deb
+Size: 7712222
+MD5sum: 4e7badcc441cf13d5ba4aa6d80eec811
+SHA1: 799db80fa3561f156d61c2ead0090acfd12683ce
+SHA256: 6a94f253ebff93db21adb8bb2b03cef3159a52ad2c292bafd463ed866d41fd49
+
+Package: nvim
+Version: 0.13.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 42788
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Conflicts: neovim
+Replaces: neovim
+Provides: neovim
+Section: editors
+Priority: optional
+Homepage: https://github.com/neovim/neovim
+Description: Neovim - hyperextensible Vim-based text editor.
+ Conflicts with and replaces the distro neovim package.
+Filename: pool/nvim-0.13.0/nvim_0.13.0-1+trixie_arm64.deb
+Size: 9413234
+MD5sum: c1b9746687c6a8b9391f70a48f1049cb
+SHA1: 650062db7413e7a0792ab64d10d8efadc02a237b
+SHA256: 6aeca7744d0e0a9f278c1ab79caef95b96572e3307aa7eab967a32b209bd3ad6
+
+Package: obsidian
+Version: 1.15.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 352476
+Section: utils
+Priority: optional
+Homepage: https://obsidian.md
+Description: Powerful knowledge base that works on top of local Markdown files.
+ Supports plugins, themes, and graph view. Installed to /opt/obsidian.
+ Updates via the built-in auto-updater.
+Filename: pool/obsidian-1.15.0/obsidian_1.15.0-1+trixie_arm64.deb
+Size: 103605198
+MD5sum: 174cc6e7fa5ecb432fbc80c001159499
+SHA1: 9b39bc7cc93cf2d3b9df0b80268082f85475db13
+SHA256: 607c2278689eaa008c628e10dc9fc5f26eeb57af3b3726ffdc898fbde13fd12a
+
+Package: omakasui-archive-keyring
+Version: 1.2.1
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 21
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/keyrings
+Description: GPG keyring and APT source for the Omakasui packages repository
+ Provides the public key used to authenticate packages from
+ packages.omakasui.org, installed as /usr/share/keyrings/omakasui-packages.gpg,
+ and the matching source /etc/apt/sources.list.d/omakasui.sources.
+Filename: pool/omakasui-archive-keyring-1.2.1/omakasui-archive-keyring_1.2.1-1+trixie_all.deb
+Size: 3716
+MD5sum: bd405b98f6748ff9ae43ccfd2fbe7f2c
+SHA1: b05778f9576614de90f994b3170710bdfd593d37
+SHA256: ec18f1d7f5c22d93a3a457c79638bdff6f652273ba87fa33fc935ba829c682a9
+
+Package: opencode
+Version: 2.6.7-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 258560
+Depends: libc6 (>= 2.34)
+Section: utils
+Priority: optional
+Homepage: https://github.com/anomalyco/opencode
+Description: AI coding agent CLI and TUI.
+ Supports multiple AI providers, MCP tools, and collaborative sessions.
+Filename: pool/opencode-2.6.7/opencode_2.6.7-1+trixie_arm64.deb
+Size: 104151296
+MD5sum: 78d069a7d2a4177608d0ab242ed30b44
+SHA1: ef34e2f2f81c5e36842a2266877023d3e189fc79
+SHA256: 72b1be712c87b55e3b18a2bc61f845ed9fc1258992a31e1a3899a1c68edcfc03
+
+Package: pinta
+Version: 3.1.2-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 109020
+Depends: libadwaita-1-0 (>= 1.7), libicu78 | libicu76, librsvg2-common
+Section: graphics
+Priority: optional
+Homepage: https://www.pinta-project.com
+Description: Simple GTK4 paint and image editing program.
+ Built from source with .NET 10 and libadwaita. Bundles the .NET 10 runtime
+ in /opt/dotnet-pinta/ — no external dotnet package required. Features
+ layers, effects, unlimited undo, and GNOME integration.
+Filename: pool/pinta-3.1.2/pinta_3.1.2-1+trixie_arm64.deb
+Size: 31739430
+MD5sum: abf27db453e2280a65dae000685ed5d8
+SHA1: 9f317f189c235c050db88c719d3f1274cd3c7151
+SHA256: 7d043b81874e525d27f4af07ac444b8db014cd6ba3f0f9843cdf20d9faf8ba27
+
+Package: python3-terminaltexteffects
+Version: 0.15.0-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2432
+Depends: python3
+Conflicts: terminaltexteffects
+Replaces: terminaltexteffects
+Section: python
+Priority: optional
+Homepage: https://github.com/ChrisBuilds/terminaltexteffects
+Description: A terminal visual effects engine.
+ Apply visual effects to text output in the terminal.
+Filename: pool/terminaltexteffects-0.15.0/python3-terminaltexteffects_0.15.0-1+trixie_all.deb
+Size: 347432
+MD5sum: db748befdf218106fffcd3d74e4e1e6f
+SHA1: 7b144a4d8a9d10300b53e2f551e72cf915b68a47
+SHA256: d0f5fcfc00091c969a111284b0dd40ff1c4ca6151ce33a5da251bb18556b58b8
+
+Package: starship
+Version: 1.28.1-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 10804
+Section: shells
+Priority: optional
+Homepage: https://starship.rs
+Description: The minimal, blazing-fast, and infinitely customizable prompt for any shell.
+Filename: pool/starship-1.28.1/starship_1.28.1-1+trixie_arm64.deb
+Size: 3793372
+MD5sum: 5374ce59d22ddf6455aa45e14d05a9a9
+SHA1: 80c702f2a5b94ef101a6596904dd8246aa99d333
+SHA256: 9eb77544f15357ec3324306118ac8ef234b246ee37983cc69e5cf728fc94a86b
+
+Package: television
+Version: 0.15.9-1+trixie
+Architecture: arm64
+Homepage: https://github.com/alexpasmantier/television
+Section: utils
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 7484
+Depends: libc6:arm64 (>= 2.39)
+Description: A very fast, portable and hackable fuzzy finder for the terminal
+ Television is a portable and hackable fuzzy finder for the terminal.
+ .
+ It lets you search in real time through any kind of data source (called
+ "channels") such as:
+ .
+     files and directories
+     code
+     notes
+     processes
+     git repositories
+     environment variables
+     docker containers
+     ...and much more
+ .
+ .
+ with support for previewing results, customizable actions and keybindings, and
+ integration with your favorite
+ shell and editor.
+Filename: pool/television-0.15.9/television_0.15.9-1+trixie_arm64.deb
+Size: 2819324
+MD5sum: dd30679186473471c7855eef928733b7
+SHA1: c76129deb3c1187f37df5f2894c5a5020cf6bc28
+SHA256: a912c8cb067e4d8f5d34d1119d5e4ce4b41637c6b77d3f3639ac2f5b1787aee7
+
+Package: tmux
+Version: 3.8a-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1768
+Depends: libc6 (>= 2.38), libtinfo6 (>= 6.5)
+Conflicts: tmux
+Replaces: tmux
+Provides: tmux
+Section: admin
+Priority: optional
+Homepage: https://github.com/tmux/tmux
+Description: Terminal multiplexer.
+ Allows creating multiple terminal sessions within a single window,
+ with persistent sessions that survive disconnections.
+Filename: pool/tmux-3.8a/tmux_3.8a-1+trixie_arm64.deb
+Size: 605650
+MD5sum: 608fabb610634ebc5a2f890d151a2536
+SHA1: acc8b6606bd81c7b205d46274163b1facb684f25
+SHA256: 8b4e134543423f71f59a1e3c30985ef7f096092146e61b5c468f783f462cb1f9
+
+Package: ufw-docker
+Version: 251123-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 48
+Depends: ufw, docker.io | docker-ce
+Section: net
+Priority: optional
+Homepage: https://github.com/chaifeng/ufw-docker
+Description: A script to fix ufw firewall rules for Docker.
+ Prevents Docker containers from bypassing UFW firewall rules.
+Filename: pool/ufw-docker-251123/ufw-docker_251123-1+trixie_all.deb
+Size: 8842
+MD5sum: 8bc59f62105484f12ba29834b9b7b503
+SHA1: 6f7b06d2366e9287089538e24d06da85983ff6f7
+SHA256: a1e31c2e1f6951427999de45c7652e2388bbe08b84cb8d98ba5aa883e8216886
+
+Package: walker
+Version: 2.17.2-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 8924
+Depends: libc6 (>= 2.39), libcairo-gobject2 (>= 1.10.0), libcairo2 (>= 1.4.10), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.80.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libgtk4-layer-shell0 (>= 1.1.0), libpango-1.0-0 (>= 1.14.0), libpoppler-glib8t64 (>= 0.18.0), elephant
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/walker
+Description: Multi-purpose application launcher for Wayland.
+ Fast, highly customizable, GTK4-based.
+Filename: pool/walker-2.17.2/walker_2.17.2-1+trixie_arm64.deb
+Size: 2187062
+MD5sum: b046688410117b7cb5b6506261faf623
+SHA1: 1be8baf4fccd931e11902d3b5cdcd6a183aea423
+SHA256: 9c481998d38aec9a87541111b6fe88538626fb98fb304657249c9a25968869cd
+
+Package: xdg-terminal-exec
+Version: 0.14.4-1+trixie
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 88
+Depends: bash
+Conflicts: xdg-terminal-exec
+Replaces: xdg-terminal-exec
+Section: utils
+Priority: optional
+Homepage: https://github.com/Vladimir-csp/xdg-terminal-exec
+Description: Shell-based implementation of the XDG Default Terminal Execution Specification.
+ Launches the user's preferred terminal emulator, selected via desktop entries
+ and configuration files in the XDG hierarchy.
+Filename: pool/xdg-terminal-exec-0.14.4/xdg-terminal-exec_0.14.4-1+trixie_all.deb
+Size: 15274
+MD5sum: ac7b4a4d4b26f3f120ccdef505827c1a
+SHA1: 8c551d776db6f6ec9146f944cba6ff134cc13ae3
+SHA256: 944a705967f7908edc989188d89ad0fa38cdfe1308f91a9efae8a64e76823fa7
+
+Package: xwayland-satellite
+Version: 0.8.3-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 5044
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), libxcb-cursor0 (>= 0.0.99), libxcb1 (>= 1.11.1), xwayland
+Section: x11
+Priority: optional
+Homepage: https://github.com/Supreeeme/xwayland-satellite
+Description: Rootless Xwayland integration for Wayland compositors.
+ Grants rootless Xwayland support to any Wayland compositor implementing
+ xdg_wm_base and viewporter, without the compositor having to implement
+ Xwayland handling itself.
+Filename: pool/xwayland-satellite-0.8.3/xwayland-satellite_0.8.3-1+trixie_arm64.deb
+Size: 1519502
+MD5sum: 2659dd806dab6fe8ee4bfbba0635b4d6
+SHA1: 08cfa3f30bb4a8b75448fff0dad6af57d2902afc
+SHA256: af0f0be89f2a80aedd0ff5f8313edd69a9ffdb49042c6c5d2ee267cd48d3ec45
+
+Package: yaru-theme-gnome-shell
+Version: 25.04.1-0ubuntu1-1+trixie
+Architecture: all
+Source: yaru-theme
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2311
+Breaks: gnome-shell (<< 48~)
+Section: misc
+Priority: optional
+Homepage: https://community.ubuntu.com/c/desktop/theme-refresh
+Description: Yaru GNOME Shell desktop theme from the Ubuntu Community
+ This is the theme, better than a burrito, that is shaped by the community
+ on the Ubuntu discourse.
+ .
+ This package contains the GNOME Shell theme part
+ .
+ If you want to follow development, more information here:
+ https://community.ubuntu.com/c/desktop/theme-refresh.
+Filename: pool/yaru-theme-25.04.1-0ubuntu1/yaru-theme-gnome-shell_25.04.1-0ubuntu1-1+trixie_all.deb
+Size: 50136
+MD5sum: 11d8a84fff6d4e13316caa80e60d36a1
+SHA1: 8597ab66cbc1e8cd58209d3ff6e904cf1aff86d9
+SHA256: 7d9ac45cf24be58451c4e2d55b870f987f8611e543e2b78ccb9e0f2f773d47b7
+
+Package: yaru-theme-gtk
+Version: 25.04.1-0ubuntu1-1+trixie
+Architecture: all
+Source: yaru-theme
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 28601
+Depends:  gnome-themes-extra, gtk2-engines-pixbuf, gtk2-engines-murrine, libglib2.0-bin
+Section: misc
+Priority: optional
+Homepage: https://community.ubuntu.com/c/desktop/theme-refresh
+Description: Yaru GTK theme from the Ubuntu Community
+ This is the theme, better than a burrito, that is shaped by the community
+ on the Ubuntu discourse.
+ .
+ This package contains the GTK+ 2 and 3 theme parts
+ .
+ If you want to follow development, more information here:
+ https://community.ubuntu.com/c/desktop/theme-refresh.
+Filename: pool/yaru-theme-25.04.1-0ubuntu1/yaru-theme-gtk_25.04.1-0ubuntu1-1+trixie_all.deb
+Size: 888228
+MD5sum: 1af3caf3bfa85fb78ee19b748466bd98
+SHA1: 4202c315f118b3b80813fba4b5ce6d0d233a0d9d
+SHA256: b91d753c172047a00081728e3a0c6464a3b9921b4f2bc646231c30c8ab3fa280
+
+Package: yaru-theme-icon
+Version: 25.04.1-0ubuntu1-1+trixie
+Architecture: all
+Source: yaru-theme
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 110521
+Suggests: humanity-icon-theme
+Breaks: gnome-shell-extension-ubuntu-dock (<< 90~)
+Section: misc
+Priority: optional
+Homepage: https://community.ubuntu.com/c/desktop/theme-refresh
+Description: Yaru icon theme from the Ubuntu Community
+ This is the theme, better than a burrito, that is shaped by the community
+ on the Ubuntu discourse.
+ .
+ This package contains the icon theme
+ .
+ If you want to follow development, more information here:
+ https://community.ubuntu.com/c/desktop/theme-refresh.
+Filename: pool/yaru-theme-25.04.1-0ubuntu1/yaru-theme-icon_25.04.1-0ubuntu1-1+trixie_all.deb
+Size: 27443276
+MD5sum: c78cc7ae524e9c6431aa555a498b092f
+SHA1: 3cd3c5de048cc8def06c430948073df3efb9f77a
+SHA256: 467f78ac2f56a869bfb136f9a205a57399bc0bfc9fee3edea097faff9c099151
+
+Package: yaru-theme-sound
+Version: 25.04.1-0ubuntu1-1+trixie
+Architecture: all
+Source: yaru-theme
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1368
+Section: misc
+Priority: optional
+Homepage: https://community.ubuntu.com/c/desktop/theme-refresh
+Description: Yaru sound theme from the Ubuntu Community
+ This is the theme, better than a burrito, that is shaped by the community
+ on the Ubuntu discourse.
+ .
+ This package contains the sound theme
+ .
+ If you want to follow development, more information here:
+ https://community.ubuntu.com/c/desktop/theme-refresh.
+Filename: pool/yaru-theme-25.04.1-0ubuntu1/yaru-theme-sound_25.04.1-0ubuntu1-1+trixie_all.deb
+Size: 1047080
+MD5sum: 1b2079c8431ad093de199c56c988ab74
+SHA1: 400b986942829f67cd0ad6301faf37e8caf33bb2
+SHA256: 886dba29ab2b2f85ef9ac6a5d2fd78ce993245488f1385836ac86fd8e7d0c7e0
+
+Package: zed
+Version: 1.33.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 208080
+Section: editors
+Priority: optional
+Homepage: https://zed.dev
+Description: High-performance, collaborative code editor built in Rust.
+ Installed to /opt/zed.app with a symlink at /usr/bin/zed.
+ Features AI integration, real-time collaboration, and fast startup.
+Filename: pool/zed-1.33.0/zed_1.33.0-1+trixie_arm64.deb
+Size: 73702422
+MD5sum: 855f9e87160c95869292b6e8d72b1701
+SHA1: 0ba439908e0faf32722aa62160a46223354af555
+SHA256: cdfdb195ab429bf79f98b3e5a8a4047a96c00b0ba388dee0f800f8f8998c51e8
+
+Package: zellij
+Version: 0.46.2-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 73508
+Section: utils
+Priority: optional
+Homepage: https://zellij.dev
+Description: A terminal workspace with batteries included.
+ Provides layouts, sessions, plugins and a scripting API.
+Filename: pool/zellij-0.46.2/zellij_0.46.2-1+trixie_arm64.deb
+Size: 26722034
+MD5sum: 6f6768032ff4da7680a253cb71e0f29c
+SHA1: 238a7e145a13834808842b3366f705b51787fe41
+SHA256: 16c4a41e3c9d0fd4f0dd58732f70ecec03089ee6d6274e679b0b3398ed9eacb3
+
+Package: zen-browser
+Version: 1.28b-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 397824
+Section: web
+Priority: optional
+Homepage: https://zen-browser.app
+Description: Privacy-focused Firefox-based browser.
+ Features vertical tabs, workspaces and tab splitting.
+ Installed to /opt/zen. Updates via the built-in auto-updater.
+Filename: pool/zen-browser-1.28b/zen-browser_1.28b-1+trixie_arm64.deb
+Size: 115030270
+MD5sum: 48321dfd0d80c7ce26b1530cac30f074
+SHA1: 5b919cd8df9d2dfa21926b79a589ac32cfcc2cde
+SHA256: 4703d0e6956b85e6af8d45e48d26bcf9a03176afc869b57ef0842966ce81795c
+
+Package: zoxide
+Version: 0.11.0-1+trixie
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1108
+Section: utils
+Priority: optional
+Homepage: https://github.com/ajeetdsouza/zoxide
+Description: A smarter cd command, inspired by z and autojump.
+ Learns your most-used directories and lets you jump to them quickly.
+Filename: pool/zoxide-0.11.0/zoxide_0.11.0-1+trixie_arm64.deb
+Size: 474224
+MD5sum: 6c21eed65a876831a8019c0d61279ab1
+SHA1: d19ba606f7e1b4801cec4bf088e876368baeb842
+SHA256: fdf19fac5355ad6a5270e6ad6aa03818fc68374e0db3eb47420980fec1c7ca17
+
