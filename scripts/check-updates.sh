@@ -67,15 +67,6 @@ codeberg_latest_tag() {
     | jq -r '.[0].name // empty' 2>/dev/null || true
 }
 
-# For entries marked external: true
-sibling_repo_latest_release() {
-  local owner_repo="$1" prefix="$2"
-  gh release list --repo "$owner_repo" \
-    --exclude-drafts --exclude-pre-releases -L 200 \
-    --json tagName -q '.[].tagName' 2>/dev/null \
-    | grep -m1 "^${prefix}" || true
-}
-
 # Prints "<arch> <sha256>" for each upstream file of a passthrough package at
 # version $2. Fails when a download does.
 source_sha256s() {
@@ -184,36 +175,17 @@ create_pr() {
   elif [[ "$upstream" == codeberg:* ]]; then
     owner_repo="${upstream#codeberg:}"
     release_url="https://codeberg.org/${owner_repo}/releases"
-  elif [[ "$upstream" == sibling:* ]]; then
-    owner_repo="${upstream#sibling:}"
-    release_url="https://github.com/${owner_repo}/releases"
   else
     release_url="(unknown)"
   fi
 
-  local is_external body
-  is_external=$(yq e ".${pkg}.external // false" "$VERSIONS_FILE")
-
-  if [[ "$is_external" == "true" ]]; then
-    body="Tracks the latest \`${pkg}-*\` release published in \`${owner_repo}\`: \`${current}\` → \`${new_ver}\`.
-
-This only updates the tracking field in \`versions.yml\` — \`${pkg}\` is \`external: true\` and is never built here.
-
-**Action needed:** dependents of \`${pkg}\` (see \`depends_on\`) are NOT rebuilt by this PR. Trigger **Build package** manually for them after merging.
-
-**Release notes:** ${release_url}
-
----
-*Created automatically by the [update check](../../actions/workflows/check-updates.yml).*"
-  else
-    body="Automated version bump for \`${pkg}\`: \`${current}\` → \`${new_ver}\`.
+  local body="Automated version bump for \`${pkg}\`: \`${current}\` → \`${new_ver}\`.
 
 **Release notes:** ${release_url}
 
 ---
 *Created automatically by the [daily update check](../../actions/workflows/check-updates.yml).*
 *Only \`versions.yml\` is changed. It merges itself when every build and check passes.*"
-  fi
 
   # Retry PR creation; apply the label separately to avoid label-fetch timeouts.
   local pr_url="" pr_created=false
@@ -305,9 +277,6 @@ for pkg in $PACKAGES; do
     else
       raw_tag=$(codeberg_latest_release "$owner_repo")
     fi
-  elif [[ "$upstream" == sibling:* ]]; then
-    owner_repo="${upstream#sibling:}"
-    raw_tag=$(sibling_repo_latest_release "$owner_repo" "$tag_prefix")
   else
     skip "$pkg" "unknown upstream scheme: ${upstream}"
     continue

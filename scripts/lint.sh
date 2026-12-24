@@ -223,8 +223,6 @@ lint_one() {
     IFS=',' read -ra deps <<< "$deps_csv"
     for dep in "${deps[@]}"; do
       [[ -z "$dep" ]] && continue
-      # An external dep has no package dir here: it is built in the sibling repo.
-      [[ "$(is_external "$dep")" == "true" ]] && continue
       if [[ ! -d "packages/${dep}" ]]; then
         fail "${key}: depends_on '${dep}' has no packages/${dep}/ directory"
       fi
@@ -236,7 +234,6 @@ if [[ -n "$PKG_FILTER" ]]; then
   lint_one "$PKG_FILTER"
 else
   while IFS= read -r key; do
-    [[ "$(is_external "$key")" == "true" ]] && continue
     lint_one "$key"
   done < <(yq e 'keys | .[]' versions.yml)
 fi
