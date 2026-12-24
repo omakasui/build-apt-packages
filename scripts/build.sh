@@ -53,6 +53,7 @@ echo "════════════════════════�
 
 # Download depends_on .deb files
 # Deps are sibling packages required at Docker build time (e.g. walker → gtk4-layer-shell).
+# One that is not released yet, such as one updated together with this package, is built here.
 
 if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
   DEPS_DIR="${PKG_DIR}/deps"
@@ -74,17 +75,19 @@ if [[ -n "$DEPENDS_ON" && "$DEPENDS_ON" != "null" ]]; then
     fi
     command -v gh >/dev/null 2>&1 || { warn "gh CLI not found — place ${DEP_FILE} manually"; continue; }
     step "Downloading dep: ${DEP_NAME} v${DEP_VERSION} (${SUITE}/${ARCH})..."
-    gh release download "${dep}-${DEP_VERSION}" \
+    if ! gh release download "${dep}-${DEP_VERSION}" \
       --repo omakasui/omakasui-packages \
       --pattern "$DEP_DEB" \
-      --output "$DEP_FILE" \
-      || die "Failed to download dep '${DEP_NAME} ${DEP_VERSION}'. Build '${dep}' for ${DISTRO} first."
+      --output "$DEP_FILE"; then
+      info "${DEP_DEB} is not released: building it"
+      bash "${SCRIPT_DIR}/build.sh" "$dep" --distro "$DISTRO" --arch "$ARCH" --output-dir "$DEPS_DIR"
+    fi
   done
 fi
 
 # Docker build
 
-IMAGE_TAG="omakasui-build-${PKG}:local"
+IMAGE_TAG="omakasui-build-${PKG}:${DISTRO}-${ARCH}"
 
 # Layer caching is opt-in per package, and only useful on GitHub's cache backend.
 CACHE_ARGS=()

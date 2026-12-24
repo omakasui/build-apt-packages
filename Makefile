@@ -36,6 +36,11 @@ lintian: ## Run lintian on built output  (PKG= optional, requires prior 'make bu
 list: ## List all packages and versions
 	@yq e 'to_entries | .[] | .key + "  " + .value.version' versions.yml | column -t -s '  '
 
+.PHONY: list-dev
+list-dev: ## List the packages on the dev channel, not promoted to stable yet
+	@git fetch --quiet origin archive
+	@git show FETCH_HEAD:index/packages.tsv | awk '$$11 == "dev" { print $$3, $$4 }' | sort -u | column -t
+
 .PHONY: info
 info: ## Show package metadata  (PKG= required)
 	$(call _require_pkg)

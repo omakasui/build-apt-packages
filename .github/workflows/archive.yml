@@ -1,0 +1,88 @@
+# Manual changes to the archive, one at a time with the CI publications:
+#   promote  dev entries to stable: all, or the packages given, in one target or all
+#   remove   one package from one target (and channel, if given)
+#   rebuild  write and sign the metadata again, with no change to the index
+name: Archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        required: true
+        type: choice
+        options:
+          - promote
+          - remove
+          - rebuild
+      target:
+        description: Target path, such as noble (promote filter; required by remove)
+        required: false
+        type: string
+      packages:
+        description: Package names separated by spaces (promote filter; one name for remove)
+        required: false
+        type: string
+      channel:
+        description: Channel to remove from (remove; empty for both)
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: archive-publish
+  queue: max
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    environment: publish
+    env:
+      ACTION: ${{ inputs.action }}
+      TARGET: ${{ inputs.target }}
+      PACKAGES: ${{ inputs.packages }}
+      CHANNEL: ${{ inputs.channel }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/checkout@v6
+        with:
+          ref: archive
+          path: archive
+
+      - name: Validate inputs
+        run: |
+          [[ -z $TARGET || $TARGET =~ ^[a-z0-9-]+(/[a-z0-9-]+)?$ ]] || { echo "invalid target"; exit 1; }
+          [[ -z $CHANNEL || $CHANNEL == stable || $CHANNEL == dev ]] || { echo "invalid channel"; exit 1; }
+          for package in $PACKAGES; do
+            [[ $package =~ ^[a-z0-9][a-z0-9+.-]*$ ]] || { echo "invalid package: $package"; exit 1; }
+          done
+
+      - name: Install yq and apt-ftparchive
+        run: |
+          bash scripts/install-yq.sh
+          sudo apt-get install -y -qq apt-utils
+
+      - name: Import the signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: gpg --batch --import <<<"$GPG_PRIVATE_KEY"
+
+      - name: Change the index
+        run: |
+          case "$ACTION" in
+            promote)
+              # shellcheck disable=SC2086 # one argument per package
+              bash scripts/archive.sh promote archive ${TARGET:+--target "$TARGET"} $PACKAGES
+              ;;
+            remove)
+              [[ -n $TARGET && $PACKAGES =~ ^[^\ ]+$ ]] || { echo "remove needs a target and one package"; exit 1; }
+              bash scripts/archive.sh remove archive "$TARGET" "$PACKAGES" ${CHANNEL:+"$CHANNEL"}
+              ;;
+          esac
+
+      - name: Sign and publish
+        run: |
+          bash scripts/archive.sh build archive --sign
+          bash scripts/archive.sh push archive "$(echo "$ACTION ${PACKAGES:-everything}" "$TARGET" "$CHANNEL" | xargs)"

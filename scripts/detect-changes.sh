@@ -1,152 +1,122 @@
 #!/usr/bin/env bash
-# detect-changes.sh — Detect changed packages and emit CI matrices.
-# Usage: detect-changes.sh --mode push|dispatch|distro [--package <name>] [--distro <name>]
+# detect-changes.sh — Emit the CI build matrix: one entry per package, distro and arch.
+# Usage: detect-changes.sh --mode push|dispatch|distro|all [--since <commit>] [--package <name>] [--distro <name>] [--channel <name>]
+#
+# push takes the packages whose version or revision changed since a commit, the previous one by default.
+# --channel replaces the channel that versions.yml gives each package.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=lib/common.sh
 source "${SCRIPT_DIR}/lib/common.sh"
 # shellcheck source=lib/metadata.sh
 source "${SCRIPT_DIR}/lib/metadata.sh"
+# shellcheck source=lib/deb.sh
+source "${SCRIPT_DIR}/lib/deb.sh"
 
-require_cmd yq jq
+require_cmd yq jq git
 
 MODE=""
-MANUAL_PKG=""
-FILTER_DISTRO=""
+SINCE="HEAD~1"
+PACKAGE=""
+DISTRO=""
+CHANNEL=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --mode)    MODE="$2";          shift 2 ;;
-    --package) MANUAL_PKG="$2";    shift 2 ;;
-    --distro)  FILTER_DISTRO="$2"; shift 2 ;;
+    --mode)    MODE="$2";    shift 2 ;;
+    --since)   SINCE="$2";   shift 2 ;;
+    --package) PACKAGE="$2"; shift 2 ;;
+    --distro)  DISTRO="$2";  shift 2 ;;
+    --channel) CHANNEL="$2"; shift 2 ;;
     *) die "unknown argument: $1" ;;
   esac
 done
 
-[[ -z "$MODE" ]] && die "--mode is required (push, dispatch, or distro)"
-
 cd "$(repo_root)" || die "cannot enter repo root"
 
-_output() {
-  if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
-    echo "${1}=${2}" >> "$GITHUB_OUTPUT"
-  else
-    echo "${1}=${2}"
-  fi
+# "<package> <version>-<revision>" lines of a versions.yml.
+package_versions() {
+  yq e 'to_entries | .[] | .key + " " + .value.version + "-" + (.value.revision // 1 | tostring)' "$1"
 }
 
-if [[ "$MODE" == "all" ]]; then
-  PACKAGES=""
-  while IFS= read -r pkg; do
-    [[ "$(is_external "$pkg")" == "true" ]] && continue
-    PACKAGES="$PACKAGES $pkg"
-  done < <(pkg_all_keys)
-  PACKAGES=$(echo "$PACKAGES" | xargs)
-elif [[ "$MODE" == "distro" ]]; then
-  [[ -z "$FILTER_DISTRO" ]] && die "--distro is required for distro mode"
-  PACKAGES=""
-  while IFS= read -r pkg; do
-    [[ "$(is_external "$pkg")" == "true" ]] && continue
-    if pkg_distros "$pkg" | grep -qx "$FILTER_DISTRO"; then
-      PACKAGES="$PACKAGES $pkg"
-    fi
-  done < <(pkg_all_keys)
-  PACKAGES=$(echo "$PACKAGES" | xargs)
-elif [[ "$MODE" == "dispatch" ]]; then
-  [[ -z "$MANUAL_PKG" ]] && die "--package is required for dispatch mode"
-  [[ "$(is_external "$MANUAL_PKG")" == "true" ]] && \
-    die "${MANUAL_PKG} is external — it is built in the sibling repo, not here."
-  PACKAGES="$MANUAL_PKG"
-else
-  OLD_VERSIONS=$(mktemp)
-  trap 'rm -f "$OLD_VERSIONS"' EXIT
-  git show HEAD~1:versions.yml > "$OLD_VERSIONS" 2>/dev/null \
-    || echo "---" > "$OLD_VERSIONS"
+changed_packages() {
+  local previous
 
-  PACKAGES=""
-  while IFS= read -r pkg; do
-    [[ "$(is_external "$pkg")" == "true" ]] && continue
-    OLD_VER=$(yq e ".${pkg}.version // \"\"" "$OLD_VERSIONS")
-    NEW_VER=$(yq e ".${pkg}.version // \"\"" versions.yml)
-    if [[ "$OLD_VER" != "$NEW_VER" ]]; then
-      PACKAGES="$PACKAGES $pkg"
-    fi
-  done < <(pkg_all_keys)
-  PACKAGES=$(echo "$PACKAGES" | xargs)
-fi
+  previous="$(mktemp)"
+  git show "${SINCE}:versions.yml" > "$previous" || die "cannot read versions.yml at ${SINCE}"
 
-# Expand triggers: packages listed in triggers[] are built alongside the changed package.
-TRIGGERED=""
-for PKG in $PACKAGES; do
-  if yq e ".${PKG}.triggers" versions.yml | grep -qv 'null'; then
-    while IFS= read -r triggered; do
-      [[ -z "$triggered" || "$triggered" == "null" ]] && continue
-      echo "$PACKAGES $TRIGGERED" | grep -qw "$triggered" || \
-        TRIGGERED="$TRIGGERED $triggered"
-    done < <(yq e ".${PKG}.triggers[]" versions.yml 2>/dev/null)
-  fi
-done
-PACKAGES=$(echo "$PACKAGES $TRIGGERED" | xargs)
+  comm -13 <(package_versions "$previous" | sort) <(package_versions versions.yml | sort) | cut -d' ' -f1
+  rm -f "$previous"
+}
 
-if [[ -z "$PACKAGES" ]]; then
-  info "No package changes detected."
-  _output "builds" "[]"
-  _output "build_matrix" '{"include":[]}'
-  exit 0
-fi
+selected_packages() {
+  case "$MODE" in
+    push)
+      changed_packages
+      ;;
+    dispatch)
+      pkg_all_keys | grep -xF -- "$PACKAGE" || die "package '${PACKAGE}' not found in versions.yml"
+      ;;
+    distro | all)
+      pkg_all_keys
+      ;;
+    *)
+      die "--mode must be push, dispatch, distro or all"
+      ;;
+  esac
+}
 
-BUILDS='[]'
-FLAT_MATRIX='[]'
+# One JSON object per build of a package.
+package_builds() {
+  local package="$1"
+  local version type package_arch channel frozen_suites distro arch
 
-for PKG in $PACKAGES; do
-  VERSION=$(yq e ".${PKG}.version // \"\"" versions.yml)
-  if [[ -z "$VERSION" || "$VERSION" == "null" ]]; then
-    warn "${PKG} not found in versions.yml, skipping."
-    continue
-  fi
+  version=$(pkg_version "$package")
+  type=$(pkg_type "$package")
+  package_arch=$(pkg_arch "$package")
+  channel="${CHANNEL:-$(pkg_channel "$package")}"
+  frozen_suites=$(pkg_frozen_suites "$package")
 
-  DEPENDS=$(pkg_depends_on "$PKG")
-
-  FROZEN_SUITES=$(pkg_frozen_suites "$PKG")
-  MATRIX_INCLUDES='[]'
   while IFS= read -r distro; do
-    # In distro mode, skip packages that don't target the requested distro.
-    [[ -n "$FILTER_DISTRO" && "$distro" != "$FILTER_DISTRO" ]] && continue
-    BASE=$(matrix_base_image "$distro")
-    SUITE=$(yq e ".distros.${distro}.suite" "$(repo_root)/build-matrix.yml")
-    if grep -qxF "$SUITE" <<< "$FROZEN_SUITES"; then
-      info "Skip: ${PKG}/${SUITE} is frozen (frozen in versions.yml)"
+    if [[ "$MODE" == "distro" && "$distro" != "$DISTRO" ]]; then
       continue
     fi
+
+    if grep -qxF "$(matrix_suite "$distro")" <<< "$frozen_suites"; then
+      info "Skip: ${package} is frozen on ${distro}" >&2
+      continue
+    fi
+
     while IFS= read -r arch; do
-      MATRIX_INCLUDES=$(echo "$MATRIX_INCLUDES" | \
-        jq --arg d "$distro" --arg b "$BASE" --arg s "$SUITE" --arg a "$arch" \
-           '. += [{"distro": $d, "base": $b, "suite": $s, "arch": $a}]')
+      if ! deb_control_arch "$package_arch" "$arch" > /dev/null; then
+        continue
+      fi
 
-      FLAT_MATRIX=$(echo "$FLAT_MATRIX" | \
-        jq --arg pkg "$PKG" --arg d "$distro" --arg b "$BASE" --arg s "$SUITE" --arg a "$arch" \
-           '. += [{"package": $pkg, "distro": $d, "base": $b, "suite": $s, "arch": $a}]')
+      jq -cn \
+        --arg package "$package" \
+        --arg type "$type" \
+        --arg distro "$distro" \
+        --arg arch "$arch" \
+        --arg tag "${package}-${version}" \
+        --arg channel "$channel" \
+        '$ARGS.named'
     done < <(matrix_arches "$distro")
-  done < <(pkg_distros "$PKG")
+  done < <(pkg_distros "$package")
+}
 
-  PRODUCES=$(pkg_produces "$PKG" | paste -sd,)
+PACKAGES=$(selected_packages)
 
-  STABLE_RELEASE=$(yq e ".${PKG}.stable_release // false" "$(repo_root)/versions.yml")
-  PKG_CHANNEL="dev"
-  [[ "$STABLE_RELEASE" == "true" ]] && PKG_CHANNEL="stable"
+MATRIX=$(
+  while IFS= read -r package; do
+    if [[ -n "$package" ]]; then
+      package_builds "$package"
+    fi
+  done <<< "$PACKAGES" | jq -cs '{include: .}'
+)
 
-  ENTRY=$(jq -n \
-    --arg pkg "$PKG" \
-    --arg ver "$VERSION" \
-    --arg deps "$DEPENDS" \
-    --arg prods "$PRODUCES" \
-    --arg channel "$PKG_CHANNEL" \
-    --argjson matrix "{\"include\": $MATRIX_INCLUDES}" \
-    '{package: $pkg, version: $ver, depends_on: $deps, produces: ($prods | if . == "" then [] else split(",") end), channel: $channel, matrix: $matrix}')
+info "Builds: $(jq '.include | length' <<< "$MATRIX")"
+jq -r '.include[] | "     \(.tag) \(.distro) \(.arch) (\(.channel))"' <<< "$MATRIX"
 
-  BUILDS=$(echo "$BUILDS" | jq ". += [$ENTRY]")
-  info "Queued: ${PKG} ${VERSION}"
-done
-
-_output "builds" "$(echo "$BUILDS" | jq -c .)"
-_output "build_matrix" "$(echo "{\"include\": $FLAT_MATRIX}" | jq -c .)"
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
+fi

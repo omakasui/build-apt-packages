@@ -1,8 +1,59 @@
-# omakasui/omakasui-packages
+# omakasui-packages
 
-Builds and publishes APT packages distributed via [omakasui/apt-packages](https://github.com/omakasui/apt-packages).
+Software by other authors, packaged for Debian and Ubuntu and published in the APT archive `packages.omakasui.org`. The packages are listed on [omakasui.org/apt](https://omakasui.org/apt).
 
 What belongs here, and when a package is updated or frozen: [PRINCIPLES.md](PRINCIPLES.md).
+
+## Using the archive
+
+```bash
+curl -fsSL https://omakasui.org/apt.sh | bash               # stable
+curl -fsSL https://omakasui.org/apt.sh | bash -s -- --dev   # dev channel
+```
+
+By hand:
+
+```bash
+codename=$(. /etc/os-release && echo "$VERSION_CODENAME")
+wget -O /tmp/omakasui-archive-keyring.deb \
+  "https://packages.omakasui.org/omakasui-archive-keyring/$codename.deb"
+sudo apt install /tmp/omakasui-archive-keyring.deb
+sudo apt update
+```
+
+| Distribution | Suites | Architectures |
+| --- | --- | --- |
+| Debian 13 | `trixie`, `trixie-dev` | `amd64`, `arm64` |
+| Ubuntu 24.04 | `noble`, `noble-dev` | `amd64`, `arm64` |
+| Ubuntu 26.04 | `resolute`, `resolute-dev` | `amd64`, `arm64` |
+
+The dev suites have every stable package, and the newer ones that are not in stable yet.
+
+## Copyright and licensing
+
+The packages distributed through this repository are **third-party software**. Each package remains the property of its respective upstream author(s) and is subject to its own license, stated with its authors and source in the `copyright` file of the package.
+
+This repository does not claim any ownership over the upstream software. Its sole purpose is to make installation easier by providing pre-built `.deb` packages. All trademarks, copyrights, and licenses belong to their respective holders.
+
+If you are an upstream maintainer and have concerns about the distribution of your software here, please open an issue.
+
+## How a package is published
+
+1. A push to `main` changes a version in `versions.yml`: the update check does it for new releases, a person for anything else.
+2. **Build package** builds it for each of its distributions and uploads the files to the release `<package>-<version>`.
+3. The archive's index is updated and signed: the package is on the dev channel, or on stable too with `stable_release`.
+4. **Archive** promotes it from dev to stable, by hand.
+
+The archive is the [`archive`](https://github.com/omakasui/omakasui-packages/tree/archive) branch, served by GitHub Pages: the index and the signed metadata, written by `scripts/archive.sh` and only from CI. The `.deb` files stay in the releases, where `worker/` redirects the downloads. A release is deleted once no index names it, at least two days after its package was replaced.
+
+| Workflow | Runs | What it does |
+| --- | --- | --- |
+| **Build package** | on `versions.yml` changes, or by hand | builds, and publishes unless `channel` is `none` |
+| **Archive** | by hand | `promote` to stable all the dev packages or some, `remove` one, `rebuild` the metadata |
+| **Worker** | by hand | deploys `worker/` |
+| **Check for upstream updates** | every 6 hours, or by hand | opens the update pull requests, which merge themselves |
+
+A published version never changes. To publish a new recipe for the same version, raise its `revision`.
 
 ## versions.yml
 
@@ -26,8 +77,8 @@ package-name:
 | --- | --- | --- |
 | `version` | required | Upstream version to build. |
 | `revision` | `1` | Raise it when the recipe changes and the version stays: `1.2.3-1` becomes `1.2.3-2`. The update check removes it with the next version. |
-| `depends_on` | `[]` | Sibling keys required at build time. The workflow installs their `.deb`. |
-| `stable_release` | `false` | Set to `true` to publish to the stable channel on push. Otherwise dev only. |
+| `depends_on` | `[]` | Sibling keys required at build time. The build installs their `.deb`. |
+| `stable_release` | `false` | Set to `true` to publish to stable right away. Otherwise dev only. |
 | `auto_update` | `true` | Set to `false` to exclude the package from the automated version-update workflow. |
 | `frozen` | unset | Suites that keep an older version because the new ones cannot work there, each with the `version` that stays, the `date` and the `reason`. Builds skip them. |
 | `sha256` | — | `passthrough` only, required: sha256 of the upstream `.deb` per arch (`amd64`, `arm64`, or `all`). The build fails on a mismatch; the update check fills it in. |
@@ -87,13 +138,11 @@ Check the licence at its source first: only open source software gets in.
 3. Create `packages/<name>/Dockerfile`, `packages/<name>/package.yml` and
    `packages/<name>/debian/`.
 4. Run `make lint PKG=<name>` and `make build PKG=<name>`.
-5. Push. The workflow detects the new entry and builds it automatically.
-
-Manual trigger: GitHub > Actions > **Build package** > Run workflow.
+5. Push. The workflow detects the new entry, builds it and publishes it.
 
 ## Inter-package dependencies
 
-List sibling package keys in `depends_on`. The workflow downloads their `.deb` from the latest release and installs it in the build container before the build starts. A dependency that is not built for a distribution comes from the distribution itself: the Dockerfile installs it with `apt`.
+List sibling package keys in `depends_on`. Their `.deb` is downloaded from its release, or built on the spot when it is not released yet, and installed in the build container before the build starts. A dependency that is not built for a distribution comes from the distribution itself: the Dockerfile installs it with `apt`.
 
 ## Local build
 
@@ -105,6 +154,7 @@ Prerequisites:
 * `dpkg-deb`
 * `qemu-user-static` (arm64 builds only)
 * authenticated `gh` (packages using `depends_on` only)
+* `apt-utils`, `gpg` and `node` (`make test-archive` only)
 
 ```bash
 make help
@@ -114,6 +164,8 @@ make build PKG=starship ARCH=arm64
 make lint PKG=fzf
 make shell PKG=fzf
 make list
+make list-dev                             # what is waiting to be promoted
+make test-archive                         # publish and update in a local copy
 make clean
 ```
 

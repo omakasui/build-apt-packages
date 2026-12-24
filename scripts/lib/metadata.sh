@@ -13,6 +13,15 @@ pkg_revision() {
   yq e ".${1}.revision // 1" "$(repo_root)/versions.yml"
 }
 
+# Channel a push publishes to.
+pkg_channel() {
+  if [[ "$(yq e ".${1}.stable_release // false" "$(repo_root)/versions.yml")" == "true" ]]; then
+    echo "stable"
+  else
+    echo "dev"
+  fi
+}
+
 pkg_depends_on() {
   yq e ".${1}.depends_on | join(\",\")" "$(repo_root)/versions.yml"
 }

@@ -1,5 +1,5 @@
-# Triggered on versions.yml changes (detects which packages changed) or manually.
-# On a pull request it only builds: nothing is released or published.
+# Builds the packages whose entry changed in versions.yml, or the ones asked
+# for by hand, and publishes them. A pull request only builds.
 name: Build package
 
 on:
@@ -34,13 +34,15 @@ on:
         type: boolean
         default: false
       channel:
-        description: 'Publishing channel (stable or dev)'
+        description: 'Channel to publish to. Empty: the one set in versions.yml. none: only build.'
         required: false
-        default: 'dev'
+        default: ''
         type: choice
         options:
+          - ''
           - dev
           - stable
+          - none
 
 permissions:
   contents: read
@@ -50,208 +52,52 @@ jobs:
     name: Detect package
     runs-on: ubuntu-latest
     outputs:
-      builds: ${{ steps.resolve.outputs.builds }}
-      build_matrix: ${{ steps.resolve.outputs.build_matrix }}
-      core_builds: ${{ steps.core.outputs.core_builds || '[]' }}
-      core_build_matrix: ${{ steps.core.outputs.core_build_matrix || '{"include":[]}' }}
-      dependent_builds: ${{ steps.filter.outputs.dependent_builds }}
-      dependent_build_matrix: ${{ steps.filter.outputs.dependent_build_matrix }}
+      matrix: ${{ steps.resolve.outputs.matrix }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Install yq
         run: bash scripts/install-yq.sh
 
       - name: Resolve packages and versions
         id: resolve
-        run: |
-          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            if [[ "${{ inputs.rebuild_all }}" == "true" ]]; then
-              bash scripts/detect-changes.sh --mode all
-            elif [[ -n "${{ inputs.distro }}" ]]; then
-              bash scripts/detect-changes.sh --mode distro --distro "${{ inputs.distro }}"
-            else
-              bash scripts/detect-changes.sh --mode dispatch --package "${{ inputs.package }}"
-            fi
-          else
-            bash scripts/detect-changes.sh --mode push
-          fi
-
-      - name: Compute core dependency subsets
-        id: core
-        if: inputs.package == ''
-        run: |
-          # Packages listed as depends_on targets — must be released before dependents build.
-          CORE_PKGS=$(yq e '.[] | select(.depends_on | length > 0) | .depends_on[]' \
-            versions.yml 2>/dev/null | sort -u | xargs)
-
-          if [[ -z "$CORE_PKGS" ]]; then
-            echo "core_builds=[]"                    >> "$GITHUB_OUTPUT"
-            echo 'core_build_matrix={"include":[]}' >> "$GITHUB_OUTPUT"
-            echo 'core_pkg_json=[]'                  >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          echo "Core dependency packages: $CORE_PKGS"
-          CORE_PKG_JSON=$(echo "$CORE_PKGS" | tr ' ' '\n' | jq -R . | jq -sc .)
-          BUILDS='${{ steps.resolve.outputs.builds }}'
-          BUILD_MATRIX='${{ steps.resolve.outputs.build_matrix }}'
-
-          echo "core_builds=$(echo "$BUILDS" | jq -c \
-            --argjson pkgs "$CORE_PKG_JSON" \
-            '[.[] | select(.package as $p | $pkgs | index($p) != null)]')" \
-            >> "$GITHUB_OUTPUT"
-          echo "core_build_matrix=$(echo "$BUILD_MATRIX" | jq -c \
-            --argjson pkgs "$CORE_PKG_JSON" \
-            '{include: [.include[] | select(.package as $p | $pkgs | index($p) != null)]}')" \
-            >> "$GITHUB_OUTPUT"
-          echo "core_pkg_json=${CORE_PKG_JSON}" >> "$GITHUB_OUTPUT"
-
-      - name: Filter dependent (non-core) matrices
-        id: filter
-        run: |
-          BUILDS='${{ steps.resolve.outputs.builds }}'
-          BUILD_MATRIX='${{ steps.resolve.outputs.build_matrix }}'
-          CORE_PKG_JSON='${{ steps.core.outputs.core_pkg_json || '[]' }}'
-
-          echo "dependent_builds=$(echo "$BUILDS" | jq -c \
-            --argjson pkgs "$CORE_PKG_JSON" \
-            '[.[] | select(.package as $p | $pkgs | index($p) == null)]')" \
-            >> "$GITHUB_OUTPUT"
-          echo "dependent_build_matrix=$(echo "$BUILD_MATRIX" | jq -c \
-            --argjson pkgs "$CORE_PKG_JSON" \
-            '{include: [.include[] | select(.package as $p | $pkgs | index($p) == null)]}')" \
-            >> "$GITHUB_OUTPUT"
-
-  # build and release core dependency packages first
-  build-core:
-    name: "[core] Build ${{ matrix.package }} / ${{ matrix.distro }} / ${{ matrix.arch }}"
-    needs: detect
-    if: inputs.package == '' && needs.detect.outputs.core_build_matrix != '{"include":[]}'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.detect.outputs.core_build_matrix) }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Install yq
-        run: bash scripts/install-yq.sh
-      - name: Check arch and package type
-        id: check
-        run: |
-          PKG="${{ matrix.package }}"
-          PKG_ARCH=$(yq e '.arch // ""' "packages/${PKG}/package.yml")
-          PKG_TYPE=$(yq e '.type // "build"' "packages/${PKG}/package.yml")
-          echo "pkg_type=${PKG_TYPE}" >> "$GITHUB_OUTPUT"
-          if [[ "$PKG_ARCH" == "all" && "${{ matrix.arch }}" == "arm64" ]]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          elif [[ -n "$PKG_ARCH" && "$PKG_ARCH" != "all" && "$PKG_ARCH" != "${{ matrix.arch }}" ]]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Setup QEMU (arm64)
-        if: matrix.arch == 'arm64' && steps.check.outputs.skip != 'true' && steps.check.outputs.pkg_type != 'passthrough'
-        uses: docker/setup-qemu-action@v4
-      - name: Setup Docker Buildx
-        if: steps.check.outputs.skip != 'true' && steps.check.outputs.pkg_type != 'passthrough'
-        uses: docker/setup-buildx-action@v4
-      - name: Build package
-        if: steps.check.outputs.skip != 'true'
-        run: |
-          PKG="${{ matrix.package }}"
-          if [[ "${{ steps.check.outputs.pkg_type }}" == "passthrough" ]]; then
-            bash scripts/passthrough.sh "${PKG}" \
-              --distro "${{ matrix.distro }}" \
-              --arch   "${{ matrix.arch }}" \
-              --output-dir output
-          else
-            GH_TOKEN="${{ github.token }}" bash scripts/build.sh "${PKG}" \
-              --distro "${{ matrix.distro }}" \
-              --arch   "${{ matrix.arch }}" \
-              --output-dir output
-          fi
-      - name: Upload artifact
-        if: steps.check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v6
-        with:
-          name: ${{ matrix.package }}-${{ matrix.distro }}-${{ matrix.arch }}
-          path: output/*.deb
-          if-no-files-found: ignore
-          retention-days: 1
-
-  release-core:
-    name: "[core] Release ${{ matrix.package_entry.package }}"
-    needs: [detect, build-core]
-    if: github.event_name != 'pull_request' && inputs.package == '' && needs.detect.outputs.core_builds != '[]'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    strategy:
-      matrix:
-        package_entry: ${{ fromJson(needs.detect.outputs.core_builds) }}
-    steps:
-      - name: Download artifacts for this package
-        uses: actions/download-artifact@v7
-        with:
-          path: artifacts/
-          pattern: ${{ matrix.package_entry.package }}-*
-          merge-multiple: true
-      - name: Create or update draft Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ matrix.package_entry.package }}-${{ matrix.package_entry.version }}
-          name: "${{ matrix.package_entry.package }} v${{ matrix.package_entry.version }}"
-          draft: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload assets
-        timeout-minutes: 20
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ matrix.package_entry.package }}-${{ matrix.package_entry.version }}
+          PACKAGE: ${{ inputs.package }}
+          DISTRO: ${{ inputs.distro }}
+          REBUILD_ALL: ${{ inputs.rebuild_all }}
+          CHANNEL: ${{ inputs.channel }}
+          # A push can bring several commits.
+          SINCE: ${{ github.event_name == 'push' && github.event.before || 'HEAD~1' }}
         run: |
-          shopt -s nullglob
-          debs=(artifacts/*.deb)
-          if [[ ${#debs[@]} -eq 0 ]]; then
-            echo "::error::no .deb found in artifacts/"
-            exit 1
+          if [[ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]]; then
+            args=(--mode push --since "$SINCE")
+          elif [[ "$REBUILD_ALL" == "true" ]]; then
+            args=(--mode all)
+          elif [[ -n "$DISTRO" ]]; then
+            args=(--mode distro --distro "$DISTRO")
+          else
+            args=(--mode dispatch --package "$PACKAGE")
           fi
-          for deb in "${debs[@]}"; do
-            for attempt in 1 2 3; do
-              if gh release upload "$TAG" "$deb" --clobber --repo "$GITHUB_REPOSITORY"; then
-                echo "uploaded $(basename "$deb")"
-                continue 2
-              fi
-              echo "upload of $(basename "$deb") failed (attempt ${attempt})"
-              sleep $((attempt * 10))
-            done
-            echo "::error::upload of $(basename "$deb") failed after 3 attempts"
-            exit 1
-          done
 
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ matrix.package_entry.package }}-${{ matrix.package_entry.version }}
-        run: gh release edit "$TAG" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          if [[ -n "$CHANNEL" ]]; then
+            args+=(--channel "$CHANNEL")
+          fi
 
-  # other packages
+          bash scripts/detect-changes.sh "${args[@]}"
+
   build:
     name: Build ${{ matrix.package }} / ${{ matrix.distro }} / ${{ matrix.arch }}
-    needs: [detect, release-core]
-    if: "!failure() && !cancelled() && needs.detect.outputs.dependent_builds != '[]'"
+    needs: detect
+    if: needs.detect.outputs.matrix != '{"include":[]}'
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
-      matrix: ${{ fromJson(needs.detect.outputs.dependent_build_matrix) }}
+      matrix: ${{ fromJson(needs.detect.outputs.matrix) }}
 
     steps:
       - name: Checkout
@@ -260,61 +106,38 @@ jobs:
       - name: Install yq
         run: bash scripts/install-yq.sh
 
-      # Computed here (not just inside build.sh/passthrough.sh) so we can skip
-      # QEMU/Buildx setup entirely for arch/package combos that won't build.
-      - name: Check arch and package type
-        id: check
-        run: |
-          PKG="${{ matrix.package }}"
-          PKG_ARCH=$(yq e '.arch // ""' "packages/${PKG}/package.yml")
-          PKG_TYPE=$(yq e '.type // "build"' "packages/${PKG}/package.yml")
-          echo "pkg_type=${PKG_TYPE}" >> "$GITHUB_OUTPUT"
-          if [[ "$PKG_ARCH" == "all" && "${{ matrix.arch }}" == "arm64" ]]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          elif [[ -n "$PKG_ARCH" && "$PKG_ARCH" != "all" && "$PKG_ARCH" != "${{ matrix.arch }}" ]]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Setup QEMU (arm64)
-        if: matrix.arch == 'arm64' && steps.check.outputs.skip != 'true' && steps.check.outputs.pkg_type != 'passthrough'
+        if: matrix.arch == 'arm64' && matrix.type != 'passthrough'
         uses: docker/setup-qemu-action@v4
 
       - name: Setup Docker Buildx
-        if: steps.check.outputs.skip != 'true' && steps.check.outputs.pkg_type != 'passthrough'
+        if: matrix.type != 'passthrough'
         uses: docker/setup-buildx-action@v4
 
+      # The folders tell the publish job where each file goes.
       - name: Build package
-        if: steps.check.outputs.skip != 'true'
+        env:
+          SCRIPT: ${{ matrix.type == 'passthrough' && 'passthrough.sh' || 'build.sh' }}
+          # build.sh downloads the depends_on packages from their releases.
+          GH_TOKEN: ${{ github.token }}
         run: |
-          PKG="${{ matrix.package }}"
-          if [[ "${{ steps.check.outputs.pkg_type }}" == "passthrough" ]]; then
-            bash scripts/passthrough.sh "${PKG}" \
-              --distro "${{ matrix.distro }}" \
-              --arch   "${{ matrix.arch }}" \
-              --output-dir output
-          else
-            # GH_TOKEN only needed here: build.sh downloads depends_on .deb releases via `gh`.
-            GH_TOKEN="${{ github.token }}" bash scripts/build.sh "${PKG}" \
-              --distro "${{ matrix.distro }}" \
-              --arch   "${{ matrix.arch }}" \
-              --output-dir output
-          fi
+          bash "scripts/${SCRIPT}" "${{ matrix.package }}" \
+            --distro "${{ matrix.distro }}" \
+            --arch   "${{ matrix.arch }}" \
+            --output-dir "output/${{ matrix.tag }}/${{ matrix.channel }}/${{ matrix.distro }}"
 
       - name: Upload artifact
-        if: steps.check.outputs.skip != 'true'
         uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.package }}-${{ matrix.distro }}-${{ matrix.arch }}
-          path: output/*.deb
-          if-no-files-found: ignore
-          retention-days: 1
+          path: output/**/*.deb
+          if-no-files-found: error
+          retention-days: 7
 
   # One result for all the builds of a pull request, required on main.
   build-check:
     name: Build check
-    needs: [detect, build-core, build]
+    needs: [detect, build]
     if: always() && github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -327,99 +150,73 @@ jobs:
             exit 1
           fi
 
-  release:
-    name: Create GitHub Release — ${{ matrix.package_entry.package }}
-    needs: [detect, build]
-    if: "!failure() && !cancelled() && github.event_name != 'pull_request' && needs.detect.outputs.dependent_builds != '[]'"
+  # One publication at a time, in a queue shared with the Archive workflow. The
+  # files are released before the index that names them is pushed. After a
+  # failure re-run the failed jobs only: the archive refuses a version it
+  # already has when the files come from another build.
+  publish:
+    name: Publish
+    needs: build
+    if: github.event_name != 'pull_request' && inputs.channel != 'none'
     runs-on: ubuntu-latest
+    environment: publish
+    concurrency:
+      group: archive-publish
+      queue: max
     permissions:
       contents: write
 
-    strategy:
-      matrix:
-        package_entry: ${{ fromJson(needs.detect.outputs.dependent_builds) }}
-
     steps:
-      - name: Download artifacts for this package
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Checkout the archive
+        uses: actions/checkout@v6
+        with:
+          ref: archive
+          path: archive
+
+      - name: Download artifacts
         uses: actions/download-artifact@v7
         with:
-          path: artifacts/
-          pattern: ${{ matrix.package_entry.package }}-*
+          path: artifacts
           merge-multiple: true
 
-      - name: Create or update draft Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ matrix.package_entry.package }}-${{ matrix.package_entry.version }}
-          name: "${{ matrix.package_entry.package }} v${{ matrix.package_entry.version }}"
-          draft: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Upload assets
-        timeout-minutes: 20
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ matrix.package_entry.package }}-${{ matrix.package_entry.version }}
+      - name: Install yq and apt-ftparchive
         run: |
-          shopt -s nullglob
-          debs=(artifacts/*.deb)
-          if [[ ${#debs[@]} -eq 0 ]]; then
-            echo "::error::no .deb found in artifacts/"
-            exit 1
-          fi
-          for deb in "${debs[@]}"; do
-            for attempt in 1 2 3; do
-              if gh release upload "$TAG" "$deb" --clobber --repo "$GITHUB_REPOSITORY"; then
-                echo "uploaded $(basename "$deb")"
-                continue 2
-              fi
-              echo "upload of $(basename "$deb") failed (attempt ${attempt})"
-              sleep $((attempt * 10))
-            done
-            echo "::error::upload of $(basename "$deb") failed after 3 attempts"
-            exit 1
+          bash scripts/install-yq.sh
+          sudo apt-get install -y -qq apt-utils
+
+      - name: Import the signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: gpg --batch --import <<< "$GPG_PRIVATE_KEY"
+
+      # artifacts/<tag>/<channel>/<distro>/<deb>
+      - name: Sign the new index
+        run: |
+          for deb in artifacts/*/*/*/*.deb; do
+            IFS=/ read -r _ tag channel distro _ <<< "$deb"
+            bash scripts/archive.sh add archive "$distro" "$channel" "$tag" "$deb"
           done
 
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ matrix.package_entry.package }}-${{ matrix.package_entry.version }}
-        run: gh release edit "$TAG" --draft=false --latest --repo "$GITHUB_REPOSITORY"
+          bash scripts/archive.sh build archive --sign
 
-  trigger-apt-update:
-    name: Trigger apt-packages (batch)
-    needs: [detect, release]
-    if: "!failure() && !cancelled() && github.event_name != 'pull_request' && needs.detect.outputs.builds != '[]'"
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Build batch payload and dispatch
+      - name: Release the files
+        timeout-minutes: 60
         env:
-          GH_TOKEN: ${{ secrets.APT_PKG_DISPATCH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # workflow_dispatch: all packages use inputs.channel.
-          # push: per-package channel from versions.yml; stable → registered to both stable and dev.
-          CHANNEL="${{ inputs.channel }}"
-          EVENT="${{ github.event_name }}"
-          PAYLOAD=$(echo '${{ needs.detect.outputs.builds }}' | jq -c \
-            --arg global_channel "$CHANNEL" \
-            --arg event "$EVENT" \
-            '[.[] | {
-              package: .package,
-              version: .version,
-              suites: ( .matrix.include | map(.suite) | unique | join(" ") ),
-              produces: .produces,
-              channel: (if $event == "workflow_dispatch" then $global_channel else (.channel // "dev") end)
-            } | if $event != "workflow_dispatch" and .channel == "stable" then ., (. + {channel: "dev"}) else . end]')
+          for folder in artifacts/*/; do
+            bash scripts/release.sh "$(basename "$folder")" "$folder"*/*/*.deb
+          done
 
-          BODY=$(jq -cn --argjson packages "$PAYLOAD" '{
-            event_type: "packages-updated",
-            client_payload: { packages: $packages }
-          }')
+      - name: Publish the index
+        run: |
+          tags=(artifacts/*)
+          bash scripts/archive.sh push archive "publish ${tags[*]#artifacts/}"
 
-          gh api \
-            --method POST \
-            -H "Accept: application/vnd.github+json" \
-            /repos/omakasui/apt-packages/dispatches \
-            --input - <<< "$BODY"
+      - name: Delete the releases no longer needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/prune-releases.sh archive
