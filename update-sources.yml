@@ -109,10 +109,6 @@ niri:
 nvim:
   upstream: "github:neovim/neovim"
   tag_prefix: "v"
-omakasui-archive-keyring:
-  upstream: "github:omakasui/omakasui-archive-keyring"
-  tag_prefix: "v"
-  use_tags: true
 opencode:
   upstream: "github:anomalyco/opencode"
   tag_prefix: "v"

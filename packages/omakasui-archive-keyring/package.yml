@@ -1,4 +1,4 @@
-type: repackage
+type: build
 arch: all
 layer_cache: true
 distros:

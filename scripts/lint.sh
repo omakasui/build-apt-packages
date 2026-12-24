@@ -188,11 +188,7 @@ lint_one() {
     copyright_file="${pkg_dir}/packaging/copyright"
   fi
 
-  # The keyring is built from its own repo, which ships its copyright file.
-  if [[ "$key" != "omakasui-archive-keyring" ]]; then
-    lint_copyright "$key" "$copyright_file"
-  fi
-
+  lint_copyright "$key" "$copyright_file"
   lint_revision "$key"
   lint_frozen "$key"
 

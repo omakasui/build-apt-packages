@@ -1,0 +1,13 @@
+Package: omakasui-archive-keyring
+Version: @VERSION@-@REVISION@+@SUITE@
+Architecture: @ARCH@
+Multi-Arch: foreign
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: @INSTALLED_SIZE@
+Section: misc
+Priority: optional
+Homepage: https://github.com/omakasui/omakasui-packages
+Description: keyring and APT source of packages.omakasui.org
+ The key that signs the packages of packages.omakasui.org, installed as
+ /usr/share/keyrings/omakasui-packages.gpg, and the APT source for this system,
+ /etc/apt/sources.list.d/omakasui.sources.

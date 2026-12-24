@@ -148,6 +148,7 @@ nvim:
   depends_on: []
 omakasui-archive-keyring:
   version: "1.2.1"
+  auto_update: false
   stable_release: true
   depends_on: []
 opencode:

@@ -1,30 +1,22 @@
-# Upstream: https://github.com/omakasui/omakasui-archive-keyring
+# The key that signs packages.omakasui.org and its APT source.
 
 ARG BASE_IMAGE
 FROM ${BASE_IMAGE:-debian:trixie-slim}
 
-RUN apt-get update -qq && apt-get install -y --no-install-recommends \
-    build-essential \
-    dpkg-dev \
-    debhelper \
-    fakeroot \
-    gpg \
-    git \
-    ca-certificates \
+RUN apt-get update -qq && apt-get install -y --no-install-recommends gpg \
   && rm -rf /var/lib/apt/lists/*
 
 ARG VERSION
 ARG SUITE
 
+# As in archive.yml: the build fails if the key in the tree is another one.
+ENV FINGERPRINT="8FD94FD8253906F6366878368A0351B499A0E7A4"
+
 WORKDIR /build
+COPY omakasui-packages.gpg.key omakasui.sources.in ./
 
-RUN git clone --depth=1 --branch "v${VERSION}" \
-      https://github.com/omakasui/omakasui-archive-keyring.git keyrings
-
-WORKDIR /build/keyrings
-
-RUN dpkg-buildpackage -b -uc -us
-
-RUN mkdir -p /output && \
-    cp /build/omakasui-archive-keyring_*.deb \
-       "/output/omakasui-archive-keyring_${VERSION}-1+${SUITE}_all.deb"
+RUN set -e; \
+    gpg --show-keys --with-colons omakasui-packages.gpg.key | grep -q "^fpr:.*:${FINGERPRINT}:$"; \
+    mkdir -p /output/staged/usr/share/keyrings /output/staged/etc/apt/sources.list.d; \
+    gpg --dearmor < omakasui-packages.gpg.key > /output/staged/usr/share/keyrings/omakasui-packages.gpg; \
+    sed "s/@SUITE@/${SUITE}/" omakasui.sources.in > /output/staged/etc/apt/sources.list.d/omakasui.sources
