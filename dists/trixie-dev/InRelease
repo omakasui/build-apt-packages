@@ -1,50 +1,25 @@
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA512
 
+Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: trixie-dev
 Components: main
-Date: Thu, 24 Dec 2026 04:54:31 +0000
-Description: omakasui custom packages
+Date: Thu, 24 Dec 2026 14:14:16 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: trixie-dev
-MD5Sum:
- 0558a831cc73b8c65787925d2901d592              205 Release
- a39d7fc069dbca766459c9a975ac50ed            53065 main/binary-amd64/Packages
- 46a26d212890df6f4628bfd65ec7c9f7            15967 main/binary-amd64/Packages.gz
- ecd2ba4c900855927cabfd9bfff58e1f            14416 main/binary-amd64/Packages.xz
- 42093942efd70334b430ffa58787a32a            52369 main/binary-arm64/Packages
- 9f788c62b76765f6279c0d56f4d4daa9            15744 main/binary-arm64/Packages.gz
- b75ff04bbb1a06cb775d4975c7415f58            14216 main/binary-arm64/Packages.xz
-SHA1:
- 76b730ddd2e883f837c1872bade15ea421325b86              205 Release
- ef78ee734abff438148891f61d921f62cf185722            53065 main/binary-amd64/Packages
- 68f014bcac8d80cf30e78154e0d8524517f2bf77            15967 main/binary-amd64/Packages.gz
- 5b2f531c10e995235aee6604733c24aad70882e5            14416 main/binary-amd64/Packages.xz
- a19bd4111c77f91598796d403025feea530df761            52369 main/binary-arm64/Packages
- 90e318adbf1a84866aa28f136b583d9049b01571            15744 main/binary-arm64/Packages.gz
- c5b3dda1d4c49b39f8e6b36f74c73d186a8c1b1f            14216 main/binary-arm64/Packages.xz
 SHA256:
- fa3c055a6de5fa0ec8f2fcfb9707f5ce21a7698468affd7b47fcaf751a2aef44              205 Release
- c130225624160ae7200eebfd88059e3970abf29a31951db343ae49665304bab8            53065 main/binary-amd64/Packages
- b518d41ed11a24f6f6dc34a660fad6fe1b36fdecbd69e7dc07ed789bf441332c            15967 main/binary-amd64/Packages.gz
- f0b6d15f65f3f5e58f41e70a04e09ffb587f70092e6a5ae58bdcdd077a14ef3b            14416 main/binary-amd64/Packages.xz
- 2c6669011087bfd879366065495c8170b06d78cebd1df6ddc6b0abe2fbf33110            52369 main/binary-arm64/Packages
- c3b7ebd853409e2903fa761179e29daeef2a83de7f01ac5ebeb16f861430977c            15744 main/binary-arm64/Packages.gz
- e960ea91c22e6ea477512eacb5ccf53be224d964da1382104cdcace521b88567            14216 main/binary-arm64/Packages.xz
-SHA512:
- 4f19f3abfcb5151d712b2b32366aba859fe48245bea76242f5952386b6e3483a47f7e9f5a2cf8d8b082f5a2456eef70d89c04e814be6f2f563f51e75e742748e              205 Release
- 2405052c14a48b419d87f1cdd7aeaccd45136e3db391742b8de8f2ae3fc4beb03f0199899dab7c0f4166cafb9f93339d028e0f7fba9ca38c053f3113c3b110f9            53065 main/binary-amd64/Packages
- f48d70d06506b310cbb3f564ddc4f207c92ebda11c0fb0568e7ebfb2ad710c0979a23643ef8c2477ded0407718b5f36c154c52fe3276df6b95df664686fd1bc3            15967 main/binary-amd64/Packages.gz
- 9eb4656d1d77e6c125ab7605c9b0d6f2613e81053356f3df361e3fb4a8f201491f59fc61ff36cc5adbb5112c8662846a8af9e01f5f22747f3ab97147eeb6c92f            14416 main/binary-amd64/Packages.xz
- dbe7d540d3ca8e62d9c10156a0957e347ddbdef4c9f74dd586a17d5b163c8c7868a7c0669dc68ab4dba44f88101ebe8774ecd870d0eaff5d146ccf7d54ed6797            52369 main/binary-arm64/Packages
- 1760db8e88c2f6cc113b6abea41c2ed173e6768fb1745bcb9d7ae67fe1640537b9a5854c4367a1f9cb26f311365d3f3ba5fb8d501ebbb115f3f551fffd22fe6e            15744 main/binary-arm64/Packages.gz
- 0ba394aee3fb2a21e20c83b90d996fd438ddd72266eb0c15849681afe08ce9536894a2e0edc913a4127e9fad7911f1da0050ea8cc2ac588f29d9ad9cc0a6b944            14216 main/binary-arm64/Packages.xz
+ 820ecdfce9d77191de64dcf0c327fe7587a96cf66340d1b4d99af8e16003723b            53065 main/binary-amd64/Packages
+ b8faf6cecea5e3b8a3d85b59421a7f9244ff2687847602cba79d6cb0a4399ac0            15883 main/binary-amd64/Packages.gz
+ 5b3d51a182534d77fd54f05318528923c8f18ac4c873116eac43e19d06ce5928            14424 main/binary-amd64/Packages.xz
+ e822fb9da22e64fb3cce1fbf8191e12678d98c128eae98c68d39087690a39c01            52369 main/binary-arm64/Packages
+ 0a163228f3a8c56fe549eda12d79270047d8b349d304fbfa198eb58ba55bd99d            15661 main/binary-arm64/Packages.gz
+ 7d4563d2f35d613c7779f161a6bd848fab9f9110dc03df084123535765f21d4c            14232 main/binary-arm64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCayylhwAKCRCKA1G0maDn
-pASvAQDKDWtWa0fVXquBv83JpcMdf0VNKjtEFyJs4Fy0UyLr5AEAyKqwGeF0QFHf
-6zEduyW7z+/PrkMkYEDUqSZKQKHvAQM=
-=4IfJ
+iHUEARYKAB0WIQSP2U/YJTkG9jZoeDaKA1G0maDnpAUCay0ouAAKCRCKA1G0maDn
+pCLgAQDacKzlT43YTZ+h1viKJ5+D8iuxWQ/attWY7AZX16XT3QEAg0DKAmazaLGU
+tCqR/va76VPwo8AyRIypbwNwsMGu9AA=
+=poxc
 -----END PGP SIGNATURE-----

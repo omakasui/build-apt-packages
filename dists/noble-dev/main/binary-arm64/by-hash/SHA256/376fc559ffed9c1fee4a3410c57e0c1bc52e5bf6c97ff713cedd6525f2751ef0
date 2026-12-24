@@ -1,0 +1,1260 @@
+Package: adw-gtk3
+Version: 6.5-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2584
+Section: gnome
+Priority: optional
+Homepage: https://github.com/lassekongo83/adw-gtk3
+Description: Unofficial GTK 3 port of the libadwaita theme.
+ Makes GTK 3 applications match the look of libadwaita ones. Ships the light
+ (adw-gtk3) and dark (adw-gtk3-dark) variants.
+Filename: pool/adw-gtk3-6.5/adw-gtk3_6.5-1+noble_all.deb
+Size: 124532
+MD5sum: bee411ef6792ddfb5f69f20c5b369269
+SHA1: 46ac3b9ace54ba307c4f49833d97d3944641829b
+SHA256: 5d1ce7c5a5a7dc299bc3fb794d10d611073d4533a7fa29ae68f3638fd59785fd
+
+Package: alacritty
+Version: 0.17.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 58612
+Depends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.8), libgcc-s1 (>= 4.2), libwayland-client0, libwayland-egl1, libxkbcommon-x11-0, ncurses-term
+Conflicts: alacritty
+Replaces: alacritty
+Provides: alacritty
+Section: x11
+Priority: optional
+Homepage: https://github.com/alacritty/alacritty
+Description: A fast, cross-platform, OpenGL terminal emulator.
+Filename: pool/alacritty-0.17.0/alacritty_0.17.0-1+noble_arm64.deb
+Size: 9811358
+MD5sum: bc5c75fc962b43603e7db632b909cf7f
+SHA1: 14cc686cda1543204cee3a4f1635f5aba8ad88ab
+SHA256: 9ef3bc14ded17903af9cfee2532841ff2f6b4a36b3c244118406a0fbdc2e4e3c
+
+Package: asdcontrol
+Version: 0.6.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/asdcontrol
+Depends: udev
+Description: Apple Display Brightness Control
+ Brightness control for Apple Pro Display XDR and Studio Display on Linux.
+ Includes udev rules for sudo-less HID device access.
+Installed-Size: 100
+Filename: pool/asdcontrol-0.6.1/asdcontrol_0.6.1-1+noble_arm64.deb
+Size: 11844
+MD5sum: 649ca4ede5cff0fc5768f2be3d381c90
+SHA1: 075cf342b5740144b61eaf6136a57528cfc9da7c
+SHA256: 87a2c489aa767de4d38f8b5ee40e38fcbfe7a2d7b62b79423a341ba3251eb769
+
+Package: bitwarden-cli
+Version: 2026.11.2-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 147912
+Section: utils
+Priority: optional
+Homepage: https://github.com/bitwarden/clients
+Description: Bitwarden CLI — command-line interface for the Bitwarden password manager.
+Filename: pool/bitwarden-cli-2026.11.2/bitwarden-cli_2026.11.2-1+noble_arm64.deb
+Size: 34516290
+MD5sum: 42e06e02252330e2a9d4079f2ff3673f
+SHA1: d7a4016235ad3d7cc1e79640efa25c29d3009874
+SHA256: 2008b350edcec5ec77ac1580b1b6b6b56f7c34ea5791bf6d70d1df7ffa644f37
+
+Package: btop
+Version: 1.4.8-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2072
+Conflicts: btop
+Replaces: btop
+Provides: btop
+Section: utils
+Priority: optional
+Homepage: https://github.com/aristocratos/btop
+Description: Resource monitor showing usage and stats for processor, memory, disks, network and processes.
+ Statically linked musl binary with GPU support.
+Filename: pool/btop-1.4.8/btop_1.4.8-1+noble_arm64.deb
+Size: 768884
+MD5sum: 1d4c999c617f246a9d1db693dd526577
+SHA1: 8102f020b48863f13d9af8951e7d5e8424a00d08
+SHA256: d7fc089f23ca792c4aa4b7c3e46219d8caa21e7ec4cfd15153ae4d2d84f29dc2
+
+Package: chezmoi
+Version: 2.75.0-1+noble
+Architecture: arm64
+Section: vcs
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 39440
+Homepage: https://chezmoi.io/
+Description: Manage your dotfiles across multiple diverse machines, securely.
+Depends: libc6 (>= 2.34)
+Conflicts: chezmoi
+Replaces: chezmoi
+Provides: chezmoi
+Filename: pool/chezmoi-2.75.0/chezmoi_2.75.0-1+noble_arm64.deb
+Size: 11960320
+MD5sum: 05067b7e26ae655177b518a0973a9160
+SHA1: e349e57681a4549f3a83a519fcf125bdac301a18
+SHA256: 0ad141282d9c996c74e6506990ef4968f9a91bf097fd3be52e78bb94cc6160ec
+
+Package: cliamp
+Version: 2.5.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 69412
+Depends: libasound2t64 (>= 1.0.18), libc6 (>= 2.34)
+Section: utils
+Priority: optional
+Homepage: https://github.com/bjarneo/cliamp
+Description: Command-line audio player for Linux.
+Filename: pool/cliamp-2.5.0/cliamp_2.5.0-1+noble_arm64.deb
+Size: 15940960
+MD5sum: b61887cb29326af5110f54d452240176
+SHA1: b629d7a9169dfa2b1b16672792f9c83a862a7beb
+SHA256: 19084c000f50e175919ce5770fc9baa8119d74bbc2731c4a0bce26c06c43f56f
+
+Package: dbeaver-ce
+Version: 26.3.1-1+noble
+Architecture: arm64
+Section: devel
+Priority: extra
+Replaces: dbeaver-ce, dbeaver
+Installed-Size: 226476
+Maintainer: omakasui <packages@omakasui.org>
+Homepage: https://dbeaver.io/
+Description: DBeaver Community
+ Universal Database Manager and SQL Client
+Conflicts: dbeaver-ce, dbeaver
+Provides: dbeaver-ce
+Filename: pool/dbeaver-26.3.1/dbeaver-ce_26.3.1-1+noble_arm64.deb
+Size: 120896806
+MD5sum: 17efd22a1a4c73ffb97e70428751a661
+SHA1: 8300feb8a946987143184ad7c4cf675dc4f95711
+SHA256: a4f10bf02e961104185c11ae0f8218ed567b4044f7a40f7e6dac5b600d04007f
+
+Package: dust
+Version: 1.2.8-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2516
+Conflicts: du-dust
+Replaces: du-dust
+Provides: du-dust
+Section: utils
+Priority: optional
+Homepage: https://github.com/bootandy/dust
+Description: A more intuitive version of du.
+ Gives an instant overview of which directories are using disk space,
+ without requiring sort or head.
+Filename: pool/dust-1.2.8/dust_1.2.8-1+noble_arm64.deb
+Size: 930620
+MD5sum: aa96727268ad61701e28fa5d14db49b3
+SHA1: fce0260ade0a3261bd4b6b4e35729596b600125b
+SHA256: 14707e2e339ac25e10431b2433fa2d3037421dc31d2859f16eae67c5ded8cd50
+
+Package: elephant
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 21300
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Data provider daemon for application launchers.
+ Communicates via Unix sockets and Protocol Buffers.
+ Install provider packages to add functionality.
+Filename: pool/elephant-2.22.1/elephant_2.22.1-1+noble_arm64.deb
+Size: 6912460
+MD5sum: 9c67ede51bc3c4c6657955d0f0790ea9
+SHA1: 46f6929389e5ba6049fcf68baf27e0c31cbbf596
+SHA256: c1b301d2c16b86a3b29c507e009b027da5b67d938705aa43ca06025588e92000
+
+Package: elephant-1password
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22736
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-1password_2.22.1-1+noble_arm64.deb
+Size: 6713270
+MD5sum: 9e036c7c4ea53311b223c1f8d9892e7b
+SHA1: 69b92885f8105d18d5658f114749e179eacb53ff
+SHA256: 1c5b8f866c1d32766757e7bd0646be6dcfe35c3e877d6a769aa786fddfc2dc8e
+
+Package: elephant-all
+Version: 2.21.0-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: elephant, elephant-1password, elephant-bitwarden, elephant-bluetooth, elephant-bookmarks, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-niriactions, elephant-nirisessions, elephant-playerctl, elephant-providerlist, elephant-runner, elephant-snippets, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, elephant-windows, elephant-wireplumber
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Meta-package for all Elephant providers.
+ Installs the main elephant package and all providers.
+Filename: pool/elephant-all-2.21.0/elephant-all_2.21.0-1+noble_all.deb
+Size: 1238
+MD5sum: 24838866df58e1af76702a09e00af5e7
+SHA1: cdedf884224ac62452abc7830b28dd586d3c188c
+SHA256: 8d77285c42e000b1f0767dadc2000d85da336da759d630f9d02bc7c683632a0b
+
+Package: elephant-all
+Version: 2.21.0
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: elephant, elephant-1password, elephant-bitwarden, elephant-bluetooth, elephant-bookmarks, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-niriactions, elephant-nirisessions, elephant-playerctl, elephant-providerlist, elephant-runner, elephant-snippets, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, elephant-windows, elephant-wireplumber, elephant (>= 2.21.0)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Meta-package for all Elephant providers. Installs the main elephant package and all providers.
+ .
+Filename: pool/elephant-all-2.21.0/elephant-all_2.21.0_ubuntu2404_arm64.deb
+Size: 748
+MD5sum: dce3dcdd40415950ed3042f0ccf2fd82
+SHA1: 2bb158f9279ed432d90bd642b201935aef3f0fdd
+SHA256: f5219d7772cd05b78f93131223ca62357f1b3f05bf6455d930db0a1f920788a4
+
+Package: elephant-bitwarden
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22748
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bitwarden_2.22.1-1+noble_arm64.deb
+Size: 6725080
+MD5sum: 66df217165154d0db72724eb10d63558
+SHA1: 1eb388c344c6d2afc0b4534a06bef234502147ff
+SHA256: 59258b52887aa8cba90e0822ddf730793f5b830119babc951c030352c742a3a6
+
+Package: elephant-bluetooth
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22760
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bluetooth_2.22.1-1+noble_arm64.deb
+Size: 6719808
+MD5sum: 6f32788fcb3e8bbb56d8884d6cf9218d
+SHA1: c5e4f2363e63e00ecec75ee7f0f5ccc5600a45c8
+SHA256: 3f351fa60bfb099709046049a7d65cbeb7d57848c4fad17bbb9b311c7dc59722
+
+Package: elephant-bookmarks
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22828
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bookmarks_2.22.1-1+noble_arm64.deb
+Size: 6741172
+MD5sum: 69d5e7298915ca693d4d77f04aa15ccc
+SHA1: e50090cb3183db0758f15a4101f5abead00b0e42
+SHA256: 2c6bca0c13247ab8e1ee3c3858c6b105655b6eb1474ddba1c18538b01ca2b687
+
+Package: elephant-calc
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22716
+Depends: elephant (= 2.22.1-1+noble), qalc
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant calc provider plugin for the walker application launcher.
+ Installs calc.so into /usr/lib/elephant/. Requires qalc.
+Filename: pool/elephant-2.22.1/elephant-calc_2.22.1-1+noble_arm64.deb
+Size: 6700262
+MD5sum: c82e91340f320bca5eaa321367fba79d
+SHA1: 5a53d4133aa8bf37a8f5d88784839da569006871
+SHA256: d0e162b5d3d37abe9853b0d2ed33c77214c8842dbf5355e6c76899ad899a98b9
+
+Package: elephant-clipboard
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24916
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-clipboard_2.22.1-1+noble_arm64.deb
+Size: 6961206
+MD5sum: c5082aff0b02f5b0646e228381599942
+SHA1: e7b9c9cf43a83af83bdba38f80bcbe8f113f8ee1
+SHA256: ea613634b4b0fa3a6179d0dae1370558e1ed9111c9fccb8e943a2d3e7ebfc202
+
+Package: elephant-desktopapplications
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23308
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-desktopapplications_2.22.1-1+noble_arm64.deb
+Size: 6847300
+MD5sum: 3e5d53595ed7fb5b1345254ab2c357b6
+SHA1: e6e63b757fee75ffe6ab5bdb01d8aad01409214f
+SHA256: 808216352d35526d67a1dc74b5b4ff1e3fea04296d3f01bb397255030d6a28a1
+
+Package: elephant-files
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24608
+Depends: elephant (= 2.22.1-1+noble), fd-find
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant files provider plugin for the walker application launcher.
+ Installs files.so into /usr/lib/elephant/. Requires fd-find.
+Filename: pool/elephant-2.22.1/elephant-files_2.22.1-1+noble_arm64.deb
+Size: 7486214
+MD5sum: f6077d9fc882be08f02f0833c6ba4c29
+SHA1: 3915eb95516710774de14b546eba68469927f655
+SHA256: 9a83792da54133b8f7e66fee8ba833827ec792d52e361a8010fc0888a8b2809b
+
+Package: elephant-menus
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22580
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-menus_2.22.1-1+noble_arm64.deb
+Size: 6662674
+MD5sum: e04b06bc07c788d47b2341cdb86f74a8
+SHA1: b4b1453f20475899b672a943920f34cbd0fb24b6
+SHA256: d1b2d156e2bd8b93c30113bb116c852459462225674463690ccda6ecbbfb561d
+
+Package: elephant-niriactions
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22756
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-niriactions_2.22.1-1+noble_arm64.deb
+Size: 6718154
+MD5sum: 5442533b91230297a8f780b3e02a6db1
+SHA1: 94643ada123e2765708c3620d9305bcbbad7524a
+SHA256: d4044f7c50ad35bb66010a019d07920eccea2c00071b5a3a37056cc78f100f64
+
+Package: elephant-nirisessions
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22740
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-nirisessions_2.22.1-1+noble_arm64.deb
+Size: 6714502
+MD5sum: 8940374f5dea9ebe64dbcd989b735c3b
+SHA1: 2954cfa952e78c0fb70c5a63282bf26a05d5d78f
+SHA256: 35eaa97dc7a77ae3144e4f2f1cd891e2011095071272c353b3ee83891fb332d4
+
+Package: elephant-playerctl
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22752
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-playerctl_2.22.1-1+noble_arm64.deb
+Size: 6715820
+MD5sum: 4354b473d2478a4fd90088d25eb42bd1
+SHA1: d2412fe1fe3430a6cb642f40d24e70d21c72ffdf
+SHA256: 66e7ef309a3fd7bf0281a5a83041697cf5f7db287820cdcb92f8dffc4080e8f7
+
+Package: elephant-providerlist
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22776
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-providerlist_2.22.1-1+noble_arm64.deb
+Size: 6729836
+MD5sum: 81ca800afd2fb0d02b6b90aa50de1b8b
+SHA1: fcc9151ffce9683ad231d3d8a9a892b7bd4706b0
+SHA256: 301b4d7de4791a784e41e5d9c9ee25b2e28fb5037f65454a65a3aaadde22f3a6
+
+Package: elephant-runner
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22760
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-runner_2.22.1-1+noble_arm64.deb
+Size: 6719566
+MD5sum: 7e7663a17566c96d61dd3ed9400b9799
+SHA1: 3e60ade13efbf55713f76c8a86fa2def3ff64b17
+SHA256: 7d29dbf9eabdc37ba285d6896d8b5e37029183149f355864551f8f04b9d4d817
+
+Package: elephant-snippets
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22732
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-snippets_2.22.1-1+noble_arm64.deb
+Size: 6711374
+MD5sum: fe393d864579a7c1aca02abac9046add
+SHA1: 6b1a3a19ccb448daad777e884cc15027ba9cdc97
+SHA256: 19e137c5325db304b3c3f0289abd9fbafbae8a1f0ae73082140121fcffcefcec
+
+Package: elephant-symbols
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 143364
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-symbols_2.22.1-1+noble_arm64.deb
+Size: 15916676
+MD5sum: 172e931529985adf60a46a225298eb1f
+SHA1: 64a2071fd17fef13e812a616d768b4402fe4dbce
+SHA256: 81306be28faaba3265be762882a35d1d0dd709c31bf4ef13c75156b9f16d48ee
+
+Package: elephant-todo
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 31892
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-todo_2.22.1-1+noble_arm64.deb
+Size: 8936330
+MD5sum: f882f09281f03000cc7d993051a3ac16
+SHA1: 44c7f053ade5dcd77487fab13dab359f57c1ac51
+SHA256: 689597867316b91440872c023426e8989a5fba07bcf4071b0232da96366e66e4
+
+Package: elephant-unicode
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24876
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-unicode_2.22.1-1+noble_arm64.deb
+Size: 6945130
+MD5sum: cb9850d791a3b387e40685f03eec72b5
+SHA1: 0c341050e93d8b4a807e529dacc050b8b1d79a56
+SHA256: f425d9a36463f65da76b92f79864556d69f480cd53536a03755ba1ebf1e62a81
+
+Package: elephant-websearch
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22804
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-websearch_2.22.1-1+noble_arm64.deb
+Size: 6737272
+MD5sum: 26a2427baf48d9f21ebb11feef8e6e9d
+SHA1: 0599c6be34bc39ab868c7f207f076ea257ada4d3
+SHA256: e5d98fc5034ee9147d1e0385d9baa2a11601c9f67167297da6a6399a3b97886a
+
+Package: elephant-windows
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23204
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-windows_2.22.1-1+noble_arm64.deb
+Size: 6816528
+MD5sum: aa62d358167b5fadbeabf287824f833a
+SHA1: e5e9e331369cc5b275471c9f01497301476f87bf
+SHA256: 385e51c832242c71c64ec60c8fff76d82be4df9deae2cb4aa5f714ebbc4083bf
+
+Package: elephant-wireplumber
+Version: 2.22.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22768
+Depends: elephant (= 2.22.1-1+noble)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-wireplumber_2.22.1-1+noble_arm64.deb
+Size: 6720826
+MD5sum: cb11d02dfdbb6c3a53b3fb4bab3dba6c
+SHA1: 60e283946196d5bf5ea6d168e186ad0d0246521c
+SHA256: 6143186e4bd438c67db331f9852e20137cea8fe6b2c9047a271027f1855633e8
+
+Package: eza
+Version: 0.23.5-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2300
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Conflicts: eza
+Replaces: eza
+Provides: eza
+Section: utils
+Priority: optional
+Homepage: https://github.com/eza-community/eza
+Description: A modern replacement for ls.
+ Colours, Git integration, tree view, and more.
+Filename: pool/eza-0.23.5/eza_0.23.5-1+noble_arm64.deb
+Size: 978826
+MD5sum: 9caeba37b35792c41785a7d87259a09b
+SHA1: 107dcff2d36135cfce21191688cebaec8b2df4c3
+SHA256: fb9a5d24f54760742db4d3594d84de8f17e54f008d6dcaa6e59a05bf7448e7e3
+
+Package: fastfetch
+Version: 2.73.1-1+noble
+Architecture: arm64
+Depends: libc6 (>= 2.35)
+Description: Fast neofetch-like system information tool
+ fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way. It is written mostly in C to achieve much better performance.
+Homepage: https://github.com/fastfetch-cli/fastfetch
+Maintainer: omakasui <packages@omakasui.org>
+Priority: optional
+Section: utils
+Installed-Size: 4524
+Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+noble_arm64.deb
+Size: 1042796
+MD5sum: aa76f7dd64454cf8736489f03332f94d
+SHA1: 2df6297cd3d944021efb1a98e0f1f65c6f148e9e
+SHA256: d922e0c28fa9dc09af76c33646fca08ea5e4dd8fce76a6b6d14ba2f30c9effec
+
+Package: fonts-cascadia-mono-nf
+Version: 3.5.0-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 98960
+Conflicts: font-cascadia-mono-nf
+Replaces: font-cascadia-mono-nf
+Section: fonts
+Priority: optional
+Homepage: https://github.com/ryanoasis/nerd-fonts
+Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
+Filename: pool/cascadia-mono-nf-3.5.0/fonts-cascadia-mono-nf_3.5.0-1+noble_all.deb
+Size: 7446346
+MD5sum: 720e7ba28676f7f77294ff4229667a86
+SHA1: 084a8d32030504822c25ae75b2bb055fd9274d29
+SHA256: 0809c71f8132c2a7b16680b6c6279c0fe15576a8d73ab316cad16f2dac8e91f7
+
+Package: fonts-ia-writer-mono
+Version: 20260310-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 424
+Section: fonts
+Priority: optional
+Homepage: https://github.com/iaolo/iA-Fonts
+Description: iA Writer Mono font family.
+Filename: pool/ia-writer-mono-20260310/fonts-ia-writer-mono_20260310-1+noble_all.deb
+Size: 133600
+MD5sum: 35590389f2f4d5a8d9b3018e89262c49
+SHA1: b713adfa0dafec69fc41b957304627b33940bb2a
+SHA256: a0a69d75323ef2168825960dca6c74e778b630a71c28b445e2d2a8e12c54ddd7
+
+Package: fonts-jetbrains-mono
+Version: 2.304-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 7696
+Section: fonts
+Priority: optional
+Homepage: https://www.jetbrains.com/lp/mono/
+Description: JetBrains Mono — a typeface for developers.
+Filename: pool/jetbrains-mono-2.304/fonts-jetbrains-mono_2.304-1+noble_all.deb
+Size: 830926
+MD5sum: 2a4b26ade0d05fd278052ba3946e4b4a
+SHA1: 84ba45b9a5a4fd7d8b48d5a23d146e93436a51d1
+SHA256: 3b34e8e5c62f500cf3eae9b4a1bed5f16c231657e446759cc3794bb49a8ca38b
+
+Package: forgejo-cli
+Version: 0.7.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23964
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2)
+Conflicts: forgejo-cli
+Replaces: forgejo-cli
+Provides: forgejo-cli
+Section: devel
+Priority: optional
+Homepage: https://codeberg.org/forgejo-contrib/forgejo-cli
+Description: CLI client for Forgejo.
+ Manage issues, pull requests, repositories, organizations and releases
+ on Forgejo instances (e.g. Codeberg) from the command line with fj.
+Filename: pool/forgejo-cli-0.7.0/forgejo-cli_0.7.0-1+noble_arm64.deb
+Size: 8066508
+MD5sum: 352476a55f6f3a3ce9c9cdebf8f1dbf7
+SHA1: 0e856f1b6d370b08308e29b0da2225dfb8be7b78
+SHA256: 0a5308b5e4d0d847f7535d3c1c1d557f97d66b153419861542a524d1837af5aa
+
+Package: fzf
+Version: 0.76.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 5264
+Conflicts: fzf
+Replaces: fzf
+Provides: fzf
+Section: utils
+Priority: optional
+Homepage: https://junegunn.github.io/fzf/
+Description: A general-purpose command-line fuzzy finder.
+ Interactive filter for files, command history, processes, git commits
+ and more.
+Filename: pool/fzf-0.76.0/fzf_0.76.0-1+noble_arm64.deb
+Size: 1777496
+MD5sum: 5cd96de85aada17a9d5497789b5da140
+SHA1: 116e3d030ef782bbb0a9dfce226151ada1244ee3
+SHA256: 54b2321f86a82f4a4f74491cf25f7991010fc8f52c37bef0762fef6d8beb64f2
+
+Package: gh
+Version: 2.108.0-1+noble
+Architecture: arm64
+Section: 
+Priority: optional
+License: MIT
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 38960
+Depends: git
+Homepage: https://github.com/cli/cli
+Description: GitHub’s official command line tool.
+Conflicts: gh
+Replaces: gh
+Provides: gh
+Filename: pool/gh-2.108.0/gh_2.108.0-1+noble_arm64.deb
+Size: 10705616
+MD5sum: 657306d72fa5338db4b3e368d61c6f9e
+SHA1: 6c2b64585a10dddf3a72decb15020d41c93377cb
+SHA256: 639d14b26d4c2e8b1fd12003544e841ab7802722d40adeb2d3033174281912ea
+
+Package: ghostty
+Version: 1.3.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 34224
+Depends: libadwaita-1-0 (>= 1.5~beta), libc6 (>= 2.38), libglib2.0-0t64 (>= 2.75.3), libgtk-4-1 (>= 4.14.1), libgtk4-layer-shell0 (>= 1.1.0), libwayland-client0 (>= 1.9.91), libx11-6, libegl1, libgl1
+Section: x11
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Fast, feature-rich, cross-platform terminal emulator.
+ Uses platform-native UI and GPU acceleration.
+Filename: pool/ghostty-1.3.1/ghostty_1.3.1-1+noble_arm64.deb
+Size: 18038162
+MD5sum: 92b214e40f847dff8c4937fc228916bf
+SHA1: 07b2afe62697f5a30166857c0ed7d56f3e4d4625
+SHA256: 9b9fa600c590bec2fc5f5dfaf22a1dd07041efc6418fe1961b7693d05406c40e
+
+Package: glab
+Version: 1.141.0-1+noble
+Architecture: arm64
+Section: 
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 55856
+Depends: git
+Homepage: https://gitlab.com/gitlab-org/cli
+Description: An open source GitLab CLI tool
+Conflicts: glab
+Replaces: glab
+Provides: glab
+Filename: pool/glab-1.141.0/glab_1.141.0-1+noble_arm64.deb
+Size: 15745598
+MD5sum: 53250ccdfc37eb154cf858cd05751260
+SHA1: 0369c1bc94bcdd1df580dd9779e451fc95f7af3f
+SHA256: d40c2c49c08ac442410eab26793e31a61e6dcad54790d4499ebaba2d1d796546
+
+Package: gum
+Version: 2.0.2-1+noble
+Architecture: arm64
+Section: 
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 13332
+Homepage: https://charm.land/
+Description: no description given
+Filename: pool/gum-2.0.2/gum_2.0.2-1+noble_arm64.deb
+Size: 3658798
+MD5sum: 877b3a1d04b0fa794c4e0e8cb7dad934
+SHA1: 39693b31af6787a18db5c7482462acdefff0ef89
+SHA256: aa001a38efc02f38c3c3e20ee84600b8c254d839a2454c584c51d1e535373bab
+
+Package: kitty
+Version: 0.51.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 161688
+Conflicts: kitty
+Replaces: kitty
+Provides: kitty
+Section: x11
+Priority: optional
+Homepage: https://sw.kovidgoyal.net/kitty/
+Description: GPU-accelerated terminal emulator with advanced features.
+ Self-contained bundle installed to /opt/kitty. Includes kitten extensions,
+ graphics protocol, and window splits.
+Filename: pool/kitty-0.51.1/kitty_0.51.1-1+noble_arm64.deb
+Size: 50289386
+MD5sum: d5f367720b6a105b4a998a970797d536
+SHA1: 342919d4fe8c53e30a4581132653882494ad8426
+SHA256: 2a762b1c26f1f066ad4ad9e7905bd83bc991b268238685c3924d0ae9250fcc57
+
+Package: lazydocker
+Version: 0.25.2-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 11920
+Section: utils
+Priority: optional
+Homepage: https://github.com/jesseduffield/lazydocker
+Description: A simple terminal UI for Docker and Docker Compose.
+Filename: pool/lazydocker-0.25.2/lazydocker_0.25.2-1+noble_arm64.deb
+Size: 3619044
+MD5sum: 85a90223fcd37520043dbb1500e22181
+SHA1: f150e96c9fec8baedf24bd6d842eb5eedbc7c4a5
+SHA256: 63d5860bb35e20ea79afac171e9b129b48fccd68899c9aa210f8f5a67ae5c005
+
+Package: lazygit
+Version: 0.68.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 19984
+Depends: git
+Section: vcs
+Priority: optional
+Homepage: https://github.com/jesseduffield/lazygit
+Description: Simple terminal UI for git commands.
+ Provides a keyboard-driven git interface inside any terminal.
+Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+noble_arm64.deb
+Size: 5653182
+MD5sum: 72e848f07ae8e1081fa93cc5d7889153
+SHA1: 3195fc7ed3404559fedc1421a1443160750077a4
+SHA256: 8535b4816981dad32e106c4a7cac33195e1fb318fb826d1dcb8b6dedfeafe4ff
+
+Package: libghostty-vt-dev
+Version: 1.3.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 120
+Depends: libghostty-vt0 (= 1.3.1-1+noble)
+Section: libdevel
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Ghostty terminal VT library — development files.
+ Headers, pkg-config metadata and the development symlink for
+ libghostty-vt.
+Filename: pool/ghostty-1.3.1/libghostty-vt-dev_1.3.1-1+noble_arm64.deb
+Size: 16600
+MD5sum: 842f24d2460df765a5d5b341b54522b2
+SHA1: 72db3b706b5537afb1e72636ce4f16105f43e124
+SHA256: 266b6e352424b31fa8ecc36cbda1036397226b30f5f9b265f4d9a048591d036a
+
+Package: libghostty-vt0
+Version: 1.3.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 3764
+Depends: libc6 (>= 2.34)
+Section: libs
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Ghostty terminal VT library.
+ Terminal emulation and escape sequence parsing extracted from Ghostty,
+ usable on its own.
+Filename: pool/ghostty-1.3.1/libghostty-vt0_1.3.1-1+noble_arm64.deb
+Size: 846900
+MD5sum: 8473028f579d592987e403227e1cf308
+SHA1: b5af233660be37297856e78a907cebc26398a11a
+SHA256: 0eb273a06c08679848333f62d6f316a05373f9ba19fbe1d2740c45c71680f81b
+
+Package: libgtk4-layer-shell0
+Version: 1.3.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 296
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.79.0), libgtk-4-1 (>= 4.0.0), libwayland-client0 (>= 1.11.0)
+Conflicts: gtk4-layer-shell, libgtk4-layer-shell-0, libgtk4-layer-shell-dev
+Replaces: gtk4-layer-shell, libgtk4-layer-shell-0, libgtk4-layer-shell-dev, gir1.2-gtk4layershell-1.0
+Provides: gtk4-layer-shell, libgtk4-layer-shell-0, gir1.2-gtk4layershell-1.0
+Section: libs
+Priority: optional
+Homepage: https://github.com/wmww/gtk4-layer-shell
+Description: Library for the Wayland Layer Shell protocol with GTK4.
+ Provides libgtk4-layer-shell.so and GObject Introspection typelib.
+Filename: pool/gtk4-layer-shell-1.3.0/libgtk4-layer-shell0_1.3.0-1+noble_arm64.deb
+Size: 41684
+MD5sum: 5bafeaff10cc192b6602ba218a74d164
+SHA1: f92c621f39ebfc76104f270fc048343868246dec
+SHA256: bda66a24f780599f55c4c7580895f4465490c05723d6ac119ce2068c2477acf9
+
+Package: localsend
+Version: 1.19.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Section: x11
+Priority: optional
+Essential: no
+Installed-Size: 89572
+Description: An open source cross-platform alternative to AirDrop
+Homepage: https://localsend.org/
+Depends: libayatana-appindicator3-1, libayatana-ido3-0.4-0, libegl1, libgles2, xdg-user-dirs
+Pre-Depends: libc6 (>= 2.34)
+Uploaders: TheGB0077 <gb.lima.dev@gmail.com>
+Filename: pool/localsend-1.19.1/localsend_1.19.1-1+noble_arm64.deb
+Size: 24323454
+MD5sum: 5d534cd1f9ff2f128b435f865af4eaa2
+SHA1: 7cb7464ae91eaee01878d71bdc670191603b1977
+SHA256: dc78cfbc5b2c441c2458d5d2d20f6fb62d41cb0a5d092097fb5ce7a41527fc1a
+
+Package: nautilus-open-any-terminal
+Version: 0.8.3-1+noble
+Architecture: all
+Source: nautilus-open-any-terminal
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 484
+Depends: dconf-gsettings-backend | gsettings-backend, python3-nautilus, nautilus
+Section: gnome
+Priority: optional
+Homepage: https://github.com/Stunkymonkey/nautilus-open-any-terminal
+Description: Nautilus extension to open any terminal emulator
+ This is an extension for Nautilus which adds a context menu entry
+ for opening various terminal emulators instead of being limited
+ to gnome-terminal.
+Conflicts: nautilus-extension-any-terminal
+Replaces: nautilus-extension-any-terminal
+Provides: nautilus-extension-any-terminal
+Filename: pool/nautilus-open-any-terminal-0.8.3/nautilus-open-any-terminal_0.8.3-1+noble_all.deb
+Size: 18502
+MD5sum: a8395d7e5780832af2db1844d288ed2d
+SHA1: eae17a3707ddba13037505aca56e3d37bb45befd
+SHA256: b47a4b15589d1817699d57efaa1dbaaafe489bc2afc875b823feb5cb7cc932b8
+
+Package: niri
+Version: 26.04-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 35464
+Depends: libc6 (>= 2.39), libcairo2 (>= 1.4.10), libdisplay-info1 (>= 0.1.1), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.21.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
+ gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Suggests: fuzzel, mako-notifier, alacritty
+Section: x11
+Priority: optional
+Homepage: https://github.com/niri-wm/niri
+Description: Scrollable-tiling Wayland compositor.
+ Windows are arranged in columns on an infinite horizontal strip; opening a new
+ window never causes the existing ones to resize.
+ .
+ Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
+ GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
+Filename: pool/niri-26.04/niri_26.04-1+noble_arm64.deb
+Size: 7687816
+MD5sum: e00459d02ce77cffd4f15d54d9a71173
+SHA1: 1b3589fc517dab27859f0dfcaec75dacc76c4615
+SHA256: a8d6cd3aa4fd255f44881e752eb818afd585cbeb507b2e48e292f98e0f0f020b
+
+Package: nvim
+Version: 0.13.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 42788
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Conflicts: neovim
+Replaces: neovim
+Provides: neovim
+Section: editors
+Priority: optional
+Homepage: https://github.com/neovim/neovim
+Description: Neovim - hyperextensible Vim-based text editor.
+ Conflicts with and replaces the distro neovim package.
+Filename: pool/nvim-0.13.0/nvim_0.13.0-1+noble_arm64.deb
+Size: 9413470
+MD5sum: 23d9097dfa50bdbf1eae2f2ede12ac63
+SHA1: e04e7ac54bf4bf0de4fe97c8db412c071baad196
+SHA256: 3586186feeff7ea6c0273e5b21c2bb71543692e02fa123f48817c7baecc3608a
+
+Package: obsidian
+Version: 1.15.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 352476
+Section: utils
+Priority: optional
+Homepage: https://obsidian.md
+Description: Powerful knowledge base that works on top of local Markdown files.
+ Supports plugins, themes, and graph view. Installed to /opt/obsidian.
+ Updates via the built-in auto-updater.
+Filename: pool/obsidian-1.15.0/obsidian_1.15.0-1+noble_arm64.deb
+Size: 103604388
+MD5sum: 7f48bb1603c30f1f38f4619cdc6c8bcd
+SHA1: c37a3e9d5c5fb29198e6c4bd58a3e4fb7b4f81be
+SHA256: 4bc94217c57f7ccd5c0ae889cb47a0717eb1df01d6315dd9cd5963c4e4c244d8
+
+Package: omakasui-archive-keyring
+Version: 1.2.1
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 21
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/keyrings
+Description: GPG keyring and APT source for the Omakasui packages repository
+ Provides the public key used to authenticate packages from
+ packages.omakasui.org, installed as /usr/share/keyrings/omakasui-packages.gpg,
+ and the matching source /etc/apt/sources.list.d/omakasui.sources.
+Filename: pool/omakasui-archive-keyring-1.2.1/omakasui-archive-keyring_1.2.1-1+noble_all.deb
+Size: 3640
+MD5sum: dd9807bf8bb64a52c7a23cb3b0d67940
+SHA1: d0e5ea902e4c1dd38376dfde66430caa51fc9dd2
+SHA256: 93bc7a633468a110bba25ee74e2c1c4fa6f256b35212c073fbe55ff67d5dd04b
+
+Package: opencode
+Version: 2.6.7-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 258560
+Depends: libc6 (>= 2.34)
+Section: utils
+Priority: optional
+Homepage: https://github.com/anomalyco/opencode
+Description: AI coding agent CLI and TUI.
+ Supports multiple AI providers, MCP tools, and collaborative sessions.
+Filename: pool/opencode-2.6.7/opencode_2.6.7-1+noble_arm64.deb
+Size: 104151294
+MD5sum: fdd0400985225257568456712155852d
+SHA1: fe5fc46e8799499efd022d2a88d5fd398fb695b5
+SHA256: 1d7b766966e8da95cbd3f3ad685e54866574006f117f29d766ccca8d21c18b46
+
+Package: pinta
+Version: 3.0.5-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 108620
+Depends: libadwaita-1-0, libicu78 | libicu76 | libicu74, librsvg2-common
+Section: graphics
+Priority: optional
+Homepage: https://www.pinta-project.com
+Description: Simple GTK4 paint and image editing program.
+ Built from source with .NET 10 and libadwaita. Bundles the .NET 10 runtime
+ in /opt/dotnet-pinta/ — no external dotnet package required. Features
+ layers, effects, unlimited undo, and GNOME integration.
+Filename: pool/pinta-3.0.5/pinta_3.0.5-1+noble_arm64.deb
+Size: 31650624
+MD5sum: f59bb139610e7481a5e3f7e64ef7a64f
+SHA1: 3e61ec2728d07ed02c4be3cce81c143aec6f668a
+SHA256: a80515776989cdb263358c28dd320f2223d0165c0185cd40e38686be65724f90
+
+Package: python3-terminaltexteffects
+Version: 0.15.0-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2428
+Depends: python3
+Conflicts: terminaltexteffects
+Replaces: terminaltexteffects
+Section: python
+Priority: optional
+Homepage: https://github.com/ChrisBuilds/terminaltexteffects
+Description: A terminal visual effects engine.
+ Apply visual effects to text output in the terminal.
+Filename: pool/terminaltexteffects-0.15.0/python3-terminaltexteffects_0.15.0-1+noble_all.deb
+Size: 338894
+MD5sum: 8987364fb814364c4272e43e6e8cca82
+SHA1: d7877a710a20a158800a2f55ad1bd108d05b8dc7
+SHA256: 5417b8042465e03844f97ca1d262564c9a2c473a0731213a22ecb2c54cbe774f
+
+Package: starship
+Version: 1.28.1-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 10804
+Section: shells
+Priority: optional
+Homepage: https://starship.rs
+Description: The minimal, blazing-fast, and infinitely customizable prompt for any shell.
+Filename: pool/starship-1.28.1/starship_1.28.1-1+noble_arm64.deb
+Size: 3793358
+MD5sum: 8bbb3396d21b8c6e67ac67000e7f058d
+SHA1: c2466e812fcb27b87f789933de9f2a7132028de4
+SHA256: b65d789c7d355b92114af16dba510d5bbd6a538a7072b1b71552992f0814f84e
+
+Package: television
+Version: 0.15.9-1+noble
+Architecture: arm64
+Homepage: https://github.com/alexpasmantier/television
+Section: utils
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 7484
+Depends: libc6:arm64 (>= 2.39)
+Description: A very fast, portable and hackable fuzzy finder for the terminal
+ Television is a portable and hackable fuzzy finder for the terminal.
+ .
+ It lets you search in real time through any kind of data source (called
+ "channels") such as:
+ .
+     files and directories
+     code
+     notes
+     processes
+     git repositories
+     environment variables
+     docker containers
+     ...and much more
+ .
+ .
+ with support for previewing results, customizable actions and keybindings, and
+ integration with your favorite
+ shell and editor.
+Filename: pool/television-0.15.9/television_0.15.9-1+noble_arm64.deb
+Size: 2819324
+MD5sum: ef8c54e012f6cd9d6ae261a94a487a58
+SHA1: 228aa0d20ea9309ea41864b3f82ea4ea6b2e1770
+SHA256: 016153d6e6223c7d54975e58681fae0618eafba51e1306a5bb533fca05a097e1
+
+Package: tmux
+Version: 3.8a-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1828
+Depends: libc6 (>= 2.38), libtinfo6 (>= 6.4+20230603), libtinfo6 (<< 6.5~)
+Conflicts: tmux
+Replaces: tmux
+Provides: tmux
+Section: admin
+Priority: optional
+Homepage: https://github.com/tmux/tmux
+Description: Terminal multiplexer.
+ Allows creating multiple terminal sessions within a single window,
+ with persistent sessions that survive disconnections.
+Filename: pool/tmux-3.8a/tmux_3.8a-1+noble_arm64.deb
+Size: 617306
+MD5sum: 8e3630a7b34eead33e384094a6f46429
+SHA1: 825e9e4af64cd48ebc8f8591a2f999434ebd7ea3
+SHA256: afa2d6e066c5ff6ad0b68a48cd6246c6fc3c51dc0fb25f30795a482812ec2f88
+
+Package: ufw-docker
+Version: 251123-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 48
+Depends: ufw, docker.io | docker-ce
+Section: net
+Priority: optional
+Homepage: https://github.com/chaifeng/ufw-docker
+Description: A script to fix ufw firewall rules for Docker.
+ Prevents Docker containers from bypassing UFW firewall rules.
+Filename: pool/ufw-docker-251123/ufw-docker_251123-1+noble_all.deb
+Size: 8838
+MD5sum: cac182350d31a6e77d42d90deaf2a509
+SHA1: 026920a6f40249dfba558eaeafe01e2fdbd30511
+SHA256: cc9292d31eb879a2be104f8b3cb50dc9cd39d4a73a3e98c3c2f26b5bef21e928
+
+Package: walker
+Version: 2.17.2-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 8924
+Depends: libc6 (>= 2.39), libcairo-gobject2 (>= 1.10.0), libcairo2 (>= 1.4.10), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.79.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libgtk4-layer-shell0 (>= 1.1.0), libpango-1.0-0 (>= 1.14.0), libpoppler-glib8t64 (>= 0.18.0), elephant
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/walker
+Description: Multi-purpose application launcher for Wayland.
+ Fast, highly customizable, GTK4-based.
+Filename: pool/walker-2.17.2/walker_2.17.2-1+noble_arm64.deb
+Size: 2187250
+MD5sum: 00c54773b5177c524eb249a55275781c
+SHA1: 89ca30abd5992cd7423d9b15063162e9d007b4b1
+SHA256: 62d1ececaae8ae53073a28e75d84ff38347133bb6178f973835c8455525b6ec7
+
+Package: xdg-terminal-exec
+Version: 0.14.4-1+noble
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 92
+Depends: bash
+Conflicts: xdg-terminal-exec
+Replaces: xdg-terminal-exec
+Section: utils
+Priority: optional
+Homepage: https://github.com/Vladimir-csp/xdg-terminal-exec
+Description: Shell-based implementation of the XDG Default Terminal Execution Specification.
+ Launches the user's preferred terminal emulator, selected via desktop entries
+ and configuration files in the XDG hierarchy.
+Filename: pool/xdg-terminal-exec-0.14.4/xdg-terminal-exec_0.14.4-1+noble_all.deb
+Size: 15338
+MD5sum: 1714b6ff01a3e2fa0c8c5f4e2e21d380
+SHA1: bb63d2ebd7c087ae92aa44dc24e95d47db1f0718
+SHA256: f3e91358cbc4b4dc126be7bf6c26870265f57bd90079755f0ba5a94a0cdfb42a
+
+Package: xwayland-satellite
+Version: 0.8.3-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 5044
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), libxcb-cursor0 (>= 0.0.99), libxcb1 (>= 1.11.1), xwayland
+Section: x11
+Priority: optional
+Homepage: https://github.com/Supreeeme/xwayland-satellite
+Description: Rootless Xwayland integration for Wayland compositors.
+ Grants rootless Xwayland support to any Wayland compositor implementing
+ xdg_wm_base and viewporter, without the compositor having to implement
+ Xwayland handling itself.
+Filename: pool/xwayland-satellite-0.8.3/xwayland-satellite_0.8.3-1+noble_arm64.deb
+Size: 1521576
+MD5sum: 7507ec292bad2aca2530f0b0c5b3c196
+SHA1: f4def8367bd0eba7f01507d8303ad7c99ba0a994
+SHA256: 4b0962832adc4532bfb9c953db66f26b5e70cca2a39ea085a05213ee170a49b3
+
+Package: zed
+Version: 1.33.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 208080
+Section: editors
+Priority: optional
+Homepage: https://zed.dev
+Description: High-performance, collaborative code editor built in Rust.
+ Installed to /opt/zed.app with a symlink at /usr/bin/zed.
+ Features AI integration, real-time collaboration, and fast startup.
+Filename: pool/zed-1.33.0/zed_1.33.0-1+noble_arm64.deb
+Size: 73702356
+MD5sum: 16264b2d023c88be9e3c90a8f215dd7e
+SHA1: 4dbefb587bd6ba7a3a3ae6af35c50c59141e806e
+SHA256: 8a3f026854409073535093666e918aaa2b9a2d005ebf16b2808d7797b1a0306b
+
+Package: zellij
+Version: 0.46.2-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 73508
+Section: utils
+Priority: optional
+Homepage: https://zellij.dev
+Description: A terminal workspace with batteries included.
+ Provides layouts, sessions, plugins and a scripting API.
+Filename: pool/zellij-0.46.2/zellij_0.46.2-1+noble_arm64.deb
+Size: 26722042
+MD5sum: 397e7427785a9128acb3e03d81a1d661
+SHA1: 13ccdb3cfdb80bd9d9167a568dcead30c4b0f63b
+SHA256: 118280d053f36c13277145380eb7b44bfbe16464078c7fe7b240f976b7efbf1e
+
+Package: zen-browser
+Version: 1.28b-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 397824
+Section: web
+Priority: optional
+Homepage: https://zen-browser.app
+Description: Privacy-focused Firefox-based browser.
+ Features vertical tabs, workspaces and tab splitting.
+ Installed to /opt/zen. Updates via the built-in auto-updater.
+Filename: pool/zen-browser-1.28b/zen-browser_1.28b-1+noble_arm64.deb
+Size: 115030262
+MD5sum: e1a742df519dfae4dfc4c103b3c0851e
+SHA1: 474c546d95610fdf6184ad99ce53d652475ba945
+SHA256: 6b14db41141a2e99d14b2f74ea5830077db75e307eeba385f7aad636c6b3495a
+
+Package: zoxide
+Version: 0.11.0-1+noble
+Architecture: arm64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1108
+Section: utils
+Priority: optional
+Homepage: https://github.com/ajeetdsouza/zoxide
+Description: A smarter cd command, inspired by z and autojump.
+ Learns your most-used directories and lets you jump to them quickly.
+Filename: pool/zoxide-0.11.0/zoxide_0.11.0-1+noble_arm64.deb
+Size: 474224
+MD5sum: e2fc635f7e9115b561fa776b17a6862c
+SHA1: 45fab4a7799c6c6063ec594c836fb70f17ab095c
+SHA256: bea2634264b2e0473fac74d912bb38ae7d26f0b29aed525cca7d4fe70ec3df1e
+

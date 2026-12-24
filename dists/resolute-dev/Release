@@ -1,40 +1,15 @@
+Acquire-By-Hash: yes
 Architectures: amd64 arm64
 Codename: resolute-dev
 Components: main
-Date: Thu, 24 Dec 2026 04:54:31 +0000
-Description: omakasui custom packages
+Date: Thu, 24 Dec 2026 14:14:18 +0000
 Label: omakasui-apt-packages
 Origin: omakasui
 Suite: resolute-dev
-MD5Sum:
- 5c0c9649b9bd237481ae7be816f1f0d9              209 Release
- 90ce4df4cdbf3c7dad6f2d59305fca9f            49774 main/binary-amd64/Packages
- 80ba5ad31dec49f1c0529321dc04598a            15140 main/binary-amd64/Packages.gz
- 1e173d9b7536d158f394e84512edf661            13696 main/binary-amd64/Packages.xz
- 77ef4a070334107f85b1d82610754835            49074 main/binary-arm64/Packages
- 78b2613135ee5e3ce64b3d604cd5f19b            14883 main/binary-arm64/Packages.gz
- ad1c10ce9172cdad78cba26aca9db777            13504 main/binary-arm64/Packages.xz
-SHA1:
- 22cccbb527feee165887a63e97699dd8829c574e              209 Release
- 4984760a832df2a5f4c2bf14914e139b15ab5bed            49774 main/binary-amd64/Packages
- 3640d91655e79b22a3cc6ad698e4d45a14110f7e            15140 main/binary-amd64/Packages.gz
- 913c82b49fadf6ead606fd93e89d935bac4cdc5a            13696 main/binary-amd64/Packages.xz
- e733e2b276cc78211ed1667cedc268f437906f5c            49074 main/binary-arm64/Packages
- 9d320a68790a89a9040d733caa2134df9d54c9df            14883 main/binary-arm64/Packages.gz
- 2a03323da395b99bf4dd7b47fb6c6411d573d6ce            13504 main/binary-arm64/Packages.xz
 SHA256:
- f104e78fb4b53c0a6284c896e0d22a622e50359bc1685eefc5f43f5df60fb950              209 Release
- b0ad9159ce2cc5dac33d88f04337860abf62ffa01d73698d6536fd6a6f8b1382            49774 main/binary-amd64/Packages
- ff638f658927be589cdbf89d982872f26d91ac7b95731f340e88831d120ae078            15140 main/binary-amd64/Packages.gz
- 2944e51d30ff975edc4c85274c813808b406f1de0b21d723842f1e9869fefe3e            13696 main/binary-amd64/Packages.xz
- 4f2407a64a4cd06d40652263f7f44c036a1e1a7a9d763eeacf7e426c2592047c            49074 main/binary-arm64/Packages
- ef40b3675c39b3bb91d7314f667a595433401071e64e2b6be3ade51289acf115            14883 main/binary-arm64/Packages.gz
- 329879196ed0dfda2f0175fc18e1c21c7d9aa006f535afd74e40e73b729a40e1            13504 main/binary-arm64/Packages.xz
-SHA512:
- 8d23bdbbf218d403cc127a6dbb3beb432c82305b1bcd0b54e26b5d59e98ccd0d7b1fce1bd5f33e464b188d031675c6aaafe6bdf6ad4565455a0dd7b7264f8629              209 Release
- 2149aef3659d135c571a2a5e115307811c3acaa1930c2275f05f09f35840d071447dcf8f1e895b8b86e4b98c7b4d4c1d735e43aebe6dc7385053e677171e823b            49774 main/binary-amd64/Packages
- 78cd7c64bdcfc4c2b11668c39c29a41282f61406a35ad4a49c91a188997f3cadb1926322a22f69ddab02826dbb131faea16a34a70d56af841c16b191896100cb            15140 main/binary-amd64/Packages.gz
- bcc9545e1306cb291079083ca8b9df42b9bbfd72cad61cea2cb932046db88bcf242666d6b4fd33c6e2def9944dcb84017def8798ef1e9fcc2646a383aac9aec2            13696 main/binary-amd64/Packages.xz
- 164f6ca36106eb0a47624f5d88334cf94b49ba8a1b5b91300f232200928d46c084240bf43dd60bdf1b0eac2db659e69202e81b6a24fde67bd23ec304120418b9            49074 main/binary-arm64/Packages
- 132503a3ce385c003a9a13ff5931754bf7ca0b4b426980b5d71bbae1750c02caf9e0adb4154863456935b6318069849a96a1089f25efb02ba37c371136b7c735            14883 main/binary-arm64/Packages.gz
- 37ab4031129851366179e56ea46a318a0938cccdb13949c0071771450eaaeaab363bc8af204d955cadf81c472daaa0e1aa5b8bafa2087f517aea8570fd0d9527            13504 main/binary-arm64/Packages.xz
+ 462f2f445752388b2abbc78ca14add4061a9780fa140c9a3a684fc64b6efaa6f            49774 main/binary-amd64/Packages
+ cc2eb83639b76bbe52252d78a470a0eeda0743ae0182daf8f64729ee56624393            15058 main/binary-amd64/Packages.gz
+ 98e40258860953b88889b45382944a47fe73877c8a3860022bf596f423371573            13736 main/binary-amd64/Packages.xz
+ 952a49cebe42f6a51fcb8fe2f3506e8be1cf668545f71a7a79b25e33fbdd8fa3            49074 main/binary-arm64/Packages
+ 625a6934e8d49183d96270755dfed0d9c09560088b683934b86c2cc32462bec9            14816 main/binary-arm64/Packages.gz
+ 689f97b6372de7a9542f3d58477c252e0b2d054991b1f747bfda171ffd7d51bf            13536 main/binary-arm64/Packages.xz
