@@ -841,21 +841,21 @@ SHA1: bb63c026bc7c0b521807abc7c1947bb20b4a9829
 SHA256: c4a731f8883ec8da99d0ff1551d42e78d75a785cb7baa8437227dda02ba07283
 
 Package: lazygit
-Version: 0.68.0-1+trixie
+Version: 0.69.0-1+trixie
 Architecture: arm64
 Maintainer: omakasui <packages@omakasui.org>
-Installed-Size: 19984
+Installed-Size: 20944
 Depends: git
 Section: vcs
 Priority: optional
 Homepage: https://github.com/jesseduffield/lazygit
 Description: Simple terminal UI for git commands.
  Provides a keyboard-driven git interface inside any terminal.
-Filename: pool/lazygit-0.68.0/lazygit_0.68.0-1+trixie_arm64.deb
-Size: 5650388
-MD5sum: 2fe3900eaf3439437913f634b414b307
-SHA1: 1b06a195809b155679e308364adfdcc62c853952
-SHA256: 3e43075e78da3d30fc98d6e6b800e10e3b3dc6589662c8e2e4183e43f3558201
+Filename: pool/lazygit-0.69.0/lazygit_0.69.0-1+trixie_arm64.deb
+Size: 5871480
+MD5sum: 38acfd5967b2bdffa7ae8c1119f8ff26
+SHA1: 1594b52e00a63678c52f2b6a1c0e0c9eb7fb529d
+SHA256: 7ceb96ed808f17f36de166ebfb9ded0ee2c2a7898ae3de70571c539bdce22370
 
 Package: libghostty-vt-dev
 Version: 1.4.0-1+trixie

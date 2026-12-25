@@ -1,0 +1,1321 @@
+Package: adw-gtk3
+Version: 6.5-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2584
+Section: gnome
+Priority: optional
+Homepage: https://github.com/lassekongo83/adw-gtk3
+Description: Unofficial GTK 3 port of the libadwaita theme.
+ Makes GTK 3 applications match the look of libadwaita ones. Ships the light
+ (adw-gtk3) and dark (adw-gtk3-dark) variants.
+Filename: pool/adw-gtk3-6.5/adw-gtk3_6.5-1+resolute_all.deb
+Size: 124522
+MD5sum: 7b8cfa1cd8664fc9a1565049d8ffb6b9
+SHA1: e1780428baf3e3fd0a34adea30d97977fdcacaba
+SHA256: 563eaaa88e61f80a600efc062af0ac15bb8ebc691a936b9c7b9ec93324c543d2
+
+Package: alacritty
+Version: 0.17.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 56432
+Depends: libc6 (>= 2.43), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.8), libgcc-s1 (>= 4.2), libwayland-client0, libwayland-egl1, libxkbcommon-x11-0, ncurses-term
+Conflicts: alacritty
+Replaces: alacritty
+Provides: alacritty
+Section: x11
+Priority: optional
+Homepage: https://github.com/alacritty/alacritty
+Description: A fast, cross-platform, OpenGL terminal emulator.
+Filename: pool/alacritty-0.17.0/alacritty_0.17.0-1+resolute_amd64.deb
+Size: 9929020
+MD5sum: 4099ddb4e39256046377789d62aabd8e
+SHA1: dde2d5209bf9144b98972f184b3f45dff22fa2ce
+SHA256: a9ffc01400277d22c7a502b133c1cb82814e58640df3555013a57fcf231645bf
+
+Package: asdcontrol
+Version: 0.6.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Section: utils
+Priority: optional
+Homepage: https://github.com/omakasui/asdcontrol
+Depends: udev
+Description: Apple Display Brightness Control
+ Brightness control for Apple Pro Display XDR and Studio Display on Linux.
+ Includes udev rules for sudo-less HID device access.
+Installed-Size: 64
+Filename: pool/asdcontrol-0.6.1/asdcontrol_0.6.1-1+resolute_amd64.deb
+Size: 12506
+MD5sum: 6169c2bbc491641b2f0f27372ec6b6b7
+SHA1: 2766631f503df085abe052b831abb880c7de8b79
+SHA256: 3c6b9ca04c8b06b134b33c57f56e5409cbca0a742f26340636ac32893d6cac4c
+
+Package: bitwarden
+Version: 2026.11.2-1+resolute
+Architecture: amd64
+License: GPL-3.0
+Vendor: Bitwarden Inc. <hello@bitwarden.com>
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 402456
+Depends: libnotify4, libxtst6, libnss3, libxss1
+Recommends: libappindicator3-1
+Section: default
+Priority: optional
+Homepage: https://bitwarden.com
+Description: A secure and free password manager for all of your devices.
+  A secure and free password manager for all of your devices.
+Filename: pool/bitwarden-2026.11.2/bitwarden_2026.11.2-1+resolute_amd64.deb
+Size: 125727636
+MD5sum: accf3562f5f5398730172f4143a250ec
+SHA1: fb4413246facd54855a364f37f2844403cab0856
+SHA256: 9ab1fb276ac912ed127da1386f8d0eb00eb63044b152b7e17c0a021bccdd208d
+
+Package: bitwarden-cli
+Version: 2026.11.2-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 152112
+Section: utils
+Priority: optional
+Homepage: https://github.com/bitwarden/clients
+Description: Bitwarden CLI — command-line interface for the Bitwarden password manager.
+Filename: pool/bitwarden-cli-2026.11.2/bitwarden-cli_2026.11.2-1+resolute_amd64.deb
+Size: 35344424
+MD5sum: ebc0cdccd27e89abf4a5d0609c2c0316
+SHA1: dc5e76bc7097b070b35672aed702a4cd925b1422
+SHA256: 664d3e69ce3a7de67623d95185bfed436e06ed0fb6c1500b7bfc52ed3de20104
+
+Package: btop
+Version: 1.4.8-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2352
+Conflicts: btop
+Replaces: btop
+Provides: btop
+Section: utils
+Priority: optional
+Homepage: https://github.com/aristocratos/btop
+Description: Resource monitor showing usage and stats for processor, memory, disks, network and processes.
+ Statically linked musl binary with GPU support.
+Filename: pool/btop-1.4.8/btop_1.4.8-1+resolute_amd64.deb
+Size: 845224
+MD5sum: 2ad5562af79ec054ddc5956e6696b536
+SHA1: 55ec75f13160340e6ce9527d3ce5302886be99b8
+SHA256: a5cc2bab7141da0dce3cfc1c382e83a58315d89ca3c5c853009b4eddb3733d7e
+
+Package: chezmoi
+Version: 2.75.0-1+resolute
+Architecture: amd64
+Section: vcs
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 43024
+Homepage: https://chezmoi.io/
+Description: Manage your dotfiles across multiple diverse machines, securely.
+Depends: libc6 (>= 2.34)
+Conflicts: chezmoi
+Replaces: chezmoi
+Provides: chezmoi
+Filename: pool/chezmoi-2.75.0/chezmoi_2.75.0-1+resolute_amd64.deb
+Size: 13539002
+MD5sum: 25c5163a8a576c8cd580fcdb8572c127
+SHA1: cfe4af29489640efc2fb90e670ac66a2d9caee98
+SHA256: 1f216e5d2b5690a5b2aa6b67060cc22a33f94d078012900fa50e38aeb00253aa
+
+Package: cliamp
+Version: 3.1.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 36868
+Depends: libasound2t64 (>= 1.0.18), libc6 (>= 2.34)
+Section: utils
+Priority: optional
+Homepage: https://github.com/bjarneo/cliamp
+Description: Command-line audio player for Linux.
+Filename: pool/cliamp-3.1.0/cliamp_3.1.0-1+resolute_amd64.deb
+Size: 11062844
+MD5sum: 9ded906f9db75341c04dfa1feb386f58
+SHA1: 60842720b3adda129eb28415c851ab2d46e385fc
+SHA256: 7f2dedc3ce4d296770ab19fb7b857021ab13ae0a8cf22d628543d8a331b62401
+
+Package: dbeaver-ce
+Version: 26.3.1-1+resolute
+Architecture: amd64
+Section: devel
+Priority: extra
+Replaces: dbeaver-ce, dbeaver
+Installed-Size: 227460
+Maintainer: omakasui <packages@omakasui.org>
+Homepage: https://dbeaver.io/
+Description: DBeaver Community
+ Universal Database Manager and SQL Client
+Conflicts: dbeaver-ce, dbeaver
+Provides: dbeaver-ce
+Filename: pool/dbeaver-26.3.1/dbeaver-ce_26.3.1-1+resolute_amd64.deb
+Size: 121657716
+MD5sum: 12335dae76fdfb20be31a99582cd954f
+SHA1: caaaa005f4454ba60a0e1a91613a64f4bc391c5b
+SHA256: 3b3f88e8b8685b1cbc16cf9e2908f67dbe45861a54b087ac5c3eeea42b590409
+
+Package: dust
+Version: 1.2.8-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 3000
+Conflicts: du-dust
+Replaces: du-dust
+Provides: du-dust
+Section: utils
+Priority: optional
+Homepage: https://github.com/bootandy/dust
+Description: A more intuitive version of du.
+ Gives an instant overview of which directories are using disk space,
+ without requiring sort or head.
+Filename: pool/dust-1.2.8/dust_1.2.8-1+resolute_amd64.deb
+Size: 1037000
+MD5sum: 3580d234aa5d606779695593150531d1
+SHA1: 68ba3b883bc8d7aca8487bd89c5bdf038bdc33db
+SHA256: 97280cbee9d5734dc61967bd266e99e3dfacba1bc7397b6e2586882ad73f45f2
+
+Package: elephant
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22904
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Data provider daemon for application launchers.
+ Communicates via Unix sockets and Protocol Buffers.
+ Install provider packages to add functionality.
+Filename: pool/elephant-2.22.1/elephant_2.22.1-1+resolute_amd64.deb
+Size: 7658514
+MD5sum: d3d495e5f9242dabdf65987dd31f1897
+SHA1: d97160b30327c913f5116fca11095515f291d325
+SHA256: 428b45fb80918446f5b799a59b9e2965fde3ccd24c069cf647326a1e1418bdd0
+
+Package: elephant-1password
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24020
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-1password_2.22.1-1+resolute_amd64.deb
+Size: 7349998
+MD5sum: 7f49f98cc8b737f216db10e30c4ccc28
+SHA1: 646e48ad51500d35523744f49335cb8927a6167e
+SHA256: 006fd62e5595ea7d80852590c52c4e2ecb1b078ff32564d864c373bff4b02c5e
+
+Package: elephant-all
+Version: 2.21.0-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: elephant, elephant-1password, elephant-bitwarden, elephant-bluetooth, elephant-bookmarks, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-niriactions, elephant-nirisessions, elephant-playerctl, elephant-providerlist, elephant-runner, elephant-snippets, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, elephant-windows, elephant-wireplumber
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Meta-package for all Elephant providers.
+ Installs the main elephant package and all providers.
+Filename: pool/elephant-all-2.21.0/elephant-all_2.21.0-1+resolute_all.deb
+Size: 1240
+MD5sum: ed5b1c85f3c313047a0552aed5b14b60
+SHA1: 3a4385527f58d561a5182300e4983da7466a62eb
+SHA256: 22d169c1760092cda3dd4a3190083c7d213ce13e22adb78eec2531644de4edcf
+
+Package: elephant-all
+Version: 2.21.0
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 4
+Depends: elephant, elephant-1password, elephant-bitwarden, elephant-bluetooth, elephant-bookmarks, elephant-calc, elephant-clipboard, elephant-desktopapplications, elephant-files, elephant-menus, elephant-niriactions, elephant-nirisessions, elephant-playerctl, elephant-providerlist, elephant-runner, elephant-snippets, elephant-symbols, elephant-todo, elephant-unicode, elephant-websearch, elephant-windows, elephant-wireplumber, elephant (>= 2.21.0)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Meta-package for all Elephant providers. Installs the main elephant package and all providers.
+ .
+Filename: pool/elephant-all-2.21.0/elephant-all_2.21.0_ubuntu2604_amd64.deb
+Size: 748
+MD5sum: 29d0e401aec6086140581d557b969c40
+SHA1: 99d78893d3516d8a4d7f97abf4e4dc6d5cce5b2a
+SHA256: d015524213108dee528eb73a3b558b60dca7517d6886779764212c2c0a7a7b25
+
+Package: elephant-bitwarden
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24032
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bitwarden_2.22.1-1+resolute_amd64.deb
+Size: 7354622
+MD5sum: 21d735acaa81745cc754211c31ad2429
+SHA1: cf77eb95666bdd077605aca2d0b2daebda80c7e1
+SHA256: 8f737df7fc36b4092a30ceced93606e57cc76a8a2931951842404db67897d7e8
+
+Package: elephant-bluetooth
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24044
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bluetooth_2.22.1-1+resolute_amd64.deb
+Size: 7359822
+MD5sum: c0fcb21043e9a847247d98305d6427d1
+SHA1: 53aff5c44cd67c729372cddc8e18656801dc48c0
+SHA256: c8dbac370c5c81fd0970f4cb53d6acb9d50682631abbc287f047171c55cf72c5
+
+Package: elephant-bookmarks
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24116
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-bookmarks_2.22.1-1+resolute_amd64.deb
+Size: 7379250
+MD5sum: be1cc4016e65ce8864176d6682adc209
+SHA1: a030cb11ab5703fd49d4b4e97d78f89f872b4ec8
+SHA256: a4776df4e9a586467b3bc391b35bc12d1919b8f82573bb8bad3a92eca07b031d
+
+Package: elephant-calc
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23992
+Depends: elephant (= 2.22.1-1+resolute), qalc
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant calc provider plugin for the walker application launcher.
+ Installs calc.so into /usr/lib/elephant/. Requires qalc.
+Filename: pool/elephant-2.22.1/elephant-calc_2.22.1-1+resolute_amd64.deb
+Size: 7336550
+MD5sum: c3776d8e4c5e329206f8ec30dad1e289
+SHA1: 5b58513e8d687ee2748e535dda6a15665ff47883
+SHA256: 18f0b39cdaed1bd82607256a5bcab4b26f7b9d0a0e41fd5632457ab5c4a610ee
+
+Package: elephant-clipboard
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 26204
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-clipboard_2.22.1-1+resolute_amd64.deb
+Size: 7595008
+MD5sum: 8a42f5ff74255df631aab9688150e06b
+SHA1: 4dec50187be55ffaad1266815607d65b53dde54b
+SHA256: fcbb4b8c3f21a4dce37fa78ee20dd9aa697dc7a879b4f56acd9298e7a47ba2a1
+
+Package: elephant-desktopapplications
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24604
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-desktopapplications_2.22.1-1+resolute_amd64.deb
+Size: 7496198
+MD5sum: a2a235b27b2fafa1526ba4b941bc68f2
+SHA1: d54d1b2d1ef41f582ffea68957fd7c00669cedbc
+SHA256: e40a2df40d79f36305679c53c54c74112f1a06defe33ab16b902f58b2e6f7f4f
+
+Package: elephant-files
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 25968
+Depends: elephant (= 2.22.1-1+resolute), fd-find
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant files provider plugin for the walker application launcher.
+ Installs files.so into /usr/lib/elephant/. Requires fd-find.
+Filename: pool/elephant-2.22.1/elephant-files_2.22.1-1+resolute_amd64.deb
+Size: 8163070
+MD5sum: 936cd444b358165eb806a4cb4ddc3ed2
+SHA1: 022d825b649a10bed99c41a47faf85225b4498be
+SHA256: b16fb9dd9bb782d08ab062567f0e4021fcdf1ab732fe9891cd2b48dfee3183ac
+
+Package: elephant-menus
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 23848
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-menus_2.22.1-1+resolute_amd64.deb
+Size: 7293340
+MD5sum: 39027595c1b7c3a6aef7ca568f964eae
+SHA1: f2446df5abc68cf315bd6249a29c0938c4c46d23
+SHA256: 99722c64c0d8b0970b883e709d04f1fdc7769628fb0ed4c0529d16dbf2d425d4
+
+Package: elephant-niriactions
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24036
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-niriactions_2.22.1-1+resolute_amd64.deb
+Size: 7357972
+MD5sum: 9808cd94838dc6f31381b702029dd6cc
+SHA1: 3c120ed5b91116a94ff80a70d6ce880c1031eeaf
+SHA256: c09532a0d2bb92894d2d87444dc9872dd07b9d27e6b6c119c0f7d172ac41bf4b
+
+Package: elephant-nirisessions
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24024
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-nirisessions_2.22.1-1+resolute_amd64.deb
+Size: 7349604
+MD5sum: f135238d4224fc7ef48aa26d06e51c38
+SHA1: 7df45d557cafba4df3915b617ce64bbef7d3d2b5
+SHA256: ad71517fe5567588190f99183c9858752d4dfcfa2c3c4ab8be17d21c296763f4
+
+Package: elephant-playerctl
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24036
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-playerctl_2.22.1-1+resolute_amd64.deb
+Size: 7354576
+MD5sum: 2eb91f280abb107a8f217edd57f432be
+SHA1: 4aaa7e6aef81e618c7f913623e5e54bbdc1c7f88
+SHA256: dc78c37ca5cba6d6bf8b97c613bdd73d288832e02ea9fe699ff236b6341eb2d0
+
+Package: elephant-providerlist
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24060
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-providerlist_2.22.1-1+resolute_amd64.deb
+Size: 7362908
+MD5sum: 63edafa05900b2a42013458c6f008868
+SHA1: 395d86406df90c74a0ba9f7acec1e7314281a47b
+SHA256: eb14fbf91affa4b0649a5bf6bae8a1182283ac813b47882e2c1c46f71881f1a8
+
+Package: elephant-runner
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24044
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-runner_2.22.1-1+resolute_amd64.deb
+Size: 7369774
+MD5sum: 29faa9dc9230bd98ab62fc0378bdc34c
+SHA1: efa5cd31478a7269f9c2d108399297a888ebf497
+SHA256: e709306f9f67f772834d9d0e4ef2d75e0dfadfac449c12b678b697fedf438e48
+
+Package: elephant-snippets
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24016
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-snippets_2.22.1-1+resolute_amd64.deb
+Size: 7351272
+MD5sum: d1bdb75925fe963e9a4e07e9032c1492
+SHA1: c626fa2050b554dac8a2c9b25434677fb7a1e082
+SHA256: 8fc0c3732f29f95ad22498b10c17a367e8e5000705aee50c20045da9fcb359f0
+
+Package: elephant-symbols
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 144660
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-symbols_2.22.1-1+resolute_amd64.deb
+Size: 16520786
+MD5sum: 44ca06bac04a5d0dd0ce2c248a6d88a8
+SHA1: 68587bb633609bacb31184b324e4bddc83ba2a55
+SHA256: d8cb2a6ad031e9315e6378ac86fbf9eab4ffa6c55c957e6497399646d09a7361
+
+Package: elephant-todo
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 33496
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-todo_2.22.1-1+resolute_amd64.deb
+Size: 9750832
+MD5sum: caa9ee0ba110f0d6e52c459a95209b58
+SHA1: 2ccce107e83f0541355b8005f20012f53eec6b0e
+SHA256: 6d407a567efde34e92a72aa7c462e8add6f9967993ce00763b96af23459c4d98
+
+Package: elephant-unicode
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 26160
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-unicode_2.22.1-1+resolute_amd64.deb
+Size: 7573186
+MD5sum: 40e6d6bb6d9aa0f73d7b491de24f059e
+SHA1: 5e4f24b846fba971874812a9a5f3f7c3e76068b4
+SHA256: 8023c0e0b00dc30005f4d8a32c5d96d91076c721d45a20170c38a91f25178468
+
+Package: elephant-websearch
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24092
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-websearch_2.22.1-1+resolute_amd64.deb
+Size: 7369116
+MD5sum: 9d6011887950e080af0616cd1392378f
+SHA1: 636ab608b6860c336ee0741e8575fb08a299b35a
+SHA256: 550d6b29fad805fba97354b6e4bd3118290f999466f05b52906cc23f3aa8c1cd
+
+Package: elephant-windows
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24492
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-windows_2.22.1-1+resolute_amd64.deb
+Size: 7456722
+MD5sum: d4c29f0e85bc6d3bbac82e4f47ad6b3c
+SHA1: 8eca64d254b3be9827217d6434834e2813b51322
+SHA256: 613bd82382c2601449b518f842cab6795c009752afad73fbad68f7f0cc90e1af
+
+Package: elephant-wireplumber
+Version: 2.22.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 24052
+Depends: elephant (= 2.22.1-1+resolute)
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/elephant
+Description: Elephant provider plugin for the walker application launcher.
+ Installs the .so plugin into /usr/lib/elephant/.
+Filename: pool/elephant-2.22.1/elephant-wireplumber_2.22.1-1+resolute_amd64.deb
+Size: 7360078
+MD5sum: f7226137cf5a9e21ed53dc7fdd1eaaba
+SHA1: 14ec6f19c851fa95cd74c4b919cc2f43371b64a7
+SHA256: b704ae58892d33d20d6f17ef920dd4add1a6d6c7ed7fd135b972d886f152bcc7
+
+Package: eza
+Version: 0.23.5-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2724
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 4.2)
+Conflicts: eza
+Replaces: eza
+Provides: eza
+Section: utils
+Priority: optional
+Homepage: https://github.com/eza-community/eza
+Description: A modern replacement for ls.
+ Colours, Git integration, tree view, and more.
+Filename: pool/eza-0.23.5/eza_0.23.5-1+resolute_amd64.deb
+Size: 1067906
+MD5sum: 27f7b057f288dbe36c7a4acc45dccf00
+SHA1: 10618b03ddea82c2cee02630112e2598473fc3be
+SHA256: bc85621eba583a3b979284b726168cabd214d7e69361d5ecad9eb8ca0a2780ef
+
+Package: fastfetch
+Version: 2.73.1-1+resolute
+Architecture: amd64
+Depends: libc6 (>= 2.35)
+Description: Fast neofetch-like system information tool
+ fastfetch is a neofetch-like tool for fetching system information and displaying them in a pretty way. It is written mostly in C to achieve much better performance.
+Homepage: https://github.com/fastfetch-cli/fastfetch
+Maintainer: omakasui <packages@omakasui.org>
+Priority: optional
+Section: utils
+Installed-Size: 4720
+Filename: pool/fastfetch-2.73.1/fastfetch_2.73.1-1+resolute_amd64.deb
+Size: 1002286
+MD5sum: 819c7021c86bda0ec4f63b5d84b4108f
+SHA1: 8a298bda5909f835fb00f4047e04745dde293d61
+SHA256: 6525e70458a4fa4b5f8435721d0fec69e16d515ad8fec1ade5170a67348e3d10
+
+Package: fonts-cascadia-mono-nf
+Version: 3.5.1-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 100544
+Conflicts: font-cascadia-mono-nf
+Replaces: font-cascadia-mono-nf
+Section: fonts
+Priority: optional
+Homepage: https://github.com/ryanoasis/nerd-fonts
+Description: Cascadia Mono Nerd Font — patched with Nerd Fonts icons.
+Filename: pool/cascadia-mono-nf-3.5.1/fonts-cascadia-mono-nf_3.5.1-1+resolute_all.deb
+Size: 7469954
+MD5sum: 260a9ee1a0721175c20e1e7c3ef6592c
+SHA1: 1790f7d11caccc31d8f2f5bc203d79b6eb7f5eaf
+SHA256: a1954988eef4eedd67c3e202ddf4acbf22dd2eba2929c9a70aeb74ec2dead6ab
+
+Package: fonts-ia-writer-mono
+Version: 20260310-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 424
+Section: fonts
+Priority: optional
+Homepage: https://github.com/iaolo/iA-Fonts
+Description: iA Writer Mono font family.
+Filename: pool/ia-writer-mono-20260310/fonts-ia-writer-mono_20260310-1+resolute_all.deb
+Size: 133616
+MD5sum: 70b8274111f7e7a7dfa93c36869be2ad
+SHA1: ef723f73581ce0f4ee9060f1ba5b9a032d8b65a0
+SHA256: 3ea1787594e04a46f5b99ff6bf2c3a24f0c6b9b22dbd3c146afb228db1424e4a
+
+Package: fonts-jetbrains-mono
+Version: 2.304-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 7696
+Section: fonts
+Priority: optional
+Homepage: https://www.jetbrains.com/lp/mono/
+Description: JetBrains Mono — a typeface for developers.
+Filename: pool/jetbrains-mono-2.304/fonts-jetbrains-mono_2.304-1+resolute_all.deb
+Size: 830868
+MD5sum: a47062c8d1250259335519692f3ceb31
+SHA1: e329f2291308bf40a7bf6a9fb48659e42d639b36
+SHA256: a8d83e6555cef66a1b3fad2a113ee480c2500393cc7d9a097d328c3beaf43d89
+
+Package: foot
+Version: 1.29.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 816
+Depends: libc6 (>= 2.43), libfcft4t64 (>= 3.3.1), libfontconfig1 (>= 2.12.6), libpixman-1-0 (>= 0.30.0), libutf8proc3 (>= 2.9.0), libwayland-client0 (>= 1.24.0), libwayland-cursor0 (>= 1.0.2), libxkbcommon0 (>= 1.0.0), ncurses-term
+Recommends: libutempter0, xdg-utils
+Suggests: foot-themes, foot-extra-terminfo, libnotify-bin
+Provides: x-terminal-emulator
+Section: x11
+Priority: optional
+Homepage: https://codeberg.org/dnkl/foot
+Description: Fast, lightweight and minimalistic Wayland terminal emulator.
+ Supports server/client mode, sixel graphics, scrollback search,
+ URL detection and grapheme shaping.
+Filename: pool/foot-1.29.0/foot_1.29.0-1+resolute_amd64.deb
+Size: 313904
+MD5sum: 1292b94804ca08c388890763b2493e54
+SHA1: d7b945021e17ee02f881d67add255b6c2af621f6
+SHA256: bbd8b41508c665858736c64f04d56917dfe218c96a05ddbe99938b1d13ec02e7
+
+Package: foot-themes
+Version: 1.29.0-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 364
+Enhances: foot
+Section: x11
+Priority: optional
+Homepage: https://codeberg.org/dnkl/foot
+Description: Color themes for the foot terminal emulator.
+ Predefined color schemes for foot. To use one, include it from foot.ini:
+ .
+  [main]
+  include=/usr/share/foot/themes/<theme>
+Filename: pool/foot-themes-1.29.0/foot-themes_1.29.0-1+resolute_all.deb
+Size: 16060
+MD5sum: adda3ec23da56f37273f49dc88d389a3
+SHA1: 2178db4856bc9f06555958c997c96bfc55503a10
+SHA256: e15bca57a21af2e164548befd894aff2934bdbbb070e3bfee7c96b7f9c82f4e5
+
+Package: forgejo-cli
+Version: 0.7.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22044
+Depends: libc6 (>= 2.39), libgcc-s1 (>= 4.2), libssl3t64 (>= 3.0.0), zlib1g (>= 1:1.1.4)
+Conflicts: forgejo-cli
+Replaces: forgejo-cli
+Provides: forgejo-cli
+Section: devel
+Priority: optional
+Homepage: https://codeberg.org/forgejo-contrib/forgejo-cli
+Description: CLI client for Forgejo.
+ Manage issues, pull requests, repositories, organizations and releases
+ on Forgejo instances (e.g. Codeberg) from the command line with fj.
+Filename: pool/forgejo-cli-0.7.0/forgejo-cli_0.7.0-1+resolute_amd64.deb
+Size: 6260858
+MD5sum: ce29369fb15bd3d12c7f3d221aca3d82
+SHA1: db73d2351cb3f256ba9fb92e94718582d3fd9df5
+SHA256: 75e2e099fc765fe59f42d6842ce9856228f0f7372471161fe6f283aa0df5311a
+
+Package: fzf
+Version: 0.76.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 5572
+Conflicts: fzf
+Replaces: fzf
+Provides: fzf
+Section: utils
+Priority: optional
+Homepage: https://junegunn.github.io/fzf/
+Description: A general-purpose command-line fuzzy finder.
+ Interactive filter for files, command history, processes, git commits
+ and more.
+Filename: pool/fzf-0.76.0/fzf_0.76.0-1+resolute_amd64.deb
+Size: 1985818
+MD5sum: 2bcce00450a285564503484efb57d045
+SHA1: 821861b52f656d5543f0d8482fcaf0c97f2c8a9f
+SHA256: 4fc90e05c42d468cf620e0f7232c4c2004f6f9a980b48efd9e55e5650a740135
+
+Package: gh
+Version: 2.108.0-1+resolute
+Architecture: amd64
+Section: 
+Priority: optional
+License: MIT
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 41880
+Depends: git
+Homepage: https://github.com/cli/cli
+Description: GitHub’s official command line tool.
+Conflicts: gh
+Replaces: gh
+Provides: gh
+Filename: pool/gh-2.108.0/gh_2.108.0-1+resolute_amd64.deb
+Size: 12012960
+MD5sum: 1cf8db0f56216a377b0955f1f1a00249
+SHA1: 8a63cf121ec82daf7912a806f365b1f0fe145516
+SHA256: a1afc68644d058ecea883b2bd4df89c358ac827adb595c99a94e86f04f30ad20
+
+Package: ghostty
+Version: 1.4.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 60848
+Depends: libadwaita-1-0 (>= 1.5~beta), libc6 (>= 2.43), libegl1, libglib2.0-0t64 (>= 2.76.0), libgtk-4-1 (>= 4.21.5), libgtk4-layer-shell0 (>= 1.1.0), libwayland-client0 (>= 1.20.0), libx11-6, libegl1, libgl1
+Section: x11
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Fast, feature-rich, cross-platform terminal emulator.
+ Uses platform-native UI and GPU acceleration.
+Filename: pool/ghostty-1.4.0/ghostty_1.4.0-1+resolute_amd64.deb
+Size: 23046350
+MD5sum: e8a1676291db976fe26a07791c4ca9d3
+SHA1: 37ac717044aefc7438f1adaca620b65e860a5413
+SHA256: 9f455988658b9e1e051f7a03fec73bb6fd93a260d010034297738b5894da0645
+
+Package: glab
+Version: 1.141.0-1+resolute
+Architecture: amd64
+Section: 
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 60036
+Depends: git
+Homepage: https://gitlab.com/gitlab-org/cli
+Description: An open source GitLab CLI tool
+Conflicts: glab
+Replaces: glab
+Provides: glab
+Filename: pool/glab-1.141.0/glab_1.141.0-1+resolute_amd64.deb
+Size: 17498062
+MD5sum: 2f7a3cb1aeb04146813c083894bde169
+SHA1: 9a65b1075c03310e40a8eee46d346fde45e1040e
+SHA256: e76c1fd0ed7e25e734be8020eafc9bd876fd0134c9c7ba8d16372a24d5408b5c
+
+Package: gum
+Version: 2.0.2-1+resolute
+Architecture: amd64
+Section: 
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 14104
+Homepage: https://charm.land/
+Description: no description given
+Filename: pool/gum-2.0.2/gum_2.0.2-1+resolute_amd64.deb
+Size: 4054760
+MD5sum: b5d57db7cdf30828c3b303800e66662c
+SHA1: 7258fb9efb12b0e55af85a0e1070080bb7182a62
+SHA256: 970e18763fc9111deb3b7c38ecbb1fc7e33c327f15f8547cfc7dc4f5b5b0a2fc
+
+Package: kitty
+Version: 0.51.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 167328
+Conflicts: kitty
+Replaces: kitty
+Provides: kitty
+Section: x11
+Priority: optional
+Homepage: https://sw.kovidgoyal.net/kitty/
+Description: GPU-accelerated terminal emulator with advanced features.
+ Self-contained bundle installed to /opt/kitty. Includes kitten extensions,
+ graphics protocol, and window splits.
+Filename: pool/kitty-0.51.1/kitty_0.51.1-1+resolute_amd64.deb
+Size: 51393534
+MD5sum: 72424d9543fca8937e96c9b2be32b059
+SHA1: 5300c15e5185a97ff92d56a9b5d7a2fd9a653c3b
+SHA256: 9da71c1d6e0f3e813d8b52a8b1d040082307968208468cf6dead95e72d099a04
+
+Package: lazydocker
+Version: 0.25.2-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 12568
+Section: utils
+Priority: optional
+Homepage: https://github.com/jesseduffield/lazydocker
+Description: A simple terminal UI for Docker and Docker Compose.
+Filename: pool/lazydocker-0.25.2/lazydocker_0.25.2-1+resolute_amd64.deb
+Size: 4028616
+MD5sum: d40637c90f22e6ba3467b1f9fd5d7d3c
+SHA1: cee6b7521bc96eca21ecd28027078f5e250c4273
+SHA256: 34e7daeada755211a9131d55798b0d60516d41afba5f4b515cd0a335b4cafeb1
+
+Package: lazygit
+Version: 0.69.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 22432
+Depends: git
+Section: vcs
+Priority: optional
+Homepage: https://github.com/jesseduffield/lazygit
+Description: Simple terminal UI for git commands.
+ Provides a keyboard-driven git interface inside any terminal.
+Filename: pool/lazygit-0.69.0/lazygit_0.69.0-1+resolute_amd64.deb
+Size: 6605998
+MD5sum: fd2b63e35641085b770f104dd766f454
+SHA1: 44929ea00ccc8deed05e2e745a053663452d570a
+SHA256: 5ca192164abbfe47a14b6cad35d24c9b7fc24f74fc3b02feea9d21d4371ea1c3
+
+Package: libghostty-vt-dev
+Version: 1.4.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 656
+Depends: libghostty-vt0 (= 1.4.0-1+resolute)
+Section: libdevel
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Ghostty terminal VT library — development files.
+ Headers, pkg-config metadata and the development symlink for
+ libghostty-vt.
+Filename: pool/ghostty-1.4.0/libghostty-vt-dev_1.4.0-1+resolute_amd64.deb
+Size: 111866
+MD5sum: 5c9b3b909b86bb6580ed49d18b152448
+SHA1: 586ab9d5ecf89a4f01865e274c70986a37e67ae6
+SHA256: d4eef6a1baadfbc28eb95a9f84b4bcb47b861aed0869f81abe91a5d0912dfbf5
+
+Package: libghostty-vt0
+Version: 1.4.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 11780
+Depends: libc6 (>= 2.36)
+Section: libs
+Priority: optional
+Homepage: https://github.com/ghostty-org/ghostty
+Description: Ghostty terminal VT library.
+ Terminal emulation and escape sequence parsing extracted from Ghostty,
+ usable on its own.
+Filename: pool/ghostty-1.4.0/libghostty-vt0_1.4.0-1+resolute_amd64.deb
+Size: 2736498
+MD5sum: ecdb3b2fe5a2cb489b6d03fcc960ee3e
+SHA1: 1232fa18d2157b516e88962eccd1a82379d36956
+SHA256: 1d535f6f31265191800aad3236b52bbaa8bc898fdcf33038d9dff87a8c052a31
+
+Package: libgtk4-layer-shell0
+Version: 1.1.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 260
+Depends: libc6 (>= 2.34), libglib2.0-0t64 (>= 2.80.0), libgtk-4-1 (>= 4.0.0), libwayland-client0 (>= 1.11.0)
+Conflicts: gtk4-layer-shell, libgtk4-layer-shell-0, libgtk4-layer-shell-dev
+Replaces: gtk4-layer-shell, libgtk4-layer-shell-0, libgtk4-layer-shell-dev, gir1.2-gtk4layershell-1.0
+Provides: gtk4-layer-shell, libgtk4-layer-shell-0, gir1.2-gtk4layershell-1.0
+Section: libs
+Priority: optional
+Homepage: https://github.com/wmww/gtk4-layer-shell
+Description: Library for the Wayland Layer Shell protocol with GTK4.
+ Provides libgtk4-layer-shell.so and GObject Introspection typelib.
+Filename: pool/gtk4-layer-shell-1.1.0/libgtk4-layer-shell0_1.1.0-1+resolute_amd64.deb
+Size: 41036
+MD5sum: 9bc41de800c2f6ad95d72d48b600b5f2
+SHA1: dffa648342870079c216c82e0a403c4b88aa4e1d
+SHA256: 8b6c58c2e9e7841f6e3ab9394e4ca0a5a0d52e384046102a965bca40e1765052
+
+Package: localsend
+Version: 1.19.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Section: x11
+Priority: optional
+Essential: no
+Installed-Size: 89780
+Description: An open source cross-platform alternative to AirDrop
+Homepage: https://localsend.org/
+Depends: libayatana-appindicator3-1, libayatana-ido3-0.4-0, libegl1, libgles2, xdg-user-dirs
+Pre-Depends: libc6 (>= 2.34)
+Uploaders: TheGB0077 <gb.lima.dev@gmail.com>
+Filename: pool/localsend-1.19.1/localsend_1.19.1-1+resolute_amd64.deb
+Size: 24343036
+MD5sum: 2d416f1e3437269e577c9567bc1fd8ea
+SHA1: ca3adb26351a3205acae1093ab0fc553622846d7
+SHA256: 2b41f69dd97bcdc89fc616a8ff462522a98483c8f5a1a1b414ff7b9f2266ef10
+
+Package: nautilus-open-any-terminal
+Version: 0.8.3-1+resolute
+Architecture: all
+Source: nautilus-open-any-terminal
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 484
+Depends: dconf-gsettings-backend | gsettings-backend, python3-nautilus, nautilus
+Section: gnome
+Priority: optional
+Homepage: https://github.com/Stunkymonkey/nautilus-open-any-terminal
+Description: Nautilus extension to open any terminal emulator
+ This is an extension for Nautilus which adds a context menu entry
+ for opening various terminal emulators instead of being limited
+ to gnome-terminal.
+Conflicts: nautilus-extension-any-terminal
+Replaces: nautilus-extension-any-terminal
+Provides: nautilus-extension-any-terminal
+Filename: pool/nautilus-open-any-terminal-0.8.3/nautilus-open-any-terminal_0.8.3-1+resolute_all.deb
+Size: 18492
+MD5sum: db409eeafa4ec5da54e9a00e418ba702
+SHA1: 8ff72e561238642e867ebb0719df638480ee67d0
+SHA256: 2da053cedadaa6e479ef25e412e301e6ada5270fd0dd4d0f23b9294b6cdb2e30
+
+Package: niri
+Version: 26.04-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 35644
+Depends: libc6 (>= 2.43), libcairo2 (>= 1.4.10), libdisplay-info3 (>= 0.3.0), libgbm1 (>= 21.3.0~rc1), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.12.0), libinput10 (>= 1.30.0), libpango-1.0-0 (>= 1.44.3), libpangocairo-1.0-0 (>= 1.14.0), libpipewire-0.3-0t64 (>= 0.3.75), libpixman-1-0 (>= 0.30.0), libseat1 (>= 0.5.0), libudev1 (>= 183), libxkbcommon0 (>= 0.5.0), libegl1, libwayland-server0
+Recommends: xwayland-satellite, xdg-desktop-portal-gnome | xdg-desktop-portal-gtk,
+ gnome-keyring, libegl-mesa0, libgl1-mesa-dri
+Suggests: fuzzel, mako-notifier, alacritty
+Section: x11
+Priority: optional
+Homepage: https://github.com/niri-wm/niri
+Description: Scrollable-tiling Wayland compositor.
+ Windows are arranged in columns on an infinite horizontal strip; opening a new
+ window never causes the existing ones to resize.
+ .
+ Supports multi-monitor setups, fractional scaling, floating windows, NVIDIA
+ GPUs, touchpads, tablets, and X11 applications via xwayland-satellite.
+Filename: pool/niri-26.04/niri_26.04-1+resolute_amd64.deb
+Size: 7639742
+MD5sum: 32165883ce35b7f6f1b4f96e6cb8ef2c
+SHA1: d691b6f0ff97d4ad88db571c36c0b473fe22a5b1
+SHA256: f21bf103e32434b1331309d3f6fa74e1f3de79cf8978df029c2cfd9d06673934
+
+Package: nvim
+Version: 0.13.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 42692
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.4)
+Conflicts: neovim
+Replaces: neovim
+Provides: neovim
+Section: editors
+Priority: optional
+Homepage: https://github.com/neovim/neovim
+Description: Neovim - hyperextensible Vim-based text editor.
+ Conflicts with and replaces the distro neovim package.
+Filename: pool/nvim-0.13.0/nvim_0.13.0-1+resolute_amd64.deb
+Size: 9487198
+MD5sum: 8e987446b4fa1fd4750a2e3af22f3fd4
+SHA1: c752fdce03a0a627d55c01a6194132b8c6c28add
+SHA256: 3183021f5adf0b9666d22964f3f8a31e270beeded424891dc5af97a003ec8f9a
+
+Package: obsidian
+Version: 1.15.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 347616
+Section: utils
+Priority: optional
+Homepage: https://obsidian.md
+Description: Powerful knowledge base that works on top of local Markdown files.
+ Supports plugins, themes, and graph view. Installed to /opt/obsidian.
+ Updates via the built-in auto-updater.
+Filename: pool/obsidian-1.15.0/obsidian_1.15.0-1+resolute_amd64.deb
+Size: 103724702
+MD5sum: 2c71a091ca01bb62e6f787e2c79bac01
+SHA1: a21d239ac7f3cf9a16e617f988c18af96f32d02f
+SHA256: bf4067d8c83c554c43945f95018b4224201c42fa3d15682b87e6557c040fac57
+
+Package: omakasui-archive-keyring
+Version: 1.2.1
+Architecture: all
+Maintainer: Luca Pattocchio <info@lucapattocchio.dev>
+Installed-Size: 21
+Section: misc
+Priority: optional
+Multi-Arch: foreign
+Homepage: https://github.com/omakasui/keyrings
+Description: GPG keyring and APT source for the Omakasui packages repository
+ Provides the public key used to authenticate packages from
+ packages.omakasui.org, installed as /usr/share/keyrings/omakasui-packages.gpg,
+ and the matching source /etc/apt/sources.list.d/omakasui.sources.
+Filename: pool/omakasui-archive-keyring-1.2.1/omakasui-archive-keyring_1.2.1-1+resolute_all.deb
+Size: 3642
+MD5sum: 10e703e7d844b9d236d74584ac2861ed
+SHA1: 5be7dc7dc8925ee4a00116797ca83ff8f6f9f982
+SHA256: a95ffde78733564f81e71ba755be3e31b6fd497112a3fb9ded9f2e807b57cb5a
+
+Package: opencode
+Version: 2.6.7-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 264944
+Depends: libc6 (>= 2.34)
+Section: utils
+Priority: optional
+Homepage: https://github.com/anomalyco/opencode
+Description: AI coding agent CLI and TUI.
+ Supports multiple AI providers, MCP tools, and collaborative sessions.
+Filename: pool/opencode-2.6.7/opencode_2.6.7-1+resolute_amd64.deb
+Size: 106546526
+MD5sum: f85e8ad6f2e57e4d50a0b8b68c53c258
+SHA1: 82270f00b88ca34560d44cbab12f3f6e3bdc3459
+SHA256: df7157670d0d42ac0dfcd9691ac83a41a591a76d3c593ca414bfbbe4f6c14142
+
+Package: pinta
+Version: 3.1.2-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 103112
+Depends: libadwaita-1-0 (>= 1.7), libicu78 | libicu76, librsvg2-common
+Section: graphics
+Priority: optional
+Homepage: https://www.pinta-project.com
+Description: Simple GTK4 paint and image editing program.
+ Built from source with .NET 10 and libadwaita. Bundles the .NET 10 runtime
+ in /opt/dotnet-pinta/ — no external dotnet package required. Features
+ layers, effects, unlimited undo, and GNOME integration.
+Filename: pool/pinta-3.1.2/pinta_3.1.2-1+resolute_amd64.deb
+Size: 34025652
+MD5sum: 68d3ae9a3e90a04a6b28c5d568902a08
+SHA1: 96a57c32dbd719a68a6581d5f89598a2fa098eb3
+SHA256: 330359858b814c15b1e9b3999da0c86578ce87c5545ab1fc40fdc869fcab3df2
+
+Package: python3-terminaltexteffects
+Version: 0.15.0-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 2536
+Depends: python3
+Conflicts: terminaltexteffects
+Replaces: terminaltexteffects
+Section: python
+Priority: optional
+Homepage: https://github.com/ChrisBuilds/terminaltexteffects
+Description: A terminal visual effects engine.
+ Apply visual effects to text output in the terminal.
+Filename: pool/terminaltexteffects-0.15.0/python3-terminaltexteffects_0.15.0-1+resolute_all.deb
+Size: 357932
+MD5sum: 496111b5a3a005a028e1d7eafd467262
+SHA1: ae7e4ca8be3b6a7693281bb20263e3c83bfa796a
+SHA256: e9188d4e858777097078f45c84ce7716934c77b36aa57d09591807aa60c3c7fe
+
+Package: starship
+Version: 1.28.1-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 13100
+Section: shells
+Priority: optional
+Homepage: https://starship.rs
+Description: The minimal, blazing-fast, and infinitely customizable prompt for any shell.
+Filename: pool/starship-1.28.1/starship_1.28.1-1+resolute_amd64.deb
+Size: 4123812
+MD5sum: 3a0fc5db14c23876fbbfe43b129a1e66
+SHA1: 229540adbc8299754fe799bce7d3f27e175089fd
+SHA256: 3866f58e01d37d01175fe36861e014e355e60dd7bafaef6061ad3dbb932339e6
+
+Package: television
+Version: 0.15.9-1+resolute
+Architecture: amd64
+Homepage: https://github.com/alexpasmantier/television
+Section: utils
+Priority: optional
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 8724
+Depends: 
+Description: A very fast, portable and hackable fuzzy finder for the terminal
+ Television is a portable and hackable fuzzy finder for the terminal.
+ .
+ It lets you search in real time through any kind of data source (called
+ "channels") such as:
+ .
+     files and directories
+     code
+     notes
+     processes
+     git repositories
+     environment variables
+     docker containers
+     ...and much more
+ .
+ .
+ with support for previewing results, customizable actions and keybindings, and
+ integration with your favorite
+ shell and editor.
+Filename: pool/television-0.15.9/television_0.15.9-1+resolute_amd64.deb
+Size: 3109750
+MD5sum: ab56e83e8a2e15db5860d1775fd2595b
+SHA1: 085b14dfd6b35a0736f89973751bb52cf8b6bc35
+SHA256: 0b21e03461f814f52d44d310da64e9ab92e8aa89bbed4c994cc6c17ed8ab7c6f
+
+Package: tmux
+Version: 3.8a-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1792
+Depends: libc6 (>= 2.42), libtinfo6 (>= 6.5)
+Conflicts: tmux
+Replaces: tmux
+Provides: tmux
+Section: admin
+Priority: optional
+Homepage: https://github.com/tmux/tmux
+Description: Terminal multiplexer.
+ Allows creating multiple terminal sessions within a single window,
+ with persistent sessions that survive disconnections.
+Filename: pool/tmux-3.8a/tmux_3.8a-1+resolute_amd64.deb
+Size: 645236
+MD5sum: 38280818a40b46900d86434ec3dcd763
+SHA1: 8fc70ead7db7ad5678877c046cdb0bdf02d8e578
+SHA256: 928a9fcab9558d3792234c1ec7f979afce1f4224aff9429fc0d5f660ef39b052
+
+Package: ufw-docker
+Version: 251123-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 48
+Depends: ufw, docker.io | docker-ce
+Section: net
+Priority: optional
+Homepage: https://github.com/chaifeng/ufw-docker
+Description: A script to fix ufw firewall rules for Docker.
+ Prevents Docker containers from bypassing UFW firewall rules.
+Filename: pool/ufw-docker-251123/ufw-docker_251123-1+resolute_all.deb
+Size: 8834
+MD5sum: e899fbb5ac7ec84aa0e41bb4596cdc41
+SHA1: 3c0223f3ed028d572e24cb5696974cfaab62c437
+SHA256: f2aae4d92b529c595b33a240daf32d887b858e2f0951e321e5767d7e9977d011
+
+Package: walker
+Version: 2.17.2-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 9460
+Depends: libc6 (>= 2.39), libcairo2 (>= 1.4.10), libgcc-s1 (>= 4.2), libgdk-pixbuf-2.0-0 (>= 2.22.0), libglib2.0-0t64 (>= 2.80.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libgtk4-layer-shell0 (>= 1.1.0), libpoppler-glib8t64 (>= 0.18.0), elephant
+Section: utils
+Priority: optional
+Homepage: https://github.com/abenz1267/walker
+Description: Multi-purpose application launcher for Wayland.
+ Fast, highly customizable, GTK4-based.
+Filename: pool/walker-2.17.2/walker_2.17.2-1+resolute_amd64.deb
+Size: 2319070
+MD5sum: ec81f51d1f523bc6ad375fb6522447a8
+SHA1: 377399d634d52f26319e3c021869f563ec145b4e
+SHA256: 4ae17fa2f0f295e399bcf7ec9846acfe8e12ac34a8d72941aafe0541f38f2efc
+
+Package: xdg-terminal-exec
+Version: 0.14.4-1+resolute
+Architecture: all
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 88
+Depends: bash
+Conflicts: xdg-terminal-exec
+Replaces: xdg-terminal-exec
+Section: utils
+Priority: optional
+Homepage: https://github.com/Vladimir-csp/xdg-terminal-exec
+Description: Shell-based implementation of the XDG Default Terminal Execution Specification.
+ Launches the user's preferred terminal emulator, selected via desktop entries
+ and configuration files in the XDG hierarchy.
+Filename: pool/xdg-terminal-exec-0.14.4/xdg-terminal-exec_0.14.4-1+resolute_all.deb
+Size: 15284
+MD5sum: 1fad67d7375f2d7c204dba28c9d6294e
+SHA1: ff89b1c63664c79af494e589c98bc29a3619c1c7
+SHA256: dd431885f22a41475a7a4dab39b6d08253b3305d9c70ab664a9c741ac9f22c1e
+
+Package: xwayland-satellite
+Version: 0.8.3-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 5616
+Depends: libc6 (>= 2.43), libgcc-s1 (>= 4.2), libxcb-cursor0 (>= 0.0.99), libxcb1 (>= 1.11.1), xwayland
+Section: x11
+Priority: optional
+Homepage: https://github.com/Supreeeme/xwayland-satellite
+Description: Rootless Xwayland integration for Wayland compositors.
+ Grants rootless Xwayland support to any Wayland compositor implementing
+ xdg_wm_base and viewporter, without the compositor having to implement
+ Xwayland handling itself.
+Filename: pool/xwayland-satellite-0.8.3/xwayland-satellite_0.8.3-1+resolute_amd64.deb
+Size: 1645078
+MD5sum: a4a75611e30c199e9b9c96da29371575
+SHA1: bc3f49bce22ca448974ab9acdf993fa8eab47727
+SHA256: dc577004b15a8eb916ff376d2a98224dc618f0156c26c4b20468b2f51238be3c
+
+Package: zed
+Version: 1.33.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 253500
+Section: editors
+Priority: optional
+Homepage: https://zed.dev
+Description: High-performance, collaborative code editor built in Rust.
+ Installed to /opt/zed.app with a symlink at /usr/bin/zed.
+ Features AI integration, real-time collaboration, and fast startup.
+Filename: pool/zed-1.33.0/zed_1.33.0-1+resolute_amd64.deb
+Size: 76980792
+MD5sum: c3a76571349f7a0945b90e205a0b83e3
+SHA1: 4fdaf4752a5c635dc8e54a754bfcc1c57e718b7c
+SHA256: c103ab3b781822b73f4c024d3df7de93d1aed3d7350c163139a2786c2265cdb1
+
+Package: zellij
+Version: 0.46.2-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 82152
+Section: utils
+Priority: optional
+Homepage: https://zellij.dev
+Description: A terminal workspace with batteries included.
+ Provides layouts, sessions, plugins and a scripting API.
+Filename: pool/zellij-0.46.2/zellij_0.46.2-1+resolute_amd64.deb
+Size: 27113752
+MD5sum: 5a772eeb7daf3f077ef68577f4022b58
+SHA1: 582bb474205d6b7094b7440b8d7f4883e4054f2f
+SHA256: 36d7f87c976c5f7b9ca2e8077eccd7a128c6e7a823744d1c6aeb462749d6cc97
+
+Package: zen-browser
+Version: 1.28b-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 425688
+Section: web
+Priority: optional
+Homepage: https://zen-browser.app
+Description: Privacy-focused Firefox-based browser.
+ Features vertical tabs, workspaces and tab splitting.
+ Installed to /opt/zen. Updates via the built-in auto-updater.
+Filename: pool/zen-browser-1.28b/zen-browser_1.28b-1+resolute_amd64.deb
+Size: 125908988
+MD5sum: 84846eb8c6d5d87180d6c01669101bb0
+SHA1: e98754d6e8e32f23948fa1573d1c9a901714c084
+SHA256: becf8b13bda36df81524dd9a27d8a3428accc1767779ff3502c70209a1abe2ce
+
+Package: zoxide
+Version: 0.11.0-1+resolute
+Architecture: amd64
+Maintainer: omakasui <packages@omakasui.org>
+Installed-Size: 1256
+Section: utils
+Priority: optional
+Homepage: https://github.com/ajeetdsouza/zoxide
+Description: A smarter cd command, inspired by z and autojump.
+ Learns your most-used directories and lets you jump to them quickly.
+Filename: pool/zoxide-0.11.0/zoxide_0.11.0-1+resolute_amd64.deb
+Size: 507044
+MD5sum: 53ff2541a79a003dfd02f12bce1c2091
+SHA1: b63df80955667cfa4553ea81dc4c822f5005ef5e
+SHA256: 2480460881ad11cb1884fba66b06054c1dcb50eadefae8975b95ba41bbe26260
+
